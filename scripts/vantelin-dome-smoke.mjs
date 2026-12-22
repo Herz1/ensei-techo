@@ -115,4 +115,17 @@ const ambiguous = parseVantelinDomeSchedule(html, sourceUrl, {
 assert.equal(ambiguous.ok, false);
 assert.deepEqual(ambiguous.records, []);
 
+const calendar = `<!doctype html><html><head><title>イベントカレンダー | バンテリンドーム ナゴヤ</title></head>
+<body>イベントカレンダー<table>
+<tr><td class="eventDay">12/5(<font color="blue">土</font>) 開場&nbsp;15:00&nbsp;／&nbsp;開始&nbsp;17:00</td></tr>
+<tr><td class="eventTitle"><p class="eventname"><a href="https://ygex.jp/bigbang/">BIGBANG 2026-2027 WORLD TOUR ＜ XX : COSMOS ＞ IN JAPAN</a></p></td></tr>
+</table></body></html>`;
+const december = { months: [{ year: 2026, month: 12 }] };
+for (const prefix of ["", "\uFEFF"]) {
+  const shows = parseVantelinDomeSchedule(prefix + calendar, sourceUrl, december);
+  assert.deepEqual(shows.records.map((r) => [r.date, r.openTime, r.startTime]),
+    [["2026-12-05", "15:00", "17:00"]]);
+}
+assert.equal(parseVantelinDomeSchedule(calendar.replace("バンテリンドーム ナゴヤ", ""), sourceUrl, december).ok, false);
+
 console.log("Vantelin Dome source smoke: ok");

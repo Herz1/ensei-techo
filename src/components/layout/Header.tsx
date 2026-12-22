@@ -19,7 +19,7 @@ export default function Header() {
     <header className="site-header sticky top-0 z-40 border-b border-zinc-200/70 bg-white/80 backdrop-blur-md dark:border-zinc-800/70 dark:bg-surface-dark/80">
       <div className="mx-auto flex h-14 max-w-6xl items-center gap-4 px-4">
         <Link href="/" prefetch={false} className="flex items-baseline gap-1.5 shrink-0">
-          <span className="text-lg font-bold tracking-tight text-gradient-brand">
+          <span className="text-lg font-bold tracking-tight text-brand-strong dark:text-violet-300">
             远征手账
           </span>
           <span className="hidden text-xs font-medium text-zinc-400 sm:block dark:text-zinc-500">
@@ -62,7 +62,7 @@ export default function Header() {
             <Search size={17} />
             <span className="hidden text-sm lg:block">搜索艺人 / 场地…</span>
             <kbd className="hidden rounded border border-zinc-300 px-1.5 text-xs text-zinc-400 lg:block dark:border-zinc-700">
-              ⌘K
+              Ctrl K
             </kbd>
           </button>
           <ThemeToggle />

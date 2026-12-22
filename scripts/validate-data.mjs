@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
+import { isPublishableGap } from "./event-field-model.mjs";
 
 const dataUrl = new URL("../src/data/", import.meta.url);
 const baseArtists = readJson("artists.json");
@@ -10,6 +11,7 @@ const ingestedVenues = readJson("venues-ingested.json");
 const venues = [...baseVenues, ...ingestedVenues];
 const events = readJson("events.json");
 const approvedEvents = readJson("ingest/approved.json");
+const archivedEvents = readJson("events-archive.json");
 const candidates = readJson("ingest/candidates.json");
 const rawManifest = readJsonObject("ingest/raw-manifest.json", null);
 const errors = [];
@@ -100,6 +102,8 @@ const sourceRoles = new Set([
   "venue_detail",
   "artist_official",
   "promoter_official",
+  "promoter_schedule",
+  "promoter_detail",
   "ticket_detail",
   "structured_api",
 ]);
@@ -174,7 +178,8 @@ function collectIds(items, label) {
 
 const artistIds = collectIds(artists, "artists");
 const venueIds = collectIds(venues, "venues");
-collectIds(events, "events");
+const eventIds = collectIds(events, "events");
+collectIds(archivedEvents, "events-archive");
 const approvedById = new Map(approvedEvents.map((event) => [event.id, event]));
 
 if (events.length !== approvedEvents.length) {
@@ -289,6 +294,9 @@ events.forEach((event, index) => {
     ];
     for (const [publishedField, fieldName] of factualFields) {
       const approvedField = approved.fields?.[fieldName];
+      if (event[publishedField] === null && isPublishableGap(fieldName, approvedField)) {
+        continue;
+      }
       if (
         approvedField?.approvalState !== "approved" ||
         approvedField.availabilityStatus !== "published" ||
@@ -340,7 +348,10 @@ events.forEach((event, index) => {
   if (!isValidDate(event.date)) {
     addError(`${path}.date`, `日期格式无效：${event.date}`);
   }
-  if (!isValidTime(event.openTime)) {
+  const openTimeUndisclosed =
+    event.openTime === null &&
+    isPublishableGap("openTime", { availabilityStatus: event.availability?.openTime });
+  if (!openTimeUndisclosed && !isValidTime(event.openTime)) {
     addError(`${path}.openTime`, `时间格式无效：${event.openTime}`);
   }
   if (!isValidTime(event.startTime)) {
@@ -480,7 +491,8 @@ events.forEach((event, index) => {
         continue;
       }
       const mayRemainUnapproved =
-        !requiredPublishFields.has(fieldName) &&
+        (!requiredPublishFields.has(fieldName) ||
+          isPublishableGap(fieldName, provenance)) &&
         [
           "not_checked",
           "not_found_on_page",
@@ -564,6 +576,35 @@ events.forEach((event, index) => {
   }
   if ("wantCount" in event || "viewCount" in event) {
     addError(path, "正式演出不得包含 Demo 想看数或浏览量");
+  }
+});
+
+archivedEvents.forEach((event, index) => {
+  const path = `events-archive[${index}]`;
+  if (eventIds.has(event.id)) {
+    addError(path, "历史演出不得同时存在于正式库");
+  }
+  if (event.eventStatus !== "completed" || event.status !== "ended") {
+    addError(path, "历史演出必须标记为已结束");
+  }
+  if (
+    !isValidDate(event.date) ||
+    !isValidTime(event.startTime) ||
+    (event.openTime !== null && !isValidTime(event.openTime))
+  ) {
+    addError(path, "日期或时间格式无效");
+  }
+  if (!isNonEmptyString(event.titleJa) || !venueIds.has(event.venueId)) {
+    addError(path, "缺少标题或引用了不存在的场馆");
+  }
+  if (!event.artistIds?.length || event.artistIds.some((id) => !artistIds.has(id))) {
+    addError(`${path}.artistIds`, "引用了不存在的艺人");
+  }
+  if (
+    !isNonEmptyString(event.verification?.evidenceHash) ||
+    !event.verification?.sources?.some((source) => isHttpUrl(source.url))
+  ) {
+    addError(`${path}.verification`, "历史演出必须保留官方来源与证据哈希");
   }
 });
 
@@ -684,6 +725,6 @@ if (errors.length > 0) {
   process.exitCode = 1;
 } else {
   console.log(
-    `数据校验通过：${artists.length} 位艺人、${venues.length} 个场馆、${events.length} 场演出。`,
+    `数据校验通过：${artists.length} 位艺人、${venues.length} 个场馆、${events.length} 场演出，另有 ${archivedEvents.length} 场历史归档。`,
   );
 }

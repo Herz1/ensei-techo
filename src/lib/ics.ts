@@ -62,7 +62,7 @@ export function buildIcs(items: { event: EventSummary; venue?: VenueSummary }[],
       ? [venue.nameJa, venue.city].filter(Boolean).join(" · ")
       : "";
     const desc = [
-      `開場 ${event.openTime} / 開演 ${event.startTime} (JST)`,
+      `開場 ${event.openTime ?? "官方未写明"} / 開演 ${event.startTime} (JST)`,
       event.tourName ? `巡演: ${event.tourName}` : "",
       `状态: ${event.status}`,
       "由 远征手账导出；演出信息以官方页面为准",
@@ -171,7 +171,7 @@ export function buildTripIcs(
       ? [venue.nameJa, venue.city].filter(Boolean).join(" · ")
       : "";
     const description = [
-      `官方开场 ${event.openTime} / 开演 ${event.startTime}（JST）`,
+      `官方开场 ${event.openTime ?? "未写明"} / 开演 ${event.startTime}（JST）`,
       endMeta.estimated
         ? "结束时间为开演后 150 分钟估算，并非官方公布"
         : "结束时间为个人确认，由用户手动填写",

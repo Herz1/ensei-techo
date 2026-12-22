@@ -8,7 +8,7 @@ import { READINESS_STATUS_LABEL } from "@/lib/plan";
 import { useEventPlans } from "@/lib/store";
 import { eventChecklistSuggestions, countdownLabel } from "@/lib/event-day";
 import { ticketOffersOf } from "@/lib/ticket-offer";
-import { buildTripTimeline, estimatedEnd, mapsRouteUrl, venueDestination } from "@/lib/trip";
+import { buildTripTimeline, entryTime, estimatedEnd, mapsRouteUrl, venueDestination } from "@/lib/trip";
 import { newTripItemId, type TripChecklistItem, useTripPlans } from "@/lib/trip-store";
 import { jstDate } from "@/lib/time";
 
@@ -52,7 +52,7 @@ export default function EventDayClient({ tripId, events, venues }: { tripId: str
   const timedItems = dayItems.map((item) => ({ item, timestamp: jstDate(item.date, item.time!).getTime() }));
   const next = timedItems.find((entry) => entry.timestamp > now);
   const end = estimatedEnd(event, trip);
-  const eventOpen = jstDate(event.date, event.openTime).getTime();
+  const eventOpen = jstDate(event.date, entryTime(event)).getTime();
   const isEventNow = now >= eventOpen && now < end.timestamp;
   const current = isEventNow
     ? { title: event.titleJa, detail: now < jstDate(event.date, event.startTime).getTime() ? "已开场，等待开演" : "演出进行区间" }
@@ -81,7 +81,7 @@ export default function EventDayClient({ tripId, events, venues }: { tripId: str
       <header className="mt-4 rounded-3xl bg-gradient-to-br from-violet-700 to-fuchsia-600 p-5 text-white">
         <p className="text-xs font-bold tracking-[0.2em] text-violet-100">EVENT DAY · LOCAL ONLY</p>
         <div className="mt-2 flex flex-wrap items-end justify-between gap-3"><div><h1 className="text-2xl font-bold">演出日模式</h1><p className="mt-1 text-sm text-violet-100">{trip.name}</p></div>{formalEvents.length > 1 && <select aria-label="选择演出日公演" value={event.id} onChange={(input) => setSelectedEventId(input.target.value)} className="print-hide min-h-11 rounded-xl bg-white/15 px-3 text-sm font-bold text-white outline-none">{formalEvents.map((item) => <option key={item.id} value={item.id} className="text-zinc-900">{item.date} · {item.titleJa}</option>)}</select>}</div>
-        <p className="mt-4 text-lg font-bold">{event.titleJa}</p><p className="mt-1 text-sm text-violet-100">{event.date} · {event.openTime} 开场 / {event.startTime} 开演 JST</p><p className="mt-1 text-xs text-violet-100">官方来源核验：{new Date(event.verification.checkedAt).toLocaleString("zh-CN", { timeZone: "Asia/Tokyo", hour12: false })} JST</p>
+        <p className="mt-4 text-lg font-bold">{event.titleJa}</p><p className="mt-1 text-sm text-violet-100">{event.date} · {event.openTime ? `${event.openTime} 开场` : "开场时间未公布"} / {event.startTime} 开演 JST</p><p className="mt-1 text-xs text-violet-100">官方来源核验：{new Date(event.verification.checkedAt).toLocaleString("zh-CN", { timeZone: "Asia/Tokyo", hour12: false })} JST</p>
       </header>
 
       <div className="mt-4 grid gap-4 sm:grid-cols-2">

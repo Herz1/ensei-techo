@@ -33,7 +33,7 @@ function EmptyState() {
           href="/rankings"
           className="inline-flex items-center gap-1.5 rounded-full border border-zinc-300 px-5 py-2.5 text-sm font-semibold text-zinc-700 transition hover:border-violet-400 hover:text-brand-strong dark:border-zinc-700 dark:text-zinc-200 dark:hover:border-violet-500 dark:hover:text-violet-300"
         >
-          <Flame size={14} /> 看看热力榜
+          <Flame size={14} /> 站内收录动态
         </Link>
       </div>
     </section>

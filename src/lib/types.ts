@@ -283,8 +283,8 @@ export interface EventItem {
   venueId: string;
   /** JST 公演日 YYYY-MM-DD */
   date: string;
-  /** 開場 HH:mm (JST) */
-  openTime: string;
+  /** 開場 HH:mm (JST)；官方页面未写明时为 null。 */
+  openTime: string | null;
   /** 開演 HH:mm (JST) */
   startTime: string;
   /** 新主字段：只描述演出生命周期。 */
@@ -299,7 +299,8 @@ export interface EventItem {
   /** 新主读取结构；旧 phases/ticketLinks 仅用于保守兼容。 */
   ticketOffers: TicketOffer[];
   availability: Record<EventFieldName, AvailabilityStatus>;
-  fieldProvenance: Record<EventFieldName, FieldProvenance>;
+  /** 历史归档不携带逐字段证据。 */
+  fieldProvenance?: Record<EventFieldName, FieldProvenance>;
   verification: EventVerification;
   streaming?: StreamingInfo;
   tags: string[];

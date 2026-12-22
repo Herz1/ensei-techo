@@ -78,7 +78,7 @@ function LeadCard({ lead, contexts, eventById }: { lead: SocialLead; contexts: E
                 const event = eventById.get(candidate.eventId);
                 if (!event) return null;
                 return (
-                  <div key={candidate.eventId} className="flex flex-col gap-2 rounded-xl bg-zinc-50 p-3 sm:flex-row sm:items-center dark:bg-zinc-800/70">
+                  <div key={candidate.eventId} className="flex flex-col gap-2 rounded-xl bg-zinc-50 p-3 dark:bg-zinc-800/70">
                     <div className="min-w-0 flex-1"><p className="truncate text-sm font-semibold">{event.titleJa}</p><p className="mt-1 text-xs text-zinc-400">{event.date} · {candidate.reasons.join(" · ")}</p></div>
                     <button type="button" aria-label={`确认关联：${event.titleJa}`} onClick={() => confirmMatch(lead.id, event.id)} className="inline-flex min-h-10 items-center justify-center gap-1 rounded-xl bg-zinc-900 px-3 text-xs font-bold text-white dark:bg-white dark:text-zinc-900"><Check size={12} /> 确认关联</button>
                   </div>
@@ -122,17 +122,17 @@ export default function SocialLeadInbox({ events, artists, venues }: { events: E
   const visible = leads.filter((lead) => lead.status !== "dismissed").slice(0, 8);
 
   return (
-    <section aria-labelledby="social-lead-title" className="rounded-2xl border border-amber-200 bg-amber-50/50 p-4 dark:border-amber-900 dark:bg-amber-500/5">
+    <section aria-labelledby="social-lead-title" className="rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-card-dark">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 id="social-lead-title" className="flex items-center gap-2 text-base font-bold"><Inbox size={17} className="text-amber-600" /> 社媒线索收件箱</h2>
-          <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">粘贴后只在本机匹配正式演出；不会登录或抓取外部页面。</p>
+          <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">看到巡演消息先存下来，只在本机匹配已收录的公演。</p>
         </div>
-        <button type="button" aria-expanded={open} onClick={() => setOpen((value) => !value)} className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-amber-500 px-4 text-sm font-bold text-white"><Plus size={14} /> 保存社媒线索 <ChevronDown size={13} className={open ? "rotate-180" : ""} /></button>
+        <button type="button" aria-expanded={open} onClick={() => setOpen((value) => !value)} className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl border border-zinc-300 px-4 text-sm font-semibold text-zinc-700 hover:border-violet-400 dark:border-zinc-700 dark:text-zinc-200"><Plus size={14} /> 保存社媒线索 <ChevronDown size={13} className={open ? "rotate-180" : ""} /></button>
       </div>
 
       {open && (
-        <form className="mt-4 grid gap-3 rounded-2xl border border-amber-200 bg-white p-4 sm:grid-cols-2 dark:border-amber-900 dark:bg-zinc-900" onSubmit={(event) => {
+        <form className="mt-4 grid gap-3" onSubmit={(event) => {
           event.preventDefault();
           if (!url.trim() && !pastedText.trim()) { setMessage("请至少填写 URL 或公告文字。"); return; }
           if (containsSensitivePersonalData(pastedText, note)) { setMessage("未保存：请删除完整手机号、证件号、银行卡号、验证码或密码。"); return; }
@@ -140,25 +140,24 @@ export default function SocialLeadInbox({ events, artists, venues }: { events: E
           if (!id) { setMessage("URL 格式无效；请使用 HTTP(S) 地址，或只粘贴公告文字。"); return; }
           setUrl(""); setPastedText(""); setNote(""); setMessage("线索已保存在本机，候选不会自动关联。");
         }}>
-          <label className="text-xs font-semibold text-zinc-500 sm:col-span-2"><span className="inline-flex items-center gap-1"><Link2 size={12} /> 社媒 URL（可选）</span><input aria-label="社媒 URL" value={url} onChange={(event) => setUrl(event.target.value)} placeholder="小红书 / X / Instagram / 其他 HTTP(S) URL" className={FIELD} /></label>
+          <label className="text-xs font-semibold text-zinc-500"><span className="inline-flex items-center gap-1"><Link2 size={12} /> 社媒 URL（可选）</span><input aria-label="社媒 URL" value={url} onChange={(event) => setUrl(event.target.value)} placeholder="小红书 / X / Instagram / 其他 HTTP(S) URL" className={FIELD} /></label>
           <label className="text-xs font-semibold text-zinc-500">公告文字<textarea aria-label="公告文字" value={pastedText} onChange={(event) => setPastedText(event.target.value)} placeholder="粘贴艺人、标题、日期或场馆；不做 OCR" className={`${FIELD} min-h-24`} /></label>
           <label className="text-xs font-semibold text-zinc-500">私人备注<textarea aria-label="社媒私人备注" value={note} onChange={(event) => setNote(event.target.value)} placeholder="仅保存在本机；不要填写手机号、证件或凭据" className={`${FIELD} min-h-24`} /></label>
-          <button type="submit" className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-zinc-900 px-4 text-sm font-bold text-white sm:col-span-2 dark:bg-white dark:text-zinc-900"><Plus size={13} /> 保存到本机收件箱</button>
-          {message && <p role="status" className={`text-xs font-semibold sm:col-span-2 ${message.startsWith("线索已") ? "text-emerald-600" : "text-red-500"}`}>{message}</p>}
+          <button type="submit" className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-zinc-900 px-4 text-sm font-bold text-white dark:bg-white dark:text-zinc-900"><Plus size={13} /> 保存到本机收件箱</button>
+          {message && <p role="status" className={`text-xs font-semibold ${message.startsWith("线索已") ? "text-emerald-600" : "text-red-500"}`}>{message}</p>}
         </form>
       )}
 
-      <div className="mt-4 grid gap-3 lg:grid-cols-2">
+      {visible.length > 0 && <div className="mt-4 grid gap-3">
         {visible.map((lead) => <LeadCard key={`${lead.id}-${lead.updatedAt}`} lead={lead} contexts={contexts} eventById={eventById} />)}
-      </div>
-      {visible.length === 0 && <p className="mt-4 rounded-xl border border-dashed border-amber-300 py-5 text-center text-xs text-amber-700 dark:border-amber-800 dark:text-amber-300">暂无线索。保存 URL 或文字后立即进行离线匹配。</p>}
+      </div>}
 
-      <div aria-label="信息信任层级" className="mt-4 grid gap-2 border-t border-amber-200 pt-3 text-xs sm:grid-cols-2 lg:grid-cols-4 dark:border-amber-900">
+      {(open || visible.length > 0) && <div role="note" aria-label="信息信任层级" className="mt-4 grid grid-cols-2 gap-2 border-t border-zinc-200 pt-3 text-xs dark:border-zinc-800">
         <p><b className="text-amber-700 dark:text-amber-300">社媒线索</b><br /><span className="text-zinc-500">未核验，不写正式数据</span></p>
         <p><b className="text-emerald-700 dark:text-emerald-300">官方演出来源</b><br /><span className="text-zinc-500">确认演出存在</span></p>
         <p><b className="text-sky-700 dark:text-sky-300">官方票务来源</b><br /><span className="text-zinc-500">确认票务入口</span></p>
         <p><b className="text-violet-700 dark:text-violet-300">个人备注</b><br /><span className="text-zinc-500">仅自己可见</span></p>
-      </div>
+      </div>}
     </section>
   );
 }

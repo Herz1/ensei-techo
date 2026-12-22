@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createBudokanSogoSourceAdapter } from "./adapters/budokan-sogo-source.mjs";
 import {
   parseSogoBudokanDetail,
   parseSogoBudokanScheduleIndex,
@@ -94,5 +95,31 @@ assert.deepEqual(twoDay.shows, [
 
 const wrongVenueHtml = detailHtml.replace("日本武道館", "東京国際フォーラム");
 assert.equal(parseSogoBudokanDetail(wrongVenueHtml, detailUrl).ok, false);
+
+const adapter = createBudokanSogoSourceAdapter({
+  generatedAt: "2026-10-01T00:00:00.000Z",
+  months: [{ year: 2026, month: 10 }],
+});
+const collected = await adapter.collect({
+  fetchText: async (url) => (url === scheduleUrl ? scheduleHtml : detailHtml),
+  recordParserResult: async () => {},
+  getRawEvidence: (url) => ({
+    contentHash: `hash:${url}`,
+    contentType: "text/html",
+    httpStatus: 200,
+    fetchedAt: "2026-10-01T00:00:00.000Z",
+  }),
+});
+assert.equal(collected.records.length, 1);
+const fetchedChain = collected.records[0].sourceChain.filter(
+  (entry) => entry.fetchStatus === "success",
+);
+assert.deepEqual(
+  fetchedChain.map((entry) => [entry.role, entry.contentHash, entry.httpStatus]),
+  [
+    ["promoter_schedule", `hash:${scheduleUrl}`, 200],
+    ["promoter_detail", `hash:${detailUrl}`, 200],
+  ],
+);
 
 console.log("SOGO TOKYO Budokan parser smoke passed");

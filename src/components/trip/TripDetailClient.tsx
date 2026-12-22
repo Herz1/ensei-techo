@@ -275,7 +275,7 @@ export default function TripDetailClient({ tripId, events, venues }: { tripId: s
                 return (
                   <article key={event.id} className="rounded-2xl border border-zinc-200 p-3.5 dark:border-zinc-700">
                     <div className="flex flex-wrap items-start justify-between gap-2">
-                      <div><Link href={`/events/${event.id}`} prefetch={false} className="font-bold hover:text-brand-strong">{event.titleJa}</Link><p className="mt-1 text-xs text-zinc-400">{formatJaDate(event.date)} · {event.openTime} 开场 / {event.startTime} 开演 JST</p></div>
+                      <div><Link href={`/events/${event.id}`} prefetch={false} className="font-bold hover:text-brand-strong">{event.titleJa}</Link><p className="mt-1 text-xs text-zinc-400">{formatJaDate(event.date)} · {event.openTime ? `${event.openTime} 开场` : "开场时间未公布"} / {event.startTime} 开演 JST</p></div>
                       {plan ? <span className="rounded-full bg-violet-50 px-2.5 py-1 text-xs font-bold text-violet-700 dark:bg-violet-500/15 dark:text-violet-300">{planStatusLabel(plan)}</span> : <button type="button" onClick={() => upsertPlan(event.id, { intent: "committed", tripStatus: "planning" })} className="print-hide rounded-full bg-amber-100 px-2.5 py-1 text-xs font-bold text-amber-700 dark:bg-amber-500/15 dark:text-amber-300">重新加入个人计划</button>}
                     </div>
                     <p className="mt-2 flex items-center gap-1 text-xs text-zinc-500"><MapPin size={12} /> {[prefecture?.nameZh, venue?.city, venue?.nameJa].filter(Boolean).join(" · ") || "场馆待确认"}</p>

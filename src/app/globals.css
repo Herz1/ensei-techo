@@ -77,14 +77,6 @@ body {
   padding-bottom: env(safe-area-inset-bottom);
 }
 
-/* 品牌渐变文字 */
-@utility text-gradient-brand {
-  background: linear-gradient(120deg, #7c3aed, #d946ef 70%);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-}
-
 @media print {
   .site-header,
   .site-footer,

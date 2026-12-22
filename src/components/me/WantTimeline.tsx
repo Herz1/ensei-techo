@@ -96,6 +96,9 @@ export default function WantTimeline({ plans, events, artists, venues }: { plans
     .filter((item): item is PlannedEvent => Boolean(item.event))
     .sort((left, right) => left.event.date.localeCompare(right.event.date));
 
+  const itemsOf = (id: PlanSectionId) => items.filter((item) => planSection(item.plan) === id);
+  const emptySections = SECTIONS.filter((section) => itemsOf(section.id).length === 0);
+
   return (
     <section>
       <SectionTitle
@@ -103,9 +106,15 @@ export default function WantTimeline({ plans, events, artists, venues }: { plans
         title="演出计划"
         sub="按每一轮申请汇总；历史状态互不覆盖"
       />
-      <div className="grid min-w-0 items-start gap-4 xl:grid-cols-2">
+      {emptySections.length > 0 && (
+        <p className="mb-3 text-sm text-zinc-500 dark:text-zinc-400">
+          暂无：{emptySections.map((section) => section.title).join("、")}
+        </p>
+      )}
+      <div className={`grid min-w-0 items-start gap-4 ${SECTIONS.length - emptySections.length > 1 ? "xl:grid-cols-2" : ""}`}>
         {SECTIONS.map((section) => {
-          const sectionItems = items.filter((item) => planSection(item.plan) === section.id);
+          const sectionItems = itemsOf(section.id);
+          if (!sectionItems.length) return null;
           return (
             <section
               key={section.id}
@@ -124,17 +133,11 @@ export default function WantTimeline({ plans, events, artists, venues }: { plans
                   <p className="text-xs text-zinc-400">{section.sub}</p>
                 </div>
               </div>
-              {sectionItems.length ? (
-                <div className="min-w-0 space-y-3">
+              <div className="min-w-0 space-y-3">
                   {sectionItems.map((item) => (
                     <PlanItem key={item.plan.eventId} item={item} artists={item.event.artistIds.map((id) => artistById.get(id)).filter((artist): artist is ArtistSummary => Boolean(artist))} venue={venueById.get(item.event.venueId)} />
                   ))}
-                </div>
-              ) : (
-                <p className="rounded-xl border border-dashed border-zinc-200 py-6 text-center text-xs text-zinc-400 dark:border-zinc-700">
-                  暂无记录
-                </p>
-              )}
+              </div>
             </section>
           );
         })}

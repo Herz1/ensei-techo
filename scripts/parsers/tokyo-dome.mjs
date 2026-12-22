@@ -112,6 +112,14 @@ function officialEventUrl($, sourceUrl, title) {
   return candidates[0]?.url;
 }
 
+function calendarArtists(title) {
+  const match = title.replace(/^20\d{2}\s+/u, "").match(
+    /^(.+?)(?:\s+(?:WORLD TOUR|DOME (?:TOUR|LIVE)|LIVE TOUR|in TOKYO DOME|\d+-CITY|\d+th Anniversary|Asia 20\d{2}|- )|「)/iu,
+  );
+  if (!match || /フェス|TOUR/iu.test(match[1])) return [];
+  return [match[1]];
+}
+
 function parseTimes(segment) {
   const open = segment.match(/開場\s*(\d{1,2}:\d{2})/u)?.[1];
   const start = segment.match(/開演\s*(\d{1,2}:\d{2})/u)?.[1];
@@ -123,6 +131,46 @@ function parseTimes(segment) {
 
 export function parseTokyoDomeSchedule(html, sourceUrl, { months = [] } = {}) {
   const $ = cheerio.load(html);
+  const selection = $(".js-selectDate__select option[selected]");
+  if (selection.length || $(".m-link-event").length) {
+    const selected = selection.length === 1 && selection.attr("value");
+    const [year, month] = (selected || "").split("-");
+    const expected = months.some((m) => monthKey(m.year, m.month) === selected);
+    if (!/^20\d{2}-(?:0[1-9]|1[0-2])$/u.test(selected) ||
+        (months.length && !expected) || !$(".m-link-event__item .m-link-event__dateText").length) {
+      return { ok: false, reason: "東京ドーム月历缺少目标年月或日期", records: [] };
+    }
+    const records = [];
+    for (const item of $(".m-link-event__item").toArray()) {
+      for (const head of $(item).find(".m-link-event__head").toArray()) {
+        if (cleanText($(head).find(".m-badge").text()) !== "コンサート") continue;
+        const day = cleanText($(item).find(".m-link-event__dateText").text())
+          .match(/^(\d{1,2})月(\d{1,2})日（[^）]+）$/u);
+        const date = day && Number(day[1]) === Number(month) && toIsoDate(year, month, day[2]);
+        if (!date) return { ok: false, reason: "東京ドーム公演日期不明确", records: [] };
+        const link = $(head).find(".m-link-event__title");
+        const title = cleanText(link.text());
+        if (!title || link.length !== 1) return { ok: false, reason: "東京ドーム公演标题不明确", records: [] };
+        const times = cleanText($(head).find(".m-link-event__time").text());
+        const sessions = times.split(/(?=開場)/u).map(cleanText).filter(Boolean);
+        if (!sessions.length) sessions.push("");
+        for (const session of sessions) {
+          if ((session.match(/開演/gu) ?? []).length > 1 ||
+              (sessions.length > 1 && !parseTimes(session).startTime)) {
+            return { ok: false, reason: "東京ドーム开演时间不明确", records: [] };
+          }
+          records.push({
+            date,
+            title,
+            ...parseTimes(session),
+            artistNames: calendarArtists(title),
+            officialEventUrl: link.attr("href") ? normalizeUrl(link.attr("href"), sourceUrl) : undefined,
+          });
+        }
+      }
+    }
+    return { ok: true, records };
+  }
   const bodyText = cleanText($("body").text().replace(/\r?\n/gu, " "));
   if (!bodyText.includes("東京ドームスケジュール")) {
     return {

@@ -90,7 +90,8 @@ export default async function EventDetailPage({
   )) {
     verificationWarnings.push("部分票务信息尚未公布或未说明。");
   }
-  const verificationStale = checkedAtJst < addDays(today, -30);
+  // 已结束的演出不会再更新，不提示过旧。
+  const verificationStale = event.date >= today && checkedAtJst < addDays(today, -30);
   if (verificationStale) {
     verificationWarnings.push("官方信息更新时间已超过 30 天，请以来源页当前内容为准。");
   }
@@ -151,9 +152,11 @@ export default async function EventDetailPage({
         <h1 className="mt-2.5 text-xl leading-snug font-bold sm:text-2xl">
           {event.titleJa}
         </h1>
-        <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
-          {event.titleZh}
-        </p>
+        {event.titleZh !== event.titleJa && (
+          <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+            {event.titleZh}
+          </p>
+        )}
 
         <div className="mt-4 flex flex-wrap items-center gap-2">
           {eventArtists.slice(0, 8).map((a) => (
@@ -196,36 +199,24 @@ export default async function EventDetailPage({
             <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-1 text-sm">
               <span className="flex items-center gap-1.5">
                 <Clock size={14} className="text-zinc-400" />
-                開場 <b>{event.openTime}</b> / 開演 <b>{event.startTime}</b>
+                開場 {event.openTime ? <b>{event.openTime}</b> : <span className="text-zinc-400">官方未写明</span>} / 開演 <b>{event.startTime}</b>
                 <span className="text-xs text-zinc-400">JST</span>
               </span>
               <LocalTime date={event.date} time={event.startTime} label="开演·你的时区" />
             </div>
           </section>
 
-          <TourCompare
-            current={currentSummary}
-            candidates={compareCandidates}
-            eventReferences={eventPlanReferences()}
-            artists={artistSummaries}
-            venues={venueSummaries.filter((item) => compareVenueIds.has(item.id))}
-          />
-
           <TicketOffers event={event} />
-
-          <WantButton eventId={event.id} event={event} artistName={eventArtists[0]?.nameJa} full />
-
-          <TripActions event={event} artistName={eventArtists[0]?.nameJa} />
 
           {/* 票价 */}
           <section className="rounded-2xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-card-dark">
             <h2 className="flex items-center gap-2 text-sm font-bold text-zinc-500 dark:text-zinc-400">
               <Ticket size={15} /> 席种与票价
-              <span className="text-xs font-normal">含税状态以官方标注为准 · 参考汇率非实时</span>
             </h2>
+            <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">含税状态以官方标注为准 · 参考汇率非实时</p>
             <div className="mt-3 divide-y divide-zinc-100 dark:divide-zinc-800">
               {event.tiers.map((t, index) => (
-                <div key={`${t.name}-${index}`} className="flex items-baseline gap-3 py-2.5">
+                <div key={`${t.name}-${index}`} className="flex items-baseline gap-3 py-2.5 [&>:last-child]:ml-auto [&>:last-child]:shrink-0 [&>:last-child]:text-right">
                   <span className="text-sm font-semibold">{t.name}</span>
                   {t.note && (
                     <span className="text-xs text-zinc-400">{t.note}</span>
@@ -281,6 +272,18 @@ export default async function EventDetailPage({
               </div>
             )}
           </section>
+
+          <WantButton eventId={event.id} event={event} artistName={eventArtists[0]?.nameJa} full />
+
+          <TripActions event={event} artistName={eventArtists[0]?.nameJa} />
+
+          <TourCompare
+            current={currentSummary}
+            candidates={compareCandidates}
+            eventReferences={eventPlanReferences()}
+            artists={artistSummaries}
+            venues={venueSummaries.filter((item) => compareVenueIds.has(item.id))}
+          />
         </div>
 
         {/* 侧列:场地 */}
@@ -343,9 +346,9 @@ export default async function EventDetailPage({
                 )}
               </p>
 
-              <div className="mt-4 space-y-2 border-t border-zinc-100 pt-3 dark:border-zinc-800">
+              {(venue.stations.length > 0 || venue.hubAccess.length > 0 || venue.lockers || venue.notes) && <div className="mt-4 space-y-2 border-t border-zinc-100 pt-3 dark:border-zinc-800">
                 <p className="flex items-center gap-1.5 text-xs font-bold text-zinc-500 dark:text-zinc-400">
-                  <Train size={13} /> 交通アクセス
+                  <Train size={13} /> 交通
                 </p>
                 {venue.stations.map((s) => (
                   <p key={s.line + s.station} className="text-xs text-zinc-600 dark:text-zinc-300">
@@ -355,20 +358,20 @@ export default async function EventDetailPage({
                 ))}
                 {venue.hubAccess.map((h) => (
                   <p key={h.from} className="text-xs text-zinc-400">
-                    {h.from} 出发:{h.route}(约 {h.min} 分)
+                    {h.from} 出发：{h.route}（约 {h.min} 分）
                   </p>
                 ))}
                 {venue.lockers && (
                   <p className="rounded-lg bg-amber-50 p-2 text-xs leading-relaxed text-amber-700 dark:bg-amber-500/10 dark:text-amber-300">
-                    🧳 寄物柜:{venue.lockers}
+                    寄物柜：{venue.lockers}
                   </p>
                 )}
                 {venue.notes && (
                   <p className="text-xs leading-relaxed text-zinc-400">
-                    💡 {venue.notes}
+                    {venue.notes}
                   </p>
                 )}
-              </div>
+              </div>}
 
               {venue.model3d && (
                 <Link

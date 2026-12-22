@@ -64,8 +64,8 @@ export default function TourCompare({
           </h2>
           <p className="mt-1 text-xs text-zinc-400">
             {confirmedTour
-              ? `按相同 tourName「${current.tourName}」归组。`
-              : "没有 tourName；以下仅为相同艺人、日期接近的相关场次，不代表已确认属于同一巡演。"}
+              ? `官方巡演名「${current.tourName}」的各场。`
+              : "同一艺人、日期接近的场次；不代表已确认属于同一巡演。"}
           </p>
         </div>
         <span className="rounded-full bg-zinc-100 px-2.5 py-1 text-xs font-semibold text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400">
@@ -118,7 +118,7 @@ export default function TourCompare({
               <div className="flex items-start justify-between gap-2">
                 <div>
                   <p className="font-bold tabular-nums">{formatJaDate(event.date)}</p>
-                  <p className="mt-0.5 text-xs text-zinc-400">{event.openTime} 开场 · {event.startTime} 开演 JST</p>
+                  <p className="mt-0.5 text-xs text-zinc-400">{event.openTime ? `${event.openTime} 开场` : "开场未公布"} · {event.startTime} 开演 JST</p>
                 </div>
                 {plan && <span className="rounded-full bg-violet-50 px-2 py-1 text-xs font-bold text-violet-700 dark:bg-violet-500/15 dark:text-violet-300">{planStatusLabel(plan)}</span>}
               </div>

@@ -137,4 +137,17 @@ const malformed = parseAnabukiArenaScheduleLinks("<html><body>broken</body></htm
 assert.equal(malformed.ok, false);
 assert.deepEqual(malformed.links, []);
 
+const beaver = `<title>【SUPER BEAVER】SUPER BEAVER | あなぶきアリーナ香川</title>
+<p>メインアリーナ</p><h1 class="title-event">【SUPER BEAVER】SUPER BEAVER 「都会のラクダ TOUR 2026-2027 〜ラクダの人生、ゴーゴーゴー〜」</h1>
+<dl class="list-detail">
+<dt>開場時間</dt><dd>2027年2月13日(土) 開場/16:00<br> 2027年2月14日(日) 開場/16:00</dd>
+<dt>開演時間</dt><dd>2027年2月13日(土) 開演/17:00<br> 2027年2月14日(日) 開演/17:00</dd>
+<dt>料金</dt><dd>指定席 10,500円（税込）</dd></dl>`;
+const february = { months: [{ year: 2027, month: 2 }] };
+assert.deepEqual(parseAnabukiArenaDetail(beaver, sourceUrl, february).records
+  .map((r) => [r.date, r.openTime, r.startTime, r.pricesJpy]), [
+  ["2027-02-13", "16:00", "17:00", [10500]], ["2027-02-14", "16:00", "17:00", [10500]],
+]);
+assert.equal(parseAnabukiArenaDetail(beaver.replace("メインアリーナ", "サブアリーナ"), sourceUrl, february).ok, false);
+
 console.log("Anabuki Arena Kagawa source smoke: ok");

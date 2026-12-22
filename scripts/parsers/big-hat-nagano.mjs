@@ -99,6 +99,7 @@ function artistNamesFrom(title, knownArtistNames = new Set()) {
   const normalizedTitle = title.normalize("NFKC");
   const rules = [
     /^(.+?)\s+Ringo\s+Jam\s+Tour\b/iu,
+    /^(.+?)\s+JAMBOREE\s+TOUR\b/iu,
     /^(.+?)\s+LIVE\s+TOUR\b/iu,
     /^(.+?)\s+ARENA\s+TOUR\b/iu,
     /^(.+?)(?=20\d{2}\s+TOUR\b)/iu,

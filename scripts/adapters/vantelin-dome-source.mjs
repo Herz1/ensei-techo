@@ -11,7 +11,7 @@ export function createVantelinDomeSourceAdapter(context) {
     type: "venue_official",
     role: "venue_schedule",
     parserIds: ["vantelin-dome-event-calendar-html"],
-    parserVersion: "1",
+    parserVersion: "2",
     url: "https://www.nagoya-dome.co.jp/sp/eventcalen.php",
     fetchedAt: context.generatedAt,
   };

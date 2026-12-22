@@ -60,6 +60,7 @@ export function createBudokanSogoSourceAdapter(context) {
           });
           const detail = parseSogoBudokanDetail(html, event.url);
           const raw = getRawEvidence(event.url);
+          const scheduleRaw = getRawEvidence(event.scheduleUrl);
           await recordParserResult({
             url: event.url,
             parserId: "sogo-budokan-detail-html",
@@ -117,6 +118,10 @@ export function createBudokanSogoSourceAdapter(context) {
                     sourceId: definition.id,
                     url: event.scheduleUrl,
                     fetchStatus: "success",
+                    contentHash: scheduleRaw?.contentHash,
+                    contentType: scheduleRaw?.contentType,
+                    httpStatus: scheduleRaw?.httpStatus,
+                    fetchedAt: scheduleRaw?.fetchedAt,
                   },
                   {
                     role: "promoter_detail",

@@ -97,7 +97,7 @@ function yokohamaArenaAdapter(context) {
       "generic-jsonld",
       "yokohama-arena-detail-html",
     ],
-    parserVersion: "1",
+    parserVersion: "2",
     url: "https://www.yokohama-arena.co.jp/event/",
     fetchedAt: context.generatedAt,
   };
@@ -145,7 +145,7 @@ function yokohamaArenaAdapter(context) {
             parserId: "yokohama-arena-detail-html",
             status: detail.ok ? "success" : "parser_failed",
             error: detail.ok ? undefined : detail.reason,
-            outputCount: detail.ok ? 1 : 0,
+            outputCount: detail.ok && !detail.unavailable ? 1 : 0,
           });
         } catch (error) {
           details.set(url, {
@@ -172,8 +172,9 @@ function yokohamaArenaAdapter(context) {
         }
       }
       const enriched = records.map((record) => {
-        const detail = details.get(record.sourceUrl);
-        if (!detail) return record;
+        const page = details.get(record.sourceUrl);
+        if (!page) return record;
+        const detail = { ...page, ...page.byDate?.[record.date] };
         const availabilityStatus = detail.ok
           ? "not_found_on_page"
           : detail.availabilityStatus ?? "parser_failed";
@@ -217,6 +218,10 @@ function yokohamaArenaAdapter(context) {
           ],
           fieldAvailability: {
             ...record.fieldAvailability,
+            // 详情页的「日程」栏没有写开场，才算官方未写明。
+            ...(!record.openTime && detail.ok && detail.scheduleText && !/開場|OPEN/iu.test(detail.scheduleText)
+              ? { openTime: "not_found_on_page" }
+              : {}),
             ticketTypes: detail.ok && detail.ticketTypes.length
               ? "published"
               : availabilityStatus,
@@ -407,6 +412,9 @@ function zeppAdapter(context, hall) {
           ),
           fieldAvailability: {
             ...record.fieldAvailability,
+            ...(!record.openTime && !detail.unavailable && detail.openTimes?.length === 0
+              ? { openTime: "not_found_on_page" }
+              : {}),
             ticketTypes: detail.ticketTypes.length
               ? "published"
               : record.fieldAvailability.ticketTypes,
@@ -472,20 +480,29 @@ function sheenaRingoAdapter(context) {
     type: "artist_official",
     role: "artist_official",
     parserIds: ["sheena-tour-html"],
-    parserVersion: "1",
+    parserVersion: "2",
     url: "https://tour.kronekodow.com/bonno_bodai2026/",
     fetchedAt: context.generatedAt,
   };
   return {
     definition,
     async collect({ fetchText, recordParserResult, getRawEvidence }) {
+      // Universal Music's live report confirms the October–November 2026 run.
+      const overlaps = context.months.some(({ year, month }) =>
+        year === 2026 && (month === 10 || month === 11),
+      );
+      if (!overlaps) {
+        return { skipped: true, reason: "目标 collection window 不覆盖煩悩菩提巡演月份", records: [] };
+      }
       const html = await fetchText(definition.url, {
         evidenceRole: "artist_official",
       });
       const records = parseSheenaRingoTour(html, {
         ...definition,
         rawEvidence: getRawEvidence(definition.url),
-      });
+      }).filter((record) => context.months.some(({ year, month }) =>
+        record.date.startsWith(`${year}-${String(month).padStart(2, "0")}-`),
+      ));
       await recordParserResult({
         url: definition.url,
         parserId: "sheena-tour-html",

@@ -119,4 +119,17 @@ const malformed = parseSundomeFukuiScheduleLinks("<html><body>broken</body></htm
 assert.equal(malformed.ok, false);
 assert.deepEqual(malformed.links, []);
 
+const mayList = `イベント情報 Event Schedule<div><a href="/eventinfo/sekainoowari/">SEKAI NO OWARI コンサート</a>
+<dl><dt>開催期間：</dt><dd> 2027.05.01(土) 〜2027.05.02(日) </dd>
+<dt>利用会場：</dt><dd><span>メインホール</span></dd></dl></div>`;
+const mayMonths = [{ year: 2027, month: 5 }];
+assert.equal(parseSundomeFukuiScheduleLinks(mayList, sourceUrl, mayMonths).links.length, 1);
+assert.equal(parseSundomeFukuiScheduleLinks(mayList, sourceUrl, [{ year: 2027, month: 3 }]).links.length, 0);
+const mayTour = `イベント情報 コンサート<dl><dt>催事名</dt><dd>SEKAI NO OWARI ARENA TOUR 2027</dd>
+<dt>利用会場</dt><dd>メインホール</dd><dt>開催時間</dt><dd>
+<p class="block"><span class="check-day">2027/05/01</span> <span class="open-cont">開場17:00/開演18:00</span></p>
+</dd></dl>`;
+assert.deepEqual(parseSundomeFukuiDetail(mayTour, sourceUrl, { months: mayMonths }).records
+  .map((r) => [r.date, r.openTime, r.startTime]), [["2027-05-01", "17:00", "18:00"]]);
+
 console.log("Sundome Fukui source smoke: ok");

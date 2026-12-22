@@ -3,14 +3,18 @@ import { spawn } from "node:child_process";
 import { access, readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { chromium } from "playwright-core";
+import { pickSmokeEvent } from "./smoke-event-fixture.mjs";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const baseUrl = process.env.USER_FLOW_TEST_URL ?? "http://127.0.0.1:3731";
 const testPort = new URL(baseUrl).port || "3731";
-const EVENT_ID = "evt_e912cb05373a12af9141c910";
-const EVENT_TITLE = "森本爵ONEMANLIVE ～Palindrome～";
-const ARTIST_ID = "artist-ext-fc53eec384c52489";
-const ARTIST_NAME = "森本爵";
+const fixture = await pickSmokeEvent(ROOT);
+const EVENT_ID = fixture.event.id;
+const EVENT_TITLE = fixture.event.titleJa;
+const EVENT_DATE = fixture.event.date;
+const VENUE_NAME = fixture.venue.nameJa;
+const ARTIST_ID = fixture.artist.id;
+const ARTIST_NAME = fixture.artist.nameJa;
 const STORAGE_KEYS = [
   "ensei-user-preferences",
   "ensei-event-plans",
@@ -19,14 +23,6 @@ const STORAGE_KEYS = [
   "ensei-social-leads",
   "ensei-wants",
 ];
-
-const events = JSON.parse(await readFile(resolve(ROOT, "src/data/events.json"), "utf8"));
-const artists = [
-  ...JSON.parse(await readFile(resolve(ROOT, "src/data/artists.json"), "utf8")),
-  ...JSON.parse(await readFile(resolve(ROOT, "src/data/artists-ingested.json"), "utf8")),
-];
-assert.equal(events.find((event) => event.id === EVENT_ID)?.titleJa, EVENT_TITLE, "固定 Event ID 已变化");
-assert.equal(artists.find((artist) => artist.id === ARTIST_ID)?.nameJa, ARTIST_NAME, "固定 Artist ID 已变化");
 
 const chromeCandidates = [
   process.env.CHROME_PATH,
@@ -135,6 +131,7 @@ async function runFlow(browser, viewport, label) {
     await page.reload({ waitUntil: "networkidle" });
 
     await page.getByText("让发现页更贴近你的远征", { exact: true }).waitFor();
+    await page.getByRole("button", { name: "开始设置" }).click();
     await page.getByLabel("常驻都道府县").selectOption("tokyo");
     await page.getByLabel("常用出发地").fill("上海虹桥");
     await page.getByLabel("显示币种").selectOption("JPY");
@@ -144,7 +141,7 @@ async function runFlow(browser, viewport, label) {
 
     await page.getByRole("button", { name: "保存社媒线索" }).click();
     await page.getByLabel("社媒 URL").fill("https://www.instagram.com/p/local-test/?utm_source=smoke&igshid=secret");
-    await page.getByLabel("公告文字").fill(`${ARTIST_NAME} ${EVENT_TITLE} 2026/09/04 Zepp Shinjuku`);
+    await page.getByLabel("公告文字").fill(`${ARTIST_NAME} ${EVENT_TITLE} ${EVENT_DATE.replaceAll("-", "/")} ${VENUE_NAME}`);
     await page.getByRole("button", { name: "保存到本机收件箱" }).click();
     await page.getByRole("button", { name: `确认关联：${EVENT_TITLE}` }).waitFor();
     await page.getByRole("button", { name: `确认关联：${EVENT_TITLE}` }).click();
@@ -294,7 +291,7 @@ async function runFlow(browser, viewport, label) {
     const summaryAfterTicketed = await page.getByTestId("application-summary").innerText();
     assert.match(summaryAfterTicketed, /付款 是 · 出票 是/u);
 
-    const tripName = `${ARTIST_NAME} 09/04 远征`;
+    const tripName = `${ARTIST_NAME} ${EVENT_DATE.slice(5).replace("-", "/")} 远征`;
     const quickTripButton = applicationCards.nth(1).getByRole("button", { name: "创建远征并进入" });
     await quickTripButton.waitFor();
     await quickTripButton.click();
@@ -305,8 +302,8 @@ async function runFlow(browser, viewport, label) {
     await page.getByLabel("交通段状态").selectOption("confirmed");
     await page.getByLabel("交通段出发地").fill("Zepp Shinjuku");
     await page.getByLabel("交通段到达地").fill("羽田机场");
-    await page.getByLabel("交通段出发时间").fill("2026-09-04T19:00");
-    await page.getByLabel("交通段到达时间").fill("2026-09-04T20:00");
+    await page.getByLabel("交通段出发时间").fill(fixture.legDepartAt);
+    await page.getByLabel("交通段到达时间").fill(fixture.legArriveAt);
     await page.getByLabel("交通段时长").fill("60");
     await page.getByLabel("交通段参考链接").fill("https://example.com/train/001");
     await page.getByRole("button", { name: "添加交通段" }).click();
@@ -340,7 +337,7 @@ async function runFlow(browser, viewport, label) {
     await page.getByRole("heading", { name: "演出日模式" }).waitFor();
     await page.getByLabel("Now Next 倒计时").waitFor();
     await page.getByText("已出票", { exact: true }).waitFor();
-    await page.getByText("Zepp Shinjuku(TOKYO)", { exact: true }).waitFor();
+    await page.getByText(VENUE_NAME, { exact: true }).waitFor();
     await page.getByText("平台／通用建议", { exact: true }).first().waitFor();
     await page.getByRole("button", { name: "标记完成：手机电量与充电设备（通用准备建议）" }).click();
     await page.waitForFunction((eventId) => {
@@ -595,7 +592,7 @@ try {
   browser = await chromium.launch({ executablePath, headless: true });
   await runFlow(browser, { width: 375, height: 812 }, "手机");
   await runFlow(browser, { width: 1440, height: 900 }, "桌面");
-  console.log(`用户流程测试通过：固定 Event ${EVENT_ID} / Artist ${ARTIST_ID}；375×812 与 1440×900 的社媒匹配/未匹配、独立申请、远征 v2 交通段/冲突/演出日、v1 迁移及 v5 备份恢复正常。`);
+  console.log(`用户流程测试通过：Event ${EVENT_ID} / Artist ${ARTIST_ID}；375×812 与 1440×900 的社媒匹配/未匹配、独立申请、远征 v2 交通段/冲突/演出日、v1 迁移及 v5 备份恢复正常。`);
 } finally {
   if (browser) await browser.close();
   if (server && server.exitCode === null) {

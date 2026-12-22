@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { normalizeName } from "./event-ingest-lib.mjs";
-import { parseMarineMesseASchedule } from "./parsers/marine-messe-a.mjs";
+import { parseMarineMessePage, parseMarineMesseASchedule } from "./parsers/marine-messe-a.mjs";
 
 const knownArtistNames = new Set([
   "GENERATIONS",
@@ -113,5 +113,24 @@ const wrongMonth = parseMarineMesseASchedule(
 );
 assert.equal(wrongMonth.ok, false);
 assert.equal(wrongMonth.records.length, 0);
+
+// /messe/event renders this public CMS row instead of HTML event cards.
+const cmsRow = { document: { fields: { default: { mapValue: { fields: {
+  title: { stringValue: "Travis Japan Concert Tour 2027 Jewelry Basket" },
+  tZdl9ryM: { mapValue: { fields: { title: { stringValue: "コンサート" } } } },
+  zu0OnEpi: { document: { fields: { default: { mapValue: { fields: {
+    slug: { stringValue: "messe-a" },
+  } } } } } },
+  RIeOyB9L: { stringValue: "2.13(土)1部 13:00～／2部 18:00～<br>2.14(日) 14:00～" },
+} } } } } };
+const feb = [{ year: 2027, month: 2 }];
+assert.deepEqual(parseMarineMessePage([cmsRow], feb).records.map((r) => [r.date, r.openTime, r.startTime]), [
+  ["2027-02-13", undefined, "13:00"], ["2027-02-13", undefined, "18:00"],
+  ["2027-02-14", undefined, "14:00"],
+]);
+const variant = (from, to) => JSON.parse(JSON.stringify(cmsRow).replace(from, to));
+assert.equal(parseMarineMessePage([variant("messe-a", "messe-b")], feb).ok, false);
+assert.deepEqual(parseMarineMessePage([variant("コンサート", "展示会等")], feb).records, []);
+assert.equal(parseMarineMesseASchedule("<title>404｜FUKUOKA CONVENTION CENTER</title>", "https://www.marinemesse.or.jp/messe/event", { year: 2027, month: 2 }).ok, false);
 
 console.log("Marine Messe Fukuoka A source smoke passed");

@@ -7,11 +7,6 @@ import {
 import { isSpecificTicketUrl } from "./ticket-url.mjs";
 
 const LARGE_ARENA_TYPES = new Set(["メインアリーナ", "スタジアム"]);
-const EXCLUDED_CATEGORIES = new Set([
-  "スポーツ",
-  "集会・式典・セミナー",
-  "物販・展示会",
-]);
 
 function monthHeading(year, month) {
   return `${year}年${month}月のイベント`;
@@ -38,12 +33,12 @@ function isEventDetailUrl(value, sourceUrl) {
   }
 }
 
-function eventContainers($) {
+function eventContainers($, sourceUrl) {
   const nodes = $("article,li,div").toArray().filter((element) => {
     const text = cleanText($(element).text());
     if (!/開催日/u.test(text) || !/会場タイプ/u.test(text)) return false;
     return $(element).find("a[href]").toArray().some((anchor) =>
-      isEventDetailUrl($(anchor).attr("href"), "https://www.saitama-arena.co.jp/schedule/"),
+      isEventDetailUrl($(anchor).attr("href"), sourceUrl),
     );
   });
   const set = new Set(nodes);
@@ -106,12 +101,12 @@ export function parseSaitamaArenaScheduleIndex(html, sourceUrl, { year, month })
   }
 
   const events = [];
-  for (const element of eventContainers($)) {
+  for (const element of eventContainers($, sourceUrl)) {
     const text = cleanText($(element).text());
     const venueType = venueTypeFrom(text);
     if (!LARGE_ARENA_TYPES.has(venueType)) continue;
     const category = categoryFrom(text);
-    if (EXCLUDED_CATEGORIES.has(category)) continue;
+    if (category !== "コンサート・ショー") continue;
 
     const detail = titleAndDetailUrl($, element, sourceUrl);
     if (!detail.title || !detail.url) continue;
@@ -248,7 +243,7 @@ function artistNamesFromTitle(value) {
   const patterns = [
     /^(.+?)[「『]/u,
     /^(.+?)\s*[|｜]\s*/u,
-    /^(.+?)\s+(?:WORLD\s+TOUR|CONCERT\s+TOUR|LIVE\s+TOUR|TOUR|SPECIAL\s+LIVE|FAN\s*MEETING|CAST\s+LIVE)/iu,
+    /^(.+?)\s+(?:ONEMAN\s+TOUR|WORLD\s+TOUR|CONCERT\s+TOUR|LIVE\s+TOUR|TOUR|SPECIAL\s+LIVE|FAN\s*MEETING|CAST\s+LIVE)/iu,
   ];
   for (const pattern of patterns) {
     const match = title.match(pattern);

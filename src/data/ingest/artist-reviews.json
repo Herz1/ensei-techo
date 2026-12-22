@@ -1,182 +1,818 @@
 {
   "schemaVersion": 2,
-  "verifiedAt": "2026-07-30T05:26:13.350Z",
-  "reviewer": "codex-p1-lineup-evidence-audit-2026-07-30",
-  "batchHash": "b81f915a4d73ef63f9828be3e2dfb0e890c0e065505361fb13e6aed1058e6b12",
+  "verifiedAt": "2026-12-22T09:47:50.457Z",
+  "reviewer": "claude-opus-name-review-2026-12-22",
+  "batchHash": "0ae7fae9eec3f88c5a1b3cafb31b77876050f76daa7a185945859c5e88e57645",
   "approved": [
     {
-      "id": "artist-ext-ee986c75042337ed",
-      "evidenceHash": "26baaaf365124d35647fa1bc7cf134ed5a09dc6757e77aed25a3fdd698624135"
-    },
-    {
-      "id": "artist-ext-1f0f80fd1e51a991",
-      "evidenceHash": "79e1db742a3d20ff13a562891ff7b80287c82c5a1415f27b26c74548a54e7c75"
-    },
-    {
-      "id": "artist-ext-f9287c5eb0aeac28",
-      "evidenceHash": "6b3694b389691240a00e3cb9bdeb3ccd22ba5c89c5ac3393aa979ffee167a5e4"
-    },
-    {
-      "id": "artist-ext-f9f795adda613844",
-      "evidenceHash": "032f8fc96bfbf7d3b2b0e195b67751996a0b638ddc911ca05b84b917bd748114"
-    },
-    {
-      "id": "artist-ext-f1cefbfbd437ec63",
-      "evidenceHash": "81523b97412c51de16afc885ff570560e0de5bf0ca51bbe9faf0e1742b6e529f"
-    },
-    {
-      "id": "artist-ext-f432236f1a51c19d",
-      "evidenceHash": "a72917647fdcb2bd5a0e0035ee47c193144fd1febe62c16cbe21039a3f0ed600"
-    },
-    {
-      "id": "artist-ext-78103532c7eeb1a5",
-      "evidenceHash": "9e4e163a551f940b25671c1c5fe1af73a686985fc2bfd80c3696af30c65f4786"
-    },
-    {
-      "id": "artist-ext-ded9d836543a81e7",
-      "evidenceHash": "9d5045e9928d5ebd90aede9e2efeb85c3aa221e11008c3a5b788c9e1e62fdd8d"
-    },
-    {
-      "id": "artist-ext-0ae680e94043034d",
-      "evidenceHash": "48b0059f10aa7b11730d45759d13fe20d737b21a6441b698026495d36b702906"
-    },
-    {
-      "id": "artist-ext-20592bfcb0e75c39",
-      "evidenceHash": "0566df24610c549706d220b420f692fcf9ac57d81198a4d0eb47c53d7cb8fe61"
-    },
-    {
-      "id": "artist-ext-937a3df0cd4b8306",
-      "evidenceHash": "58abf07e6f820f6846854e15903a64ee8a692c00f7e2b3e59992691193dd3431"
-    },
-    {
-      "id": "artist-ext-209f307b9fc21008",
-      "evidenceHash": "9ee0ea7044cfc7a8664badd28449243bcba8b376a65c8091645062a3d4c37fee"
-    },
-    {
-      "id": "artist-ext-6c6db9b1f31cd11c",
-      "evidenceHash": "4e7c26c8bbfc2dea6ad5ca275de861bb97c2bc89185ea79cd1ceb1643b132e90"
-    },
-    {
-      "id": "artist-ext-f01bbd3c9ef21e97",
-      "evidenceHash": "6b480187e50480a87db8ac5cc143a6909dd971f04d4e2ddb645fe227ccb2d63e"
-    },
-    {
-      "id": "artist-ext-1573945484b3e5dc",
-      "evidenceHash": "e6f0624113f610ffa2757ac24a0661ce1476cc64f642d5d76687173c263b314c"
-    },
-    {
-      "id": "artist-ext-f8cc71edc5378893",
-      "evidenceHash": "4c591217a0af7cef016b7c9e6e34a4a47b6d7220d9bf4a5721a4e9fb36471e02"
-    },
-    {
-      "id": "artist-ext-49f54058897858f8",
-      "evidenceHash": "2ed476663f8f97d21f5846741ef155aaf8394f5c855b5479fb6c52fc63be90dd"
-    },
-    {
-      "id": "artist-ext-18ccde571f694a64",
-      "evidenceHash": "dac2fe50da5e633c476088dc50a71e1678aa3c0f32c9ea4d346829c74d30cc79"
-    },
-    {
-      "id": "artist-ext-e32ff99d7e1039ba",
-      "evidenceHash": "efb224d89d195cb6091041d5ab76caf41b5fea48c79d4238863eb99745b202fa"
-    },
-    {
-      "id": "artist-ext-44eda92b789bc1fc",
-      "evidenceHash": "7defc096b5da7ac6e57d5052deefd629390aad0a2179ebe5f59f281d738dfda3"
-    },
-    {
-      "id": "artist-ext-cd611fbf089fe3d2",
-      "evidenceHash": "d58ff38ee2e4e1085ef6cd7305d3c46f2859c941368084c3b2542e32e5d16182"
-    },
-    {
-      "id": "artist-ext-737cbd3ff6169316",
-      "evidenceHash": "ca44aed7bd9def2cb506fba5a35b63dc3c2657880088d84b2b56588425ef6919"
-    },
-    {
-      "id": "artist-ext-2a0b6287a0e65cff",
-      "evidenceHash": "2e15a0a077412ee5e0dd796ccf2166b72d5ad3c74a22f1a2e435102ef35b0e30"
-    },
-    {
-      "id": "artist-ext-f49f3b8e2f439c94",
-      "evidenceHash": "2dfc8cf2e7d98feaef948583ab4fe88b5e8f3f31db75041a77a97b0467c2ab69"
-    },
-    {
-      "id": "artist-ext-7f41a1bd34b0005c",
-      "evidenceHash": "22fd933e0a9a79df08d609f456d91ab4290165b2ccd60d1425bdd755f55ff3e2"
-    },
-    {
-      "id": "artist-ext-2e79a4fb6568108a",
-      "evidenceHash": "9cecfcc9e58a3de4d2079d8bd3506739486284e71a38830d5651f2f4960f9744"
-    },
-    {
-      "id": "artist-ext-2dc512bfd5f0fee2",
-      "evidenceHash": "78ab21f3a29a89db67197fe63aada364514e512bd6cf6887cd1fe400d677b20d"
-    },
-    {
-      "id": "artist-ext-4f682b71153ffa91",
-      "evidenceHash": "3d29bb7359c09458592abbaa0825b1e986f9d75ae1b3306199e68cd6d1224120"
-    },
-    {
-      "id": "artist-ext-b5679ea7383b47df",
-      "evidenceHash": "06836de33a8f8983a0ac29d025530efd8741fdd98a80e5fc6bea61263a8d9901"
-    },
-    {
-      "id": "artist-ext-3100486406b39efc",
-      "evidenceHash": "f3debcde0e98c03d6e1f0b7ffb74c5ed31b4472c408e317919910fb8c9a3fd54"
-    },
-    {
-      "id": "artist-ext-8159410873244d1e",
-      "evidenceHash": "00644b6063b8f19dd7ce98590c4e4f4a0c697c27e80197da252703e06aa831c7"
-    },
-    {
-      "id": "artist-ext-21305f1bcd615275",
-      "evidenceHash": "6ba393883c73fc2cb68b488ac814d0ae020d13d07029a7a05a392725b761b05c"
-    },
-    {
-      "id": "artist-ext-b18aaa6c6b929b86",
-      "evidenceHash": "1ea14f73cae009c473511db8ebc46e884619cf67fa2e113d93ba1dbb2abee4bf"
-    },
-    {
-      "id": "artist-ext-3abdaa5ba7674bd2",
-      "evidenceHash": "f929b0c103541105deb1909a7027784f7aa700060765f7bbaef96c3fbdd9fbb0"
-    },
-    {
-      "id": "artist-ext-84abb794c0ab2638",
-      "evidenceHash": "ec33c1395549db2a87f35b13ce1ff50ce086f989e6b30f862f6be879bdf54483"
-    },
-    {
-      "id": "artist-ext-46bcbaf7d5fc6827",
-      "evidenceHash": "69ef3c833e52a4e0ca9b72799c1656b352564d2c86c04d2da6539c41134a005e"
+      "id": "artist-ext-55ab75d85a136dfe",
+      "evidenceHash": "8d84ee4dd1045e366e52745d4703180921be1082714f7298c4fa08ae6064d898"
     }
   ],
   "rejected": [
     {
-      "id": "artist-ext-d1d5eab8bb6b07cb",
-      "reason": "page_label_not_artist"
+      "id": "artist-ext-a2aa4028ae260b66",
+      "reason": "name_not_individually_reviewed"
     },
     {
-      "id": "artist-ext-9e1fc871f1491c04",
-      "reason": "truncated_with_annotation"
+      "id": "artist-ext-033dd5a87238ebec",
+      "reason": "name_not_individually_reviewed"
     },
     {
-      "id": "artist-ext-8b0026f504f5fe79",
-      "reason": "event_or_venue_label_not_artist"
+      "id": "artist-ext-3ca2051e5a0d549c",
+      "reason": "name_not_individually_reviewed"
     },
     {
-      "id": "artist-ext-2a95e2ef9e4d24f0",
-      "reason": "page_label_not_artist"
+      "id": "artist-ext-364b0ad0f189aca1",
+      "reason": "name_not_individually_reviewed"
     },
     {
-      "id": "artist-ext-bc691003939b33f2",
-      "reason": "page_label_not_artist"
+      "id": "artist-ext-671dc2ab56dd99c6",
+      "reason": "name_not_individually_reviewed"
     },
     {
-      "id": "artist-ext-23ddc4c9d300510f",
-      "reason": "event_or_venue_label_not_artist"
+      "id": "artist-ext-739aa64fa702841b",
+      "reason": "name_not_individually_reviewed"
     },
     {
-      "id": "artist-ext-0138fe6d02f376af",
-      "reason": "event_or_venue_label_not_artist"
+      "id": "artist-ext-029fe7353552a7eb",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-5f12572f25619e70",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-bd09666355d65220",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-767d637926a92e9a",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-640b9096b6f1a384",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-502473935010cc5d",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-179646d944f04d86",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-51c0ab881f0cfaeb",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-8a71dcfee5350395",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-3a983b6217dd5775",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-f7a0b7bbcf8d5822",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-550b1f80806c8e3a",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-a39fa7fc332e90c3",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-31724da99f891653",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-4eeb8dc7d033ab6d",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-bb65580a549b46b8",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-e3a8cd5f784e3ca0",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-dbd2fbf0bfa791c6",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-5932048d754658d6",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-6188fd7716c4486f",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-087feb87c6607fa0",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-187c0a4c61b6b859",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-b0828fe1435ba6b2",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-2976e67db2d8bac3",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-b574d5b3da5330a5",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-78a58628632bdf15",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-7553954d195fdba2",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-18dcbfe7c7ab238b",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-43f114f2edff1778",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-fbd671092c44197f",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-cc4cb03e9fb0fcdd",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-27b3387980fd51f1",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-10527533c583446f",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-155147d943b2226e",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-66b91a987fac2d23",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-cf466ba08873893f",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-dc3502c0b43a9221",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-182e3801a5b82d56",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-16d96593ec465938",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-c32cfea3b59d1cea",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-4ceb2bc36890e0e6",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-524c1b06c969f7c2",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-8dccd9a3a856b475",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-794dec89610c9f65",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-4160cef9684dc728",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-5bb4c9335ef3e9ce",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-ba42d417b722e17e",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-bd56d2cf674daafd",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-9b6f3655f178b777",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-f7f9acaa20d7f716",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-77d9083f12b1d907",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-cea276b4b75cb487",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-5e9171af03925833",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-b988c716031ae750",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-70975e0cf0e2d20b",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-5e9562c786d9ca04",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-c0c9c19e62b7ae75",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-da61d17313dfe33b",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-dc204358dc6b6d81",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-c7e80ef1d5a37406",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-160bd98821e57e59",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-6f87de182d27db6c",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-d07e7775256d75e3",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-ab0f4de8e463ff02",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-8198735e65b7edc0",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-82ddf5ea284eece1",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-0481d2ed5c6d8387",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-17cbf790f07117a4",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-3b01df1a447ecf3a",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-129621f3feb23882",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-d8505e4efdf712ea",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-6979127dc529d90a",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-15c9275b50f622b6",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-a92159f0fe288b07",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-3d27ab641d7ff9f5",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-9c1d3b6a9f40ed2e",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-22dd442625387373",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-d75e45c7244d1831",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-0636acc511f9b605",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-d2435e88f3575be3",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-023eebe0943afc95",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-1202aaed7a37ca8c",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-52c0e69bbc79be11",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-68a313b92ec59a2d",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-a3885dfbae526cb5",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-e90c560ecb639870",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-f5a50a38c80366db",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-d19c614964e21dfc",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-5d540dd0655ea907",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-00154761637ca746",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-2fa60e507a343d71",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-5932153f4ecb53c4",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-ea8dd56f119b39a0",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-c75f551dda4b21b8",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-5b9267b43b40b8ba",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-2aad32204f068f10",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-d46275edbff130e1",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-ec0dd3df72bad9c2",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-5d7b4bddaa404051",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-74a51c3ce9ff0255",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-167b2d23bfcadbc8",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-79c183182eb791b4",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-ac203c9843b5bd8c",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-c64270c190269f17",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-7c3300cc34bffd30",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-98a286d52359d07b",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-5bbad634a53dee0d",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-18c76b5a4a409a0a",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-c7354f062b70db12",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-dc4fdd9a429280d5",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-abda6a60b4097eed",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-4f57c1bff9ad00cc",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-cac898a221136b35",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-aeb5baf9d280f18b",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-48b2769a272c373b",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-d88b05092831f9ed",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-b250d777e80e3be0",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-1ba2f829622aaf01",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-784a60cb46a904e7",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-1088862ed7563d59",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-5eeead373aa2601c",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-2bf3c2d47e356663",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-064c0ec73f7f417d",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-beed556ae64532bf",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-6a6295ddef10e946",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-2fc1ba22faccfdbb",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-d0000274b1798abf",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-38eb813eb40e3f93",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-3a1fd707b4950098",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-e1563c9222bb6a07",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-3ad7ad07a08754dd",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-ec6b64f31af43e90",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-f1bb5650fde83838",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-71a984694a39761c",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-9711f6038748b132",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-77cb4b16c55e21c5",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-f1d24572942b6a80",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-b65fab399e9c0c2e",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-7a18a22cd66c47ec",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-4e2717631a0e2928",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-1c30938f861c6067",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-03c89931990c8226",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-15b496280eacb38c",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-0e485c1dfeb8b7f7",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-f978614108e21739",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-18063d877d658b00",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-e087816fccc9278c",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-7569ae40fa4c455f",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-a7eeae90c12f0e98",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-2a6b37d527865580",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-2933eb35c26dfc43",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-29c33c4900848f48",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-fa29811fca73345c",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-f1eea40346377b7e",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-bd3fbcc59847abf9",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-a77fa547ab943efc",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-b65eb1f1fb120882",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-3a8c1841a5164392",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-361d8f712f1dce37",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-02fe73467623d92b",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-823d5c1f2826144b",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-d357eb4a8575072e",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-3d544312dce8fbf8",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-99b2997412980020",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-5a3bfd76aa5da1cf",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-a72acd1aca041532",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-6f479a0195e450c8",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-a2f765892817334c",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-cb5ca9a009eff1c0",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-4c670ea864fae880",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-ede4c5a6de842bf4",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-98b927dd75ecf643",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-3f14859a3acee773",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-48fdcad582ec96c5",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-fe949e56c9bde41d",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-b959f4f8ab41be12",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-b2e9232b295c2e00",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-663ff8ff06a8e6c1",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-67a423b6f0d2e15c",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-4c59eebb02ac1b22",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-5ab4eb7d7748daed",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-16cb3a45bc1b2bf8",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-0a82b2b4e2aecc37",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-92e06366573d18a9",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-8b7b91e0001c6971",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-9af3abfae28bc770",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-e61474d7bdcfbda3",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-2371b0da0a97043d",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-e877cedf0a9afa4d",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-3f41f711a84a0451",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-1eb6a1b80e71a189",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-4834c87e2efaf726",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-02a9cbfd8e5bd617",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-f085b7e5db235b5a",
+      "reason": "name_not_individually_reviewed"
+    },
+    {
+      "id": "artist-ext-97fb8f9667a67ed0",
+      "reason": "name_not_individually_reviewed"
     }
   ]
 }

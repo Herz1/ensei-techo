@@ -35,10 +35,10 @@ try {
 const events = JSON.parse(await readFile(new URL("../src/data/events.json", import.meta.url), "utf8"));
 const offerEvent = events.find((event) => (event.ticketOffers ?? []).some((offer) => !["support", "refund"].includes(offer.urlKind)));
 assert.ok(offerEvent, "正式数据中没有可用于页面验收的 TicketOffer");
-const staleEvent = events.find((event) => (event.ticketOffers ?? []).some((offer) => {
+const isStaleAt = (event, at) => (event.ticketOffers ?? []).some((offer) => {
   const verified = Date.parse(offer.lastVerifiedAt ?? "");
-  return !Number.isFinite(verified) || Date.now() - verified > 30 * 86_400_000;
-})) ?? offerEvent;
+  return !Number.isFinite(verified) || at - verified > 30 * 86_400_000;
+});
 const channelSoldOutEvent = events.find((event) =>
   event.status !== "sold_out" && (event.ticketOffers ?? []).some((offer) => offer.inventoryStatus === "sold_out"),
 );
@@ -73,10 +73,32 @@ try {
   const desktop = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   await verifyTrustPage(desktop, offerEvent, "1440px 桌面端");
 
-  if (staleEvent) {
-    await desktop.goto(`${baseUrl}/events/${staleEvent.id}`, { waitUntil: "domcontentloaded" });
-    await desktop.getByText("信息可能过旧", { exact: true }).first().waitFor({ state: "visible" });
+  if (!isStaleAt(offerEvent, Date.now())) {
+    assert.equal(
+      await desktop.getByText("信息可能过旧", { exact: true }).count(),
+      0,
+      "刚核验的票务信息被错误标记为过旧",
+    );
   }
+
+  // 数据刚更新时没有天然过旧的演出，因此把浏览器时钟拨到核验 40 天之后来验证提示。
+  // 已结束的演出不会再更新，不提示过旧；所以提示要用那时仍未开演的场次来验证。
+  const laterTime = new Date(Date.now() + 40 * 86_400_000);
+  const laterDate = laterTime.toISOString().slice(0, 10);
+  const withOffers = events.filter((event) => (event.ticketOffers ?? []).some((offer) => !["support", "refund"].includes(offer.urlKind)));
+  const upcomingLater = withOffers.find((event) => event.date > laterDate);
+  const endedLater = withOffers.find((event) => event.date < laterDate);
+  assert.ok(upcomingLater, "没有 40 天后仍未开演且带票务渠道的演出，无法验证过旧提示");
+  const later = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+  await later.clock.setFixedTime(laterTime);
+  await later.goto(`${baseUrl}/events/${upcomingLater.id}`, { waitUntil: "domcontentloaded" });
+  await later.getByText("信息可能过旧", { exact: true }).first().waitFor({ state: "visible" });
+  if (endedLater) {
+    await later.goto(`${baseUrl}/events/${endedLater.id}`, { waitUntil: "domcontentloaded" });
+    await later.getByText(/^上次核验：/u).first().waitFor({ state: "visible" });
+    assert.equal(await later.getByText(/信息可能过旧/u).count(), 0, "已结束的演出不应提示过旧");
+  }
+  await later.close();
 
   if (channelSoldOutEvent) {
     await desktop.goto(`${baseUrl}/events/${channelSoldOutEvent.id}`, { waitUntil: "domcontentloaded" });

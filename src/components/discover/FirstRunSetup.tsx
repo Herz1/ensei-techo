@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Check, MapPin, Settings2, SkipForward, UserPlus } from "lucide-react";
+import { Check, MapPin, Settings2, UserPlus } from "lucide-react";
 import { prefectures } from "@/data/prefectures";
 import type { ArtistSummary } from "@/lib/types";
 import {
@@ -24,6 +24,7 @@ export default function FirstRunSetup({
 }) {
   const { preferences, updatePreferences } = usePreferences();
   const { items: followedIds, toggle } = useFollows();
+  const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [homePrefecture, setHomePrefecture] = useState(
     preferences.homePrefecture ?? "",
@@ -57,25 +58,34 @@ export default function FirstRunSetup({
   };
 
   return (
-    <section className="rounded-3xl border border-violet-200 bg-violet-50/70 p-4 sm:p-6 dark:border-violet-900 dark:bg-violet-500/10">
-      <div className="flex flex-wrap items-start justify-between gap-3">
+    <section className="rounded-xl border border-violet-200 bg-violet-50/70 p-4 dark:border-violet-900 dark:bg-violet-500/10">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <p className="flex items-center gap-2 text-base font-bold">
             <Settings2 size={17} className="text-brand-strong dark:text-violet-300" />
             让发现页更贴近你的远征
           </p>
-          <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
-            可跳过，设置仅保存在本机，之后仍可回来修改。
+          <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+            选好关注艺人和常驻地区，首页会先列出你能去的现场。设置只存在本机。
           </p>
         </div>
-        <button
-          type="button"
-          onClick={() => finish("skipped")}
-          className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-semibold text-zinc-400 hover:bg-white hover:text-zinc-700 dark:hover:bg-zinc-900 dark:hover:text-zinc-200"
-        >
-          <SkipForward size={13} /> 暂时跳过
-        </button>
+        <div className="flex items-center gap-2">
+          {!open && (
+            <button type="button" aria-expanded={open} onClick={() => setOpen(true)} className="min-h-11 rounded-xl bg-brand px-4 text-sm font-bold text-white hover:bg-brand-strong">
+              开始设置
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={() => finish("skipped")}
+            className="min-h-11 rounded-xl px-3 text-sm font-semibold text-zinc-600 hover:bg-white hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
+          >
+            暂时跳过
+          </button>
+        </div>
       </div>
+
+      {open && <>
 
       <div className="mt-5 grid gap-5 lg:grid-cols-2">
         <div>
@@ -175,6 +185,7 @@ export default function FirstRunSetup({
       >
         <Check size={15} /> 保存并开始发现
       </button>
+      </>}
     </section>
   );
 }

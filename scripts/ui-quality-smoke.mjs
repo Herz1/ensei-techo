@@ -1,20 +1,23 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { access, readFile } from "node:fs/promises";
+import { access } from "node:fs/promises";
 import { resolve } from "node:path";
 import { chromium } from "playwright-core";
+import { pickSmokeEvent } from "./smoke-event-fixture.mjs";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const baseUrl = process.env.UI_QUALITY_TEST_URL ?? "http://127.0.0.1:3732";
 const testPort = new URL(baseUrl).port || "3732";
-const EVENT_ID = "evt_e912cb05373a12af9141c910";
-const EVENT_TITLE = "森本爵ONEMANLIVE ～Palindrome～";
-const SEARCH_QUERY = "森本爵";
+const fixture = await pickSmokeEvent(ROOT);
+const EVENT_ID = fixture.event.id;
+const EVENT_TITLE = fixture.event.titleJa;
+const SEARCH_QUERY = fixture.artist.nameJa;
+// 官方未公布受付时间时页面没有可换算的时刻，此时不检查时区显示。
+const HAS_OFFICIAL_TICKET_TIME = fixture.event.ticketOffers.some((offer) =>
+  offer.startAt || offer.endAt || offer.resultAt || offer.paymentDeadline);
 const TRIP_ID = "trip-goal-7d-smoke";
 const TRIP_NAME = "Goal 7D 视口检查远征";
 
-const events = JSON.parse(await readFile(resolve(ROOT, "src/data/events.json"), "utf8"));
-assert.equal(events.find((event) => event.id === EVENT_ID)?.titleJa, EVENT_TITLE, "固定 Event ID 已变化");
 
 const chromeCandidates = [
   process.env.CHROME_PATH,
@@ -115,13 +118,13 @@ const seed = {
     trips: [{
       id: TRIP_ID,
       name: TRIP_NAME,
-      startDate: "2026-09-04",
-      endDate: "2026-09-05",
+      startDate: fixture.event.date,
+      endDate: fixture.nextDate,
       origin: "上海虹桥",
       eventIds: [EVENT_ID],
       budgetItems: [{ id: "budget-ticket", category: "ticket", label: "票款", amountJpy: 20000 }],
       checklist: [{ id: "check-smoke", label: "确认电子票", done: false }],
-      customItems: [{ id: "custom-smoke", date: "2026-09-04", time: "14:00", label: "抵达新宿", kind: "transport" }],
+      customItems: [{ id: "custom-smoke", date: fixture.event.date, time: "10:00", label: "抵达会场城市", kind: "transport" }],
       eventEndOverrides: {},
       bufferMinutes: 90,
       ignoredConflictKeys: [],
@@ -190,7 +193,9 @@ async function runViewport(browser, viewport, label) {
     await page.getByText("最近核验", { exact: true }).waitFor();
     await page.getByText("本场明确要求 · 官方页", { exact: true }).first().waitFor();
     await page.getByText("平台准备建议 · 非本场明确要求", { exact: true }).first().waitFor();
-    assert.ok(await page.getByText(/Asia\/Shanghai/u).count() > 0, `${label} 官方票务时间未显示用户本地时区`);
+    if (HAS_OFFICIAL_TICKET_TIME) {
+      assert.ok(await page.getByText(/Asia\/Shanghai/u).count() > 0, `${label} 官方票务时间未显示用户本地时区`);
+    }
     assert.ok(await page.getByText(/参考/u).count() > 0, `${label} 未显示 USD 参考价说明`);
 
     await gotoAndCheck(page, "/me", `${label} 我的`);

@@ -7,8 +7,10 @@ import ingestedArtistsJson from "./artists-ingested.json";
 import venuesJson from "./venues.json";
 import ingestedVenuesJson from "./venues-ingested.json";
 import eventsJson from "./events.json";
+import archivedEventsJson from "./events-archive.json";
 
-// events.json 只能由 scripts/publish-events.mjs 从已审核候选生成。
+// events.json 与 events-archive.json 只能由 scripts/publish-events.mjs 生成。
+// 归档是演出日已过的历史记录：本机计划和远征仍会引用它们。
 export const artists = [
   ...(artistsJson as unknown as Artist[]),
   ...(ingestedArtistsJson as unknown as Artist[]),
@@ -30,7 +32,10 @@ function displayStatus(event: EventItem, offers: TicketOffer[], today: string): 
 
 // 官方页面的阶段会随日期推进；加载时重算状态，避免显示过期受付。
 const today = todayJst();
-export const events = (eventsJson as unknown as EventItem[]).map((event) => {
+export const events = [
+  ...(archivedEventsJson as unknown as EventItem[]),
+  ...(eventsJson as unknown as EventItem[]),
+].map((event) => {
   const phases = event.phases.map((phase) => ({
     ...phase,
     status: phaseStatus(phase, today),

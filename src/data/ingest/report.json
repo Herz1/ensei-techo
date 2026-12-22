@@ -1,19 +1,21 @@
 {
-  "generatedAt": "2026-07-30T05:28:12.015Z",
+  "generatedAt": "2026-12-22T09:52:40.854Z",
   "summary": {
-    "sourceCount": 13,
-    "successfulSources": 12,
+    "sourceCount": 51,
+    "successfulSources": 38,
     "failedSources": 0,
-    "skippedSources": 1,
-    "candidateCount": 519,
-    "readyForReview": 445,
-    "approved": 428,
+    "skippedSources": 13,
+    "candidateCount": 717,
+    "readyForReview": 576,
+    "approved": 565,
     "rejected": 0
   },
   "issueCounts": {
-    "unknown_artist": 60,
-    "required_field:openTime:not_checked:pending_review": 17,
-    "partial_artist_resolution": 14
+    "required_field:title:published:pending_review": 6,
+    "unknown_artist": 119,
+    "required_field:startTime:not_found_on_page:pending_review": 5,
+    "partial_artist_resolution": 21,
+    "unknown_venue": 1
   },
   "matchReviewQueue": [],
   "staleReviewIds": [],
@@ -26,10 +28,34 @@
         "ticketmaster-json"
       ],
       "status": "skipped",
-      "startedAt": "2026-07-30T05:28:13.294Z",
-      "finishedAt": "2026-07-30T05:28:13.298Z",
+      "startedAt": "2026-12-22T09:52:43.137Z",
+      "finishedAt": "2026-12-22T09:52:43.148Z",
       "recordCount": 0,
-      "reason": "TICKETMASTER_API_KEY 未设置"
+      "reason": "TICKETMASTER_API_KEY 未设置",
+      "health": {
+        "state": "skipped",
+        "actionable": false,
+        "reasons": [
+          "skipped:TICKETMASTER_API_KEY 未设置"
+        ],
+        "expectedZero": false,
+        "expectedZeroReason": null,
+        "previousState": "skipped",
+        "previousRecordCount": 0,
+        "comparableWindow": true,
+        "recordCountRatio": null,
+        "consecutiveAnomalies": 0,
+        "evidence": {
+          "requestCount": 0,
+          "attemptCount": 0,
+          "fetchSuccesses": 0,
+          "fetchFailures": 0,
+          "parserSuccesses": 0,
+          "parserFailures": 0,
+          "parserNotRun": 0,
+          "parserNotRecorded": 0
+        }
+      }
     },
     {
       "id": "yokohama-arena-official",
@@ -41,9 +67,31 @@
         "yokohama-arena-detail-html"
       ],
       "status": "ok",
-      "startedAt": "2026-07-30T05:28:13.295Z",
-      "finishedAt": "2026-07-30T05:28:25.330Z",
-      "recordCount": 78
+      "startedAt": "2026-12-22T09:52:43.137Z",
+      "finishedAt": "2026-12-22T09:52:51.319Z",
+      "recordCount": 48,
+      "health": {
+        "state": "healthy",
+        "actionable": false,
+        "reasons": [],
+        "expectedZero": false,
+        "expectedZeroReason": null,
+        "previousState": "healthy",
+        "previousRecordCount": 48,
+        "comparableWindow": true,
+        "recordCountRatio": 1,
+        "consecutiveAnomalies": 0,
+        "evidence": {
+          "requestCount": 24,
+          "attemptCount": 24,
+          "fetchSuccesses": 24,
+          "fetchFailures": 0,
+          "parserSuccesses": 24,
+          "parserFailures": 0,
+          "parserNotRun": 0,
+          "parserNotRecorded": 0
+        }
+      }
     },
     {
       "id": "zepp-sapporo-official",
@@ -55,9 +103,31 @@
         "zepp-detail-html"
       ],
       "status": "ok",
-      "startedAt": "2026-07-30T05:28:13.295Z",
-      "finishedAt": "2026-07-30T05:28:34.365Z",
-      "recordCount": 53
+      "startedAt": "2026-12-22T09:52:43.138Z",
+      "finishedAt": "2026-12-22T09:52:53.151Z",
+      "recordCount": 31,
+      "health": {
+        "state": "healthy",
+        "actionable": false,
+        "reasons": [],
+        "expectedZero": false,
+        "expectedZeroReason": null,
+        "previousState": "healthy",
+        "previousRecordCount": 31,
+        "comparableWindow": true,
+        "recordCountRatio": 1,
+        "consecutiveAnomalies": 0,
+        "evidence": {
+          "requestCount": 30,
+          "attemptCount": 30,
+          "fetchSuccesses": 30,
+          "fetchFailures": 0,
+          "parserSuccesses": 30,
+          "parserFailures": 0,
+          "parserNotRun": 0,
+          "parserNotRecorded": 0
+        }
+      }
     },
     {
       "id": "zepp-haneda-official",
@@ -69,9 +139,31 @@
         "zepp-detail-html"
       ],
       "status": "ok",
-      "startedAt": "2026-07-30T05:28:13.296Z",
-      "finishedAt": "2026-07-30T05:28:37.833Z",
-      "recordCount": 80
+      "startedAt": "2026-12-22T09:52:43.138Z",
+      "finishedAt": "2026-12-22T09:52:59.469Z",
+      "recordCount": 64,
+      "health": {
+        "state": "healthy",
+        "actionable": false,
+        "reasons": [],
+        "expectedZero": false,
+        "expectedZeroReason": null,
+        "previousState": "healthy",
+        "previousRecordCount": 64,
+        "comparableWindow": true,
+        "recordCountRatio": 1,
+        "consecutiveAnomalies": 0,
+        "evidence": {
+          "requestCount": 59,
+          "attemptCount": 59,
+          "fetchSuccesses": 59,
+          "fetchFailures": 0,
+          "parserSuccesses": 57,
+          "parserFailures": 0,
+          "parserNotRun": 2,
+          "parserNotRecorded": 0
+        }
+      }
     },
     {
       "id": "zepp-divercity-official",
@@ -83,9 +175,31 @@
         "zepp-detail-html"
       ],
       "status": "ok",
-      "startedAt": "2026-07-30T05:28:13.296Z",
-      "finishedAt": "2026-07-30T05:28:37.448Z",
-      "recordCount": 80
+      "startedAt": "2026-12-22T09:52:43.139Z",
+      "finishedAt": "2026-12-22T09:53:01.216Z",
+      "recordCount": 87,
+      "health": {
+        "state": "healthy",
+        "actionable": false,
+        "reasons": [],
+        "expectedZero": false,
+        "expectedZeroReason": null,
+        "previousState": "healthy",
+        "previousRecordCount": 87,
+        "comparableWindow": true,
+        "recordCountRatio": 1,
+        "consecutiveAnomalies": 0,
+        "evidence": {
+          "requestCount": 82,
+          "attemptCount": 82,
+          "fetchSuccesses": 82,
+          "fetchFailures": 0,
+          "parserSuccesses": 82,
+          "parserFailures": 0,
+          "parserNotRun": 0,
+          "parserNotRecorded": 0
+        }
+      }
     },
     {
       "id": "zepp-shinjuku-official",
@@ -97,9 +211,31 @@
         "zepp-detail-html"
       ],
       "status": "ok",
-      "startedAt": "2026-07-30T05:28:13.297Z",
-      "finishedAt": "2026-07-30T05:28:37.740Z",
-      "recordCount": 74
+      "startedAt": "2026-12-22T09:52:43.139Z",
+      "finishedAt": "2026-12-22T09:53:01.179Z",
+      "recordCount": 78,
+      "health": {
+        "state": "healthy",
+        "actionable": false,
+        "reasons": [],
+        "expectedZero": false,
+        "expectedZeroReason": null,
+        "previousState": "healthy",
+        "previousRecordCount": 78,
+        "comparableWindow": true,
+        "recordCountRatio": 1,
+        "consecutiveAnomalies": 0,
+        "evidence": {
+          "requestCount": 81,
+          "attemptCount": 81,
+          "fetchSuccesses": 81,
+          "fetchFailures": 0,
+          "parserSuccesses": 81,
+          "parserFailures": 0,
+          "parserNotRun": 0,
+          "parserNotRecorded": 0
+        }
+      }
     },
     {
       "id": "zepp-yokohama-official",
@@ -111,9 +247,31 @@
         "zepp-detail-html"
       ],
       "status": "ok",
-      "startedAt": "2026-07-30T05:28:13.297Z",
-      "finishedAt": "2026-07-30T05:28:38.222Z",
-      "recordCount": 99
+      "startedAt": "2026-12-22T09:52:43.139Z",
+      "finishedAt": "2026-12-22T09:52:59.267Z",
+      "recordCount": 63,
+      "health": {
+        "state": "healthy",
+        "actionable": false,
+        "reasons": [],
+        "expectedZero": false,
+        "expectedZeroReason": null,
+        "previousState": "healthy",
+        "previousRecordCount": 63,
+        "comparableWindow": true,
+        "recordCountRatio": 1,
+        "consecutiveAnomalies": 0,
+        "evidence": {
+          "requestCount": 58,
+          "attemptCount": 58,
+          "fetchSuccesses": 58,
+          "fetchFailures": 0,
+          "parserSuccesses": 58,
+          "parserFailures": 0,
+          "parserNotRun": 0,
+          "parserNotRecorded": 0
+        }
+      }
     },
     {
       "id": "zepp-nagoya-official",
@@ -125,9 +283,31 @@
         "zepp-detail-html"
       ],
       "status": "ok",
-      "startedAt": "2026-07-30T05:28:13.297Z",
-      "finishedAt": "2026-07-30T05:28:35.242Z",
-      "recordCount": 59
+      "startedAt": "2026-12-22T09:52:43.139Z",
+      "finishedAt": "2026-12-22T09:52:53.152Z",
+      "recordCount": 27,
+      "health": {
+        "state": "healthy",
+        "actionable": false,
+        "reasons": [],
+        "expectedZero": false,
+        "expectedZeroReason": null,
+        "previousState": "healthy",
+        "previousRecordCount": 27,
+        "comparableWindow": true,
+        "recordCountRatio": 1,
+        "consecutiveAnomalies": 0,
+        "evidence": {
+          "requestCount": 30,
+          "attemptCount": 30,
+          "fetchSuccesses": 30,
+          "fetchFailures": 0,
+          "parserSuccesses": 30,
+          "parserFailures": 0,
+          "parserNotRun": 0,
+          "parserNotRecorded": 0
+        }
+      }
     },
     {
       "id": "zepp-namba-official",
@@ -139,9 +319,31 @@
         "zepp-detail-html"
       ],
       "status": "ok",
-      "startedAt": "2026-07-30T05:28:13.297Z",
-      "finishedAt": "2026-07-30T05:28:33.384Z",
-      "recordCount": 53
+      "startedAt": "2026-12-22T09:52:43.139Z",
+      "finishedAt": "2026-12-22T09:52:58.407Z",
+      "recordCount": 57,
+      "health": {
+        "state": "healthy",
+        "actionable": false,
+        "reasons": [],
+        "expectedZero": false,
+        "expectedZeroReason": null,
+        "previousState": "healthy",
+        "previousRecordCount": 57,
+        "comparableWindow": true,
+        "recordCountRatio": 1,
+        "consecutiveAnomalies": 0,
+        "evidence": {
+          "requestCount": 53,
+          "attemptCount": 53,
+          "fetchSuccesses": 53,
+          "fetchFailures": 0,
+          "parserSuccesses": 53,
+          "parserFailures": 0,
+          "parserNotRun": 0,
+          "parserNotRecorded": 0
+        }
+      }
     },
     {
       "id": "zepp-osakabayside-official",
@@ -153,9 +355,31 @@
         "zepp-detail-html"
       ],
       "status": "ok",
-      "startedAt": "2026-07-30T05:28:13.297Z",
-      "finishedAt": "2026-07-30T05:28:37.019Z",
-      "recordCount": 67
+      "startedAt": "2026-12-22T09:52:43.139Z",
+      "finishedAt": "2026-12-22T09:52:59.844Z",
+      "recordCount": 67,
+      "health": {
+        "state": "healthy",
+        "actionable": false,
+        "reasons": [],
+        "expectedZero": false,
+        "expectedZeroReason": null,
+        "previousState": "healthy",
+        "previousRecordCount": 67,
+        "comparableWindow": true,
+        "recordCountRatio": 1,
+        "consecutiveAnomalies": 0,
+        "evidence": {
+          "requestCount": 63,
+          "attemptCount": 63,
+          "fetchSuccesses": 63,
+          "fetchFailures": 0,
+          "parserSuccesses": 63,
+          "parserFailures": 0,
+          "parserNotRun": 0,
+          "parserNotRecorded": 0
+        }
+      }
     },
     {
       "id": "zepp-fukuoka-official",
@@ -167,9 +391,31 @@
         "zepp-detail-html"
       ],
       "status": "ok",
-      "startedAt": "2026-07-30T05:28:13.297Z",
-      "finishedAt": "2026-07-30T05:28:37.752Z",
-      "recordCount": 75
+      "startedAt": "2026-12-22T09:52:43.139Z",
+      "finishedAt": "2026-12-22T09:52:58.433Z",
+      "recordCount": 53,
+      "health": {
+        "state": "healthy",
+        "actionable": false,
+        "reasons": [],
+        "expectedZero": false,
+        "expectedZeroReason": null,
+        "previousState": "healthy",
+        "previousRecordCount": 53,
+        "comparableWindow": true,
+        "recordCountRatio": 1,
+        "consecutiveAnomalies": 0,
+        "evidence": {
+          "requestCount": 53,
+          "attemptCount": 53,
+          "fetchSuccesses": 53,
+          "fetchFailures": 0,
+          "parserSuccesses": 53,
+          "parserFailures": 0,
+          "parserNotRun": 0,
+          "parserNotRecorded": 0
+        }
+      }
     },
     {
       "id": "kenshi-yonezu-official",
@@ -179,9 +425,31 @@
         "kenshi-tour-html"
       ],
       "status": "ok",
-      "startedAt": "2026-07-30T05:28:13.297Z",
-      "finishedAt": "2026-07-30T05:28:13.772Z",
-      "recordCount": 14
+      "startedAt": "2026-12-22T09:52:43.140Z",
+      "finishedAt": "2026-12-22T09:52:44.072Z",
+      "recordCount": 14,
+      "health": {
+        "state": "healthy",
+        "actionable": false,
+        "reasons": [],
+        "expectedZero": false,
+        "expectedZeroReason": null,
+        "previousState": "healthy",
+        "previousRecordCount": 14,
+        "comparableWindow": true,
+        "recordCountRatio": 1,
+        "consecutiveAnomalies": 0,
+        "evidence": {
+          "requestCount": 1,
+          "attemptCount": 1,
+          "fetchSuccesses": 1,
+          "fetchFailures": 0,
+          "parserSuccesses": 1,
+          "parserFailures": 0,
+          "parserNotRun": 0,
+          "parserNotRecorded": 0
+        }
+      }
     },
     {
       "id": "sheena-ringo-official",
@@ -190,10 +458,1389 @@
       "parserIds": [
         "sheena-tour-html"
       ],
+      "status": "skipped",
+      "startedAt": "2026-12-22T09:52:43.140Z",
+      "finishedAt": "2026-12-22T09:52:43.148Z",
+      "recordCount": 0,
+      "reason": "目标 collection window 不覆盖煩悩菩提巡演月份",
+      "health": {
+        "state": "skipped",
+        "actionable": false,
+        "reasons": [
+          "skipped:目标 collection window 不覆盖煩悩菩提巡演月份"
+        ],
+        "expectedZero": false,
+        "expectedZeroReason": null,
+        "previousState": "skipped",
+        "previousRecordCount": 0,
+        "comparableWindow": true,
+        "recordCountRatio": null,
+        "consecutiveAnomalies": 0,
+        "evidence": {
+          "requestCount": 0,
+          "attemptCount": 0,
+          "fetchSuccesses": 0,
+          "fetchFailures": 0,
+          "parserSuccesses": 0,
+          "parserFailures": 0,
+          "parserNotRun": 0,
+          "parserNotRecorded": 0
+        }
+      }
+    },
+    {
+      "id": "k-arena-yokohama-official",
+      "name": "Kアリーナ横浜 公式スケジュール",
+      "type": "venue_official",
+      "parserIds": [
+        "k-arena-schedule-html",
+        "k-arena-detail-html"
+      ],
       "status": "ok",
-      "startedAt": "2026-07-30T05:28:13.297Z",
-      "finishedAt": "2026-07-30T05:28:13.773Z",
-      "recordCount": 11
+      "startedAt": "2026-12-22T09:52:43.140Z",
+      "finishedAt": "2026-12-22T09:52:45.322Z",
+      "recordCount": 4,
+      "health": {
+        "state": "healthy",
+        "actionable": false,
+        "reasons": [],
+        "expectedZero": false,
+        "expectedZeroReason": null,
+        "previousState": "healthy",
+        "previousRecordCount": 4,
+        "comparableWindow": true,
+        "recordCountRatio": 1,
+        "consecutiveAnomalies": 0,
+        "evidence": {
+          "requestCount": 5,
+          "attemptCount": 5,
+          "fetchSuccesses": 5,
+          "fetchFailures": 0,
+          "parserSuccesses": 5,
+          "parserFailures": 0,
+          "parserNotRun": 0,
+          "parserNotRecorded": 0
+        }
+      }
+    },
+    {
+      "id": "osaka-johall-official",
+      "name": "大阪城ホール 公式イベントスケジュール",
+      "type": "venue_official",
+      "parserIds": [
+        "osaka-johall-month-html"
+      ],
+      "status": "ok",
+      "startedAt": "2026-12-22T09:52:43.140Z",
+      "finishedAt": "2026-12-22T09:52:45.001Z",
+      "recordCount": 29,
+      "health": {
+        "state": "healthy",
+        "actionable": false,
+        "reasons": [],
+        "expectedZero": false,
+        "expectedZeroReason": null,
+        "previousState": "healthy",
+        "previousRecordCount": 29,
+        "comparableWindow": true,
+        "recordCountRatio": 1,
+        "consecutiveAnomalies": 0,
+        "evidence": {
+          "requestCount": 4,
+          "attemptCount": 4,
+          "fetchSuccesses": 4,
+          "fetchFailures": 0,
+          "parserSuccesses": 4,
+          "parserFailures": 0,
+          "parserNotRun": 0,
+          "parserNotRecorded": 0
+        }
+      }
+    },
+    {
+      "id": "saitama-super-arena-official",
+      "name": "GMOアリーナさいたま 公式イベントスケジュール",
+      "type": "venue_official",
+      "parserIds": [
+        "saitama-arena-index-html",
+        "saitama-arena-detail-html"
+      ],
+      "status": "ok",
+      "startedAt": "2026-12-22T09:52:43.140Z",
+      "finishedAt": "2026-12-22T09:52:45.002Z",
+      "recordCount": 0,
+      "health": {
+        "state": "unexpected_zero",
+        "actionable": true,
+        "reasons": [
+          "successful_source_returned_zero_records"
+        ],
+        "expectedZero": false,
+        "expectedZeroReason": null,
+        "previousState": "unexpected_zero",
+        "previousRecordCount": 0,
+        "comparableWindow": true,
+        "recordCountRatio": null,
+        "consecutiveAnomalies": 13,
+        "evidence": {
+          "requestCount": 4,
+          "attemptCount": 4,
+          "fetchSuccesses": 4,
+          "fetchFailures": 0,
+          "parserSuccesses": 4,
+          "parserFailures": 0,
+          "parserNotRun": 0,
+          "parserNotRecorded": 0
+        }
+      }
+    },
+    {
+      "id": "budokan-sogo-tokyo-official",
+      "name": "SOGO TOKYO 日本武道館 公演情報",
+      "type": "promoter_official",
+      "parserIds": [
+        "sogo-budokan-index-html",
+        "sogo-budokan-detail-html"
+      ],
+      "status": "ok",
+      "startedAt": "2026-12-22T09:52:43.141Z",
+      "finishedAt": "2026-12-22T09:52:49.777Z",
+      "recordCount": 20,
+      "health": {
+        "state": "healthy",
+        "actionable": false,
+        "reasons": [],
+        "expectedZero": false,
+        "expectedZeroReason": null,
+        "previousState": "healthy",
+        "previousRecordCount": 20,
+        "comparableWindow": true,
+        "recordCountRatio": 1,
+        "consecutiveAnomalies": 0,
+        "evidence": {
+          "requestCount": 19,
+          "attemptCount": 19,
+          "fetchSuccesses": 19,
+          "fetchFailures": 0,
+          "parserSuccesses": 19,
+          "parserFailures": 0,
+          "parserNotRun": 0,
+          "parserNotRecorded": 0
+        }
+      }
+    },
+    {
+      "id": "tokyo-dome-official",
+      "name": "東京ドーム 公式スケジュール",
+      "type": "venue_official",
+      "parserIds": [
+        "tokyo-dome-schedule-html"
+      ],
+      "status": "ok",
+      "startedAt": "2026-12-22T09:52:43.141Z",
+      "finishedAt": "2026-12-22T09:52:45.004Z",
+      "recordCount": 47,
+      "health": {
+        "state": "healthy",
+        "actionable": false,
+        "reasons": [],
+        "expectedZero": false,
+        "expectedZeroReason": null,
+        "previousState": "healthy",
+        "previousRecordCount": 47,
+        "comparableWindow": true,
+        "recordCountRatio": 1,
+        "consecutiveAnomalies": 0,
+        "evidence": {
+          "requestCount": 4,
+          "attemptCount": 4,
+          "fetchSuccesses": 4,
+          "fetchFailures": 0,
+          "parserSuccesses": 4,
+          "parserFailures": 0,
+          "parserNotRun": 0,
+          "parserNotRecorded": 0
+        }
+      }
+    },
+    {
+      "id": "ig-arena-official",
+      "name": "IGアリーナ 公式イベント・チケット",
+      "type": "venue_official",
+      "parserIds": [
+        "ig-arena-index-html",
+        "ig-arena-detail-html"
+      ],
+      "status": "ok",
+      "startedAt": "2026-12-22T09:52:43.141Z",
+      "finishedAt": "2026-12-22T09:52:50.709Z",
+      "recordCount": 8,
+      "health": {
+        "state": "healthy",
+        "actionable": false,
+        "reasons": [],
+        "expectedZero": false,
+        "expectedZeroReason": null,
+        "previousState": "healthy",
+        "previousRecordCount": 8,
+        "comparableWindow": true,
+        "recordCountRatio": 1,
+        "consecutiveAnomalies": 0,
+        "evidence": {
+          "requestCount": 22,
+          "attemptCount": 22,
+          "fetchSuccesses": 22,
+          "fetchFailures": 0,
+          "parserSuccesses": 22,
+          "parserFailures": 0,
+          "parserNotRun": 0,
+          "parserNotRecorded": 0
+        }
+      }
+    },
+    {
+      "id": "mizuho-paypay-dome-official",
+      "name": "みずほPayPayドーム福岡 公式イベント日程",
+      "type": "venue_official",
+      "parserIds": [
+        "paypay-dome-year-html"
+      ],
+      "status": "ok",
+      "startedAt": "2026-12-22T09:52:43.141Z",
+      "finishedAt": "2026-12-22T09:52:44.429Z",
+      "recordCount": 2,
+      "health": {
+        "state": "healthy",
+        "actionable": false,
+        "reasons": [],
+        "expectedZero": false,
+        "expectedZeroReason": null,
+        "previousState": "healthy",
+        "previousRecordCount": 2,
+        "comparableWindow": true,
+        "recordCountRatio": 1,
+        "consecutiveAnomalies": 0,
+        "evidence": {
+          "requestCount": 2,
+          "attemptCount": 2,
+          "fetchSuccesses": 2,
+          "fetchFailures": 0,
+          "parserSuccesses": 2,
+          "parserFailures": 0,
+          "parserNotRun": 0,
+          "parserNotRecorded": 0
+        }
+      }
+    },
+    {
+      "id": "marine-messe-a-official",
+      "name": "マリンメッセ福岡A館 公式イベント情報",
+      "type": "venue_official",
+      "parserIds": [
+        "marine-messe-a-cms-json"
+      ],
+      "status": "ok",
+      "startedAt": "2026-12-22T09:52:43.142Z",
+      "finishedAt": "2026-12-22T09:52:44.754Z",
+      "recordCount": 18,
+      "health": {
+        "state": "healthy",
+        "actionable": false,
+        "reasons": [],
+        "expectedZero": false,
+        "expectedZeroReason": null,
+        "previousState": "healthy",
+        "previousRecordCount": 18,
+        "comparableWindow": true,
+        "recordCountRatio": 1,
+        "consecutiveAnomalies": 0,
+        "evidence": {
+          "requestCount": 3,
+          "attemptCount": 3,
+          "fetchSuccesses": 3,
+          "fetchFailures": 0,
+          "parserSuccesses": 3,
+          "parserFailures": 0,
+          "parserNotRun": 0,
+          "parserNotRecorded": 0
+        }
+      }
+    },
+    {
+      "id": "vantelin-dome-official",
+      "name": "バンテリンドーム ナゴヤ 公式イベントカレンダー",
+      "type": "venue_official",
+      "parserIds": [
+        "vantelin-dome-event-calendar-html"
+      ],
+      "status": "ok",
+      "startedAt": "2026-12-22T09:52:43.142Z",
+      "finishedAt": "2026-12-22T09:52:44.074Z",
+      "recordCount": 16,
+      "health": {
+        "state": "healthy",
+        "actionable": false,
+        "reasons": [],
+        "expectedZero": false,
+        "expectedZeroReason": null,
+        "previousState": "healthy",
+        "previousRecordCount": 16,
+        "comparableWindow": true,
+        "recordCountRatio": 1,
+        "consecutiveAnomalies": 0,
+        "evidence": {
+          "requestCount": 1,
+          "attemptCount": 1,
+          "fetchSuccesses": 1,
+          "fetchFailures": 0,
+          "parserSuccesses": 1,
+          "parserFailures": 0,
+          "parserNotRun": 0,
+          "parserNotRecorded": 0
+        }
+      }
+    },
+    {
+      "id": "kyocera-dome-official",
+      "name": "京セラドーム大阪 公式イベント情報",
+      "type": "venue_official",
+      "parserIds": [
+        "kyocera-dome-month-html"
+      ],
+      "status": "ok",
+      "startedAt": "2026-12-22T09:52:43.142Z",
+      "finishedAt": "2026-12-22T09:52:45.002Z",
+      "recordCount": 37,
+      "health": {
+        "state": "healthy",
+        "actionable": false,
+        "reasons": [],
+        "expectedZero": false,
+        "expectedZeroReason": null,
+        "previousState": "healthy",
+        "previousRecordCount": 37,
+        "comparableWindow": true,
+        "recordCountRatio": 1,
+        "consecutiveAnomalies": 0,
+        "evidence": {
+          "requestCount": 4,
+          "attemptCount": 4,
+          "fetchSuccesses": 4,
+          "fetchFailures": 0,
+          "parserSuccesses": 4,
+          "parserFailures": 0,
+          "parserNotRun": 0,
+          "parserNotRecorded": 0
+        }
+      }
+    },
+    {
+      "id": "ariake-arena-official",
+      "name": "有明アリーナ 公式イベント情報",
+      "type": "venue_official",
+      "parserIds": [
+        "ariake-arena-event-html"
+      ],
+      "status": "ok",
+      "startedAt": "2026-12-22T09:52:43.142Z",
+      "finishedAt": "2026-12-22T09:52:44.075Z",
+      "recordCount": 7,
+      "health": {
+        "state": "healthy",
+        "actionable": false,
+        "reasons": [],
+        "expectedZero": false,
+        "expectedZeroReason": null,
+        "previousState": "healthy",
+        "previousRecordCount": 7,
+        "comparableWindow": true,
+        "recordCountRatio": 1,
+        "consecutiveAnomalies": 0,
+        "evidence": {
+          "requestCount": 1,
+          "attemptCount": 1,
+          "fetchSuccesses": 1,
+          "fetchFailures": 0,
+          "parserSuccesses": 1,
+          "parserFailures": 0,
+          "parserNotRun": 0,
+          "parserNotRecorded": 0
+        }
+      }
+    },
+    {
+      "id": "tokyo-garden-theater-official",
+      "name": "東京ガーデンシアター 公式イベント情報",
+      "type": "venue_official",
+      "parserIds": [
+        "tokyo-garden-theater-month-html",
+        "tokyo-garden-theater-detail-html"
+      ],
+      "status": "ok",
+      "startedAt": "2026-12-22T09:52:43.142Z",
+      "finishedAt": "2026-12-22T09:52:53.377Z",
+      "recordCount": 26,
+      "health": {
+        "state": "healthy",
+        "actionable": false,
+        "reasons": [],
+        "expectedZero": false,
+        "expectedZeroReason": null,
+        "previousState": "healthy",
+        "previousRecordCount": 26,
+        "comparableWindow": true,
+        "recordCountRatio": 1,
+        "consecutiveAnomalies": 0,
+        "evidence": {
+          "requestCount": 31,
+          "attemptCount": 31,
+          "fetchSuccesses": 31,
+          "fetchFailures": 0,
+          "parserSuccesses": 31,
+          "parserFailures": 0,
+          "parserNotRun": 0,
+          "parserNotRecorded": 0
+        }
+      }
+    },
+    {
+      "id": "kuroko-kun-hall-official",
+      "name": "NGKスポーツプラザ クロコくんホール 公式コンサート情報",
+      "type": "venue_official",
+      "parserIds": [
+        "kuroko-kun-hall-concert-html"
+      ],
+      "status": "ok",
+      "startedAt": "2026-12-22T09:52:43.143Z",
+      "finishedAt": "2026-12-22T09:52:44.078Z",
+      "recordCount": 36,
+      "health": {
+        "state": "healthy",
+        "actionable": false,
+        "reasons": [],
+        "expectedZero": false,
+        "expectedZeroReason": null,
+        "previousState": "healthy",
+        "previousRecordCount": 36,
+        "comparableWindow": true,
+        "recordCountRatio": 1,
+        "consecutiveAnomalies": 0,
+        "evidence": {
+          "requestCount": 1,
+          "attemptCount": 1,
+          "fetchSuccesses": 1,
+          "fetchFailures": 0,
+          "parserSuccesses": 1,
+          "parserFailures": 0,
+          "parserNotRun": 0,
+          "parserNotRecorded": 0
+        }
+      }
+    },
+    {
+      "id": "premist-dome-official",
+      "name": "大和ハウス プレミストドーム 公式イベントリスト",
+      "type": "venue_official",
+      "parserIds": [
+        "premist-dome-event-list-html"
+      ],
+      "status": "ok",
+      "startedAt": "2026-12-22T09:52:43.143Z",
+      "finishedAt": "2026-12-22T09:52:44.079Z",
+      "recordCount": 12,
+      "health": {
+        "state": "healthy",
+        "actionable": false,
+        "reasons": [],
+        "expectedZero": false,
+        "expectedZeroReason": null,
+        "previousState": "healthy",
+        "previousRecordCount": 12,
+        "comparableWindow": true,
+        "recordCountRatio": 1,
+        "consecutiveAnomalies": 0,
+        "evidence": {
+          "requestCount": 1,
+          "attemptCount": 1,
+          "fetchSuccesses": 1,
+          "fetchFailures": 0,
+          "parserSuccesses": 1,
+          "parserFailures": 0,
+          "parserNotRun": 0,
+          "parserNotRecorded": 0
+        }
+      }
+    },
+    {
+      "id": "xebio-arena-sendai-official",
+      "name": "ゼビオアリーナ仙台 公式イベント情報",
+      "type": "venue_official",
+      "parserIds": [
+        "xebio-arena-sendai-program-html"
+      ],
+      "status": "ok",
+      "startedAt": "2026-12-22T09:52:43.143Z",
+      "finishedAt": "2026-12-22T09:52:44.079Z",
+      "recordCount": 15,
+      "health": {
+        "state": "healthy",
+        "actionable": false,
+        "reasons": [],
+        "expectedZero": false,
+        "expectedZeroReason": null,
+        "previousState": "healthy",
+        "previousRecordCount": 15,
+        "comparableWindow": true,
+        "recordCountRatio": 1,
+        "consecutiveAnomalies": 0,
+        "evidence": {
+          "requestCount": 1,
+          "attemptCount": 1,
+          "fetchSuccesses": 1,
+          "fetchFailures": 0,
+          "parserSuccesses": 1,
+          "parserFailures": 0,
+          "parserNotRun": 0,
+          "parserNotRecorded": 0
+        }
+      }
+    },
+    {
+      "id": "world-memorial-hall-official",
+      "name": "神戸ワールド記念ホール 公式イベントカレンダー",
+      "type": "venue_official",
+      "parserIds": [
+        "world-memorial-hall-month-html"
+      ],
+      "status": "ok",
+      "startedAt": "2026-12-22T09:52:43.144Z",
+      "finishedAt": "2026-12-22T09:52:45.003Z",
+      "recordCount": 18,
+      "health": {
+        "state": "healthy",
+        "actionable": false,
+        "reasons": [],
+        "expectedZero": false,
+        "expectedZeroReason": null,
+        "previousState": "healthy",
+        "previousRecordCount": 18,
+        "comparableWindow": true,
+        "recordCountRatio": 1,
+        "consecutiveAnomalies": 0,
+        "evidence": {
+          "requestCount": 4,
+          "attemptCount": 4,
+          "fetchSuccesses": 4,
+          "fetchFailures": 0,
+          "parserSuccesses": 4,
+          "parserFailures": 0,
+          "parserNotRun": 0,
+          "parserNotRecorded": 0
+        }
+      }
+    },
+    {
+      "id": "anabuki-arena-kagawa-official",
+      "name": "あなぶきアリーナ香川 公式イベント情報",
+      "type": "venue_official",
+      "parserIds": [
+        "anabuki-arena-home-html",
+        "anabuki-arena-detail-html"
+      ],
+      "status": "ok",
+      "startedAt": "2026-12-22T09:52:43.144Z",
+      "finishedAt": "2026-12-22T09:52:44.431Z",
+      "recordCount": 2,
+      "health": {
+        "state": "healthy",
+        "actionable": false,
+        "reasons": [],
+        "expectedZero": false,
+        "expectedZeroReason": null,
+        "previousState": "healthy",
+        "previousRecordCount": 2,
+        "comparableWindow": true,
+        "recordCountRatio": 1,
+        "consecutiveAnomalies": 0,
+        "evidence": {
+          "requestCount": 2,
+          "attemptCount": 2,
+          "fetchSuccesses": 2,
+          "fetchFailures": 0,
+          "parserSuccesses": 2,
+          "parserFailures": 0,
+          "parserNotRun": 0,
+          "parserNotRecorded": 0
+        }
+      }
+    },
+    {
+      "id": "sundome-fukui-official",
+      "name": "サンドーム福井 公式イベント情報",
+      "type": "venue_official",
+      "parserIds": [
+        "sundome-fukui-event-index-html",
+        "sundome-fukui-detail-html"
+      ],
+      "status": "ok",
+      "startedAt": "2026-12-22T09:52:43.144Z",
+      "finishedAt": "2026-12-22T09:52:44.754Z",
+      "recordCount": 6,
+      "health": {
+        "state": "healthy",
+        "actionable": false,
+        "reasons": [],
+        "expectedZero": false,
+        "expectedZeroReason": null,
+        "previousState": "healthy",
+        "previousRecordCount": 6,
+        "comparableWindow": true,
+        "recordCountRatio": 1,
+        "consecutiveAnomalies": 0,
+        "evidence": {
+          "requestCount": 3,
+          "attemptCount": 3,
+          "fetchSuccesses": 3,
+          "fetchFailures": 0,
+          "parserSuccesses": 3,
+          "parserFailures": 0,
+          "parserNotRun": 0,
+          "parserNotRecorded": 0
+        }
+      }
+    },
+    {
+      "id": "big-hat-nagano-official",
+      "name": "長野ビッグハット 公式イベント情報",
+      "type": "venue_official",
+      "parserIds": [
+        "big-hat-event-index-html",
+        "big-hat-event-detail-html"
+      ],
+      "status": "ok",
+      "startedAt": "2026-12-22T09:52:43.144Z",
+      "finishedAt": "2026-12-22T09:52:44.754Z",
+      "recordCount": 4,
+      "health": {
+        "state": "healthy",
+        "actionable": false,
+        "reasons": [],
+        "expectedZero": false,
+        "expectedZeroReason": null,
+        "previousState": "healthy",
+        "previousRecordCount": 4,
+        "comparableWindow": true,
+        "recordCountRatio": 1,
+        "consecutiveAnomalies": 0,
+        "evidence": {
+          "requestCount": 3,
+          "attemptCount": 3,
+          "fetchSuccesses": 3,
+          "fetchFailures": 0,
+          "parserSuccesses": 3,
+          "parserFailures": 0,
+          "parserNotRun": 0,
+          "parserNotRecorded": 0
+        }
+      }
+    },
+    {
+      "id": "glay-official-live",
+      "name": "GLAY 公式 LIVE",
+      "type": "artist_official",
+      "parserIds": [
+        "glay-live-html"
+      ],
+      "status": "ok",
+      "startedAt": "2026-12-22T09:52:43.144Z",
+      "finishedAt": "2026-12-22T09:52:44.081Z",
+      "recordCount": 16,
+      "health": {
+        "state": "healthy",
+        "actionable": false,
+        "reasons": [],
+        "expectedZero": false,
+        "expectedZeroReason": null,
+        "previousState": "healthy",
+        "previousRecordCount": 16,
+        "comparableWindow": true,
+        "recordCountRatio": 1,
+        "consecutiveAnomalies": 0,
+        "evidence": {
+          "requestCount": 1,
+          "attemptCount": 1,
+          "fetchSuccesses": 1,
+          "fetchFailures": 0,
+          "parserSuccesses": 1,
+          "parserFailures": 0,
+          "parserNotRun": 0,
+          "parserNotRecorded": 0
+        }
+      }
+    },
+    {
+      "id": "super-beaver-arena-official",
+      "name": "SUPER BEAVER 公式 2026-2027 Arena Tour",
+      "type": "artist_official",
+      "parserIds": [
+        "super-beaver-arena-tour-html"
+      ],
+      "status": "ok",
+      "startedAt": "2026-12-22T09:52:43.145Z",
+      "finishedAt": "2026-12-22T09:52:44.082Z",
+      "recordCount": 12,
+      "health": {
+        "state": "healthy",
+        "actionable": false,
+        "reasons": [],
+        "expectedZero": false,
+        "expectedZeroReason": null,
+        "previousState": "healthy",
+        "previousRecordCount": 12,
+        "comparableWindow": true,
+        "recordCountRatio": 1,
+        "consecutiveAnomalies": 0,
+        "evidence": {
+          "requestCount": 1,
+          "attemptCount": 1,
+          "fetchSuccesses": 1,
+          "fetchFailures": 0,
+          "parserSuccesses": 1,
+          "parserFailures": 0,
+          "parserNotRun": 0,
+          "parserNotRecorded": 0
+        }
+      }
+    },
+    {
+      "id": "mrchildren-tour-2026-official",
+      "name": "Mr.Children Tour 2026 公式特設サイト",
+      "type": "artist_official",
+      "parserIds": [
+        "mrchildren-tour-2026-html",
+        "mrchildren-tour-2026-json"
+      ],
+      "status": "ok",
+      "startedAt": "2026-12-22T09:52:43.145Z",
+      "finishedAt": "2026-12-22T09:52:44.432Z",
+      "recordCount": 2,
+      "health": {
+        "state": "healthy",
+        "actionable": false,
+        "reasons": [],
+        "expectedZero": false,
+        "expectedZeroReason": null,
+        "previousState": "healthy",
+        "previousRecordCount": 2,
+        "comparableWindow": true,
+        "recordCountRatio": 1,
+        "consecutiveAnomalies": 0,
+        "evidence": {
+          "requestCount": 2,
+          "attemptCount": 2,
+          "fetchSuccesses": 2,
+          "fetchFailures": 0,
+          "parserSuccesses": 2,
+          "parserFailures": 0,
+          "parserNotRun": 0,
+          "parserNotRecorded": 0
+        }
+      }
+    },
+    {
+      "id": "bump-tour-2026-2027-official",
+      "name": "BUMP OF CHICKEN TOUR 2026-2027 公式",
+      "type": "artist_official",
+      "parserIds": [
+        "bump-ratio-clavis-html"
+      ],
+      "status": "ok",
+      "startedAt": "2026-12-22T09:52:43.145Z",
+      "finishedAt": "2026-12-22T09:52:44.083Z",
+      "recordCount": 11,
+      "health": {
+        "state": "healthy",
+        "actionable": false,
+        "reasons": [],
+        "expectedZero": false,
+        "expectedZeroReason": null,
+        "previousState": "healthy",
+        "previousRecordCount": 11,
+        "comparableWindow": true,
+        "recordCountRatio": 1,
+        "consecutiveAnomalies": 0,
+        "evidence": {
+          "requestCount": 1,
+          "attemptCount": 1,
+          "fetchSuccesses": 1,
+          "fetchFailures": 0,
+          "parserSuccesses": 1,
+          "parserFailures": 0,
+          "parserNotRun": 0,
+          "parserNotRecorded": 0
+        }
+      }
+    },
+    {
+      "id": "aimyon-tour-2027-official",
+      "name": "AIMYON TOUR 2027 -cosmic%- 公式",
+      "type": "artist_official",
+      "parserIds": [
+        "aimyon-cosmic-tour-html"
+      ],
+      "status": "ok",
+      "startedAt": "2026-12-22T09:52:43.145Z",
+      "finishedAt": "2026-12-22T09:52:44.082Z",
+      "recordCount": 11,
+      "health": {
+        "state": "healthy",
+        "actionable": false,
+        "reasons": [],
+        "expectedZero": false,
+        "expectedZeroReason": null,
+        "previousState": "healthy",
+        "previousRecordCount": 11,
+        "comparableWindow": true,
+        "recordCountRatio": 1,
+        "consecutiveAnomalies": 0,
+        "evidence": {
+          "requestCount": 1,
+          "attemptCount": 1,
+          "fetchSuccesses": 1,
+          "fetchFailures": 0,
+          "parserSuccesses": 1,
+          "parserFailures": 0,
+          "parserNotRun": 0,
+          "parserNotRecorded": 0
+        }
+      }
+    },
+    {
+      "id": "generations-parallel-quest-official",
+      "name": "GENERATIONS LIVE TOUR 2026 PARALLEL QUEST 公式",
+      "type": "artist_official",
+      "parserIds": [
+        "generations-parallel-quest-html"
+      ],
+      "status": "ok",
+      "startedAt": "2026-12-22T09:52:43.145Z",
+      "finishedAt": "2026-12-22T09:52:44.083Z",
+      "recordCount": 5,
+      "health": {
+        "state": "healthy",
+        "actionable": false,
+        "reasons": [],
+        "expectedZero": false,
+        "expectedZeroReason": null,
+        "previousState": "healthy",
+        "previousRecordCount": 5,
+        "comparableWindow": true,
+        "recordCountRatio": 1,
+        "consecutiveAnomalies": 0,
+        "evidence": {
+          "requestCount": 1,
+          "attemptCount": 1,
+          "fetchSuccesses": 1,
+          "fetchFailures": 0,
+          "parserSuccesses": 1,
+          "parserFailures": 0,
+          "parserNotRun": 0,
+          "parserNotRecorded": 0
+        }
+      }
+    },
+    {
+      "id": "fantastics-sunflower-official",
+      "name": "FANTASTICS LIVE TOUR 2026 SUNFLOWER 公式",
+      "type": "artist_official",
+      "parserIds": [
+        "fantastics-sunflower-html"
+      ],
+      "status": "skipped",
+      "startedAt": "2026-12-22T09:52:43.145Z",
+      "finishedAt": "2026-12-22T09:52:43.148Z",
+      "recordCount": 0,
+      "reason": "目标 collection window 不覆盖 SUNFLOWER 巡演月份",
+      "health": {
+        "state": "skipped",
+        "actionable": false,
+        "reasons": [
+          "skipped:目标 collection window 不覆盖 SUNFLOWER 巡演月份"
+        ],
+        "expectedZero": false,
+        "expectedZeroReason": null,
+        "previousState": "skipped",
+        "previousRecordCount": 0,
+        "comparableWindow": true,
+        "recordCountRatio": null,
+        "consecutiveAnomalies": 0,
+        "evidence": {
+          "requestCount": 0,
+          "attemptCount": 0,
+          "fetchSuccesses": 0,
+          "fetchFailures": 0,
+          "parserSuccesses": 0,
+          "parserFailures": 0,
+          "parserNotRun": 0,
+          "parserNotRecorded": 0
+        }
+      }
+    },
+    {
+      "id": "ini-city-of-lights-official",
+      "name": "2026 INI 5TH ANNIVERSARY DOME TOUR CITY OF LIGHTS 公式",
+      "type": "artist_official",
+      "parserIds": [
+        "ini-city-of-lights-html"
+      ],
+      "status": "skipped",
+      "startedAt": "2026-12-22T09:52:43.146Z",
+      "finishedAt": "2026-12-22T09:52:44.083Z",
+      "recordCount": 0,
+      "reason": "目标 collection window 与官方 tour 月份不重叠: 2026-09, 2026-11",
+      "health": {
+        "state": "skipped",
+        "actionable": false,
+        "reasons": [
+          "skipped:目标 collection window 与官方 tour 月份不重叠: 2026-09, 2026-11"
+        ],
+        "expectedZero": false,
+        "expectedZeroReason": null,
+        "previousState": "skipped",
+        "previousRecordCount": 0,
+        "comparableWindow": true,
+        "recordCountRatio": null,
+        "consecutiveAnomalies": 0,
+        "evidence": {
+          "requestCount": 1,
+          "attemptCount": 1,
+          "fetchSuccesses": 1,
+          "fetchFailures": 0,
+          "parserSuccesses": 1,
+          "parserFailures": 0,
+          "parserNotRun": 0,
+          "parserNotRecorded": 0
+        }
+      }
+    },
+    {
+      "id": "vaundy-horo-official",
+      "name": "Vaundy ASIA ARENA TOUR 2026 HORO 日本公演 公式",
+      "type": "artist_official",
+      "parserIds": [
+        "vaundy-horo-japan-html"
+      ],
+      "status": "skipped",
+      "startedAt": "2026-12-22T09:52:43.146Z",
+      "finishedAt": "2026-12-22T09:52:44.084Z",
+      "recordCount": 0,
+      "reason": "目标 collection window 与日本公演月份不重叠: 2026-09, 2026-10",
+      "health": {
+        "state": "skipped",
+        "actionable": false,
+        "reasons": [
+          "skipped:目标 collection window 与日本公演月份不重叠: 2026-09, 2026-10"
+        ],
+        "expectedZero": false,
+        "expectedZeroReason": null,
+        "previousState": "skipped",
+        "previousRecordCount": 0,
+        "comparableWindow": true,
+        "recordCountRatio": null,
+        "consecutiveAnomalies": 0,
+        "evidence": {
+          "requestCount": 1,
+          "attemptCount": 1,
+          "fetchSuccesses": 1,
+          "fetchFailures": 0,
+          "parserSuccesses": 1,
+          "parserFailures": 0,
+          "parserNotRun": 0,
+          "parserNotRecorded": 0
+        }
+      }
+    },
+    {
+      "id": "sixtones-mile-stadium-official",
+      "name": "SixTONES MILE スタジアムツアー 公式",
+      "type": "artist_official",
+      "parserIds": [
+        "sixtones-mile-stadium-html"
+      ],
+      "status": "skipped",
+      "startedAt": "2026-12-22T09:52:43.146Z",
+      "finishedAt": "2026-12-22T09:52:44.084Z",
+      "recordCount": 0,
+      "reason": "目标 collection window 与 MILE 公演月份不重叠: 2026-09, 2026-11",
+      "health": {
+        "state": "skipped",
+        "actionable": false,
+        "reasons": [
+          "skipped:目标 collection window 与 MILE 公演月份不重叠: 2026-09, 2026-11"
+        ],
+        "expectedZero": false,
+        "expectedZeroReason": null,
+        "previousState": "skipped",
+        "previousRecordCount": 0,
+        "comparableWindow": true,
+        "recordCountRatio": null,
+        "consecutiveAnomalies": 0,
+        "evidence": {
+          "requestCount": 1,
+          "attemptCount": 1,
+          "fetchSuccesses": 1,
+          "fetchFailures": 0,
+          "parserSuccesses": 1,
+          "parserFailures": 0,
+          "parserNotRun": 0,
+          "parserNotRecorded": 0
+        }
+      }
+    },
+    {
+      "id": "snowman-all-suite-official",
+      "name": "Snow Man DOME TOUR 2026-2027 ALL SUITE 公式",
+      "type": "artist_official",
+      "parserIds": [
+        "snowman-all-suite-html"
+      ],
+      "status": "ok",
+      "startedAt": "2026-12-22T09:52:43.146Z",
+      "finishedAt": "2026-12-22T09:52:44.084Z",
+      "recordCount": 11,
+      "health": {
+        "state": "healthy",
+        "actionable": false,
+        "reasons": [],
+        "expectedZero": false,
+        "expectedZeroReason": null,
+        "previousState": "healthy",
+        "previousRecordCount": 11,
+        "comparableWindow": true,
+        "recordCountRatio": 1,
+        "consecutiveAnomalies": 0,
+        "evidence": {
+          "requestCount": 1,
+          "attemptCount": 1,
+          "fetchSuccesses": 1,
+          "fetchFailures": 0,
+          "parserSuccesses": 1,
+          "parserFailures": 0,
+          "parserNotRun": 0,
+          "parserNotRecorded": 0
+        }
+      }
+    },
+    {
+      "id": "news-kmk-official",
+      "name": "NEWS LIVE TOUR 2026 KMK 公式",
+      "type": "artist_official",
+      "parserIds": [
+        "news-kmk-html"
+      ],
+      "status": "skipped",
+      "startedAt": "2026-12-22T09:52:43.146Z",
+      "finishedAt": "2026-12-22T09:52:44.084Z",
+      "recordCount": 0,
+      "reason": "目标 collection window 与 KMK 公演月份不重叠: 2026-08, 2026-09, 2026-10",
+      "health": {
+        "state": "skipped",
+        "actionable": false,
+        "reasons": [
+          "skipped:目标 collection window 与 KMK 公演月份不重叠: 2026-08, 2026-09, 2026-10"
+        ],
+        "expectedZero": false,
+        "expectedZeroReason": null,
+        "previousState": "skipped",
+        "previousRecordCount": 0,
+        "comparableWindow": true,
+        "recordCountRatio": null,
+        "consecutiveAnomalies": 0,
+        "evidence": {
+          "requestCount": 1,
+          "attemptCount": 1,
+          "fetchSuccesses": 1,
+          "fetchFailures": 0,
+          "parserSuccesses": 1,
+          "parserFailures": 0,
+          "parserNotRun": 0,
+          "parserNotRecorded": 0
+        }
+      }
+    },
+    {
+      "id": "abcz-way-of-love-official",
+      "name": "A.B.C-Z Concert Tour 2026 The Way of L.O.V-E 公式",
+      "type": "artist_official",
+      "parserIds": [
+        "abcz-way-of-love-html"
+      ],
+      "status": "skipped",
+      "startedAt": "2026-12-22T09:52:43.146Z",
+      "finishedAt": "2026-12-22T09:52:44.084Z",
+      "recordCount": 0,
+      "reason": "目标 collection window 与 A.B.C-Z tour 月份不重叠: 2026-10, 2026-11",
+      "health": {
+        "state": "skipped",
+        "actionable": false,
+        "reasons": [
+          "skipped:目标 collection window 与 A.B.C-Z tour 月份不重叠: 2026-10, 2026-11"
+        ],
+        "expectedZero": false,
+        "expectedZeroReason": null,
+        "previousState": "skipped",
+        "previousRecordCount": 0,
+        "comparableWindow": true,
+        "recordCountRatio": null,
+        "consecutiveAnomalies": 0,
+        "evidence": {
+          "requestCount": 1,
+          "attemptCount": 1,
+          "fetchSuccesses": 1,
+          "fetchFailures": 0,
+          "parserSuccesses": 1,
+          "parserFailures": 0,
+          "parserNotRun": 0,
+          "parserNotRecorded": 0
+        }
+      }
+    },
+    {
+      "id": "naniwa-nd5-official",
+      "name": "なにわ男子 LIVE TOUR 2026 ND5 公式",
+      "type": "artist_official",
+      "parserIds": [
+        "naniwa-nd5-html"
+      ],
+      "status": "skipped",
+      "startedAt": "2026-12-22T09:52:43.147Z",
+      "finishedAt": "2026-12-22T09:52:44.084Z",
+      "recordCount": 0,
+      "reason": "目标 collection window 与 なにわ男子 ND5 tour 月份不重叠: 2026-07, 2026-08, 2026-09, 2026-10",
+      "health": {
+        "state": "skipped",
+        "actionable": false,
+        "reasons": [
+          "skipped:目标 collection window 与 なにわ男子 ND5 tour 月份不重叠: 2026-07, 2026-08, 2026-09, 2026-10"
+        ],
+        "expectedZero": false,
+        "expectedZeroReason": null,
+        "previousState": "skipped",
+        "previousRecordCount": 0,
+        "comparableWindow": true,
+        "recordCountRatio": null,
+        "consecutiveAnomalies": 0,
+        "evidence": {
+          "requestCount": 1,
+          "attemptCount": 1,
+          "fetchSuccesses": 1,
+          "fetchFailures": 0,
+          "parserSuccesses": 1,
+          "parserFailures": 0,
+          "parserNotRun": 0,
+          "parserNotRecorded": 0
+        }
+      }
+    },
+    {
+      "id": "takuya-checkpoint-official",
+      "name": "TAKUYA KIMURA Live Tour 2026 Checkpoint 公式",
+      "type": "artist_official",
+      "parserIds": [
+        "takuya-checkpoint-html"
+      ],
+      "status": "skipped",
+      "startedAt": "2026-12-22T09:52:43.147Z",
+      "finishedAt": "2026-12-22T09:52:44.084Z",
+      "recordCount": 0,
+      "reason": "目标 collection window 与 Checkpoint 日本公演月份不重叠: 2026-09, 2026-10, 2026-11",
+      "health": {
+        "state": "skipped",
+        "actionable": false,
+        "reasons": [
+          "skipped:目标 collection window 与 Checkpoint 日本公演月份不重叠: 2026-09, 2026-10, 2026-11"
+        ],
+        "expectedZero": false,
+        "expectedZeroReason": null,
+        "previousState": "skipped",
+        "previousRecordCount": 0,
+        "comparableWindow": true,
+        "recordCountRatio": null,
+        "consecutiveAnomalies": 0,
+        "evidence": {
+          "requestCount": 1,
+          "attemptCount": 1,
+          "fetchSuccesses": 1,
+          "fetchFailures": 0,
+          "parserSuccesses": 1,
+          "parserFailures": 0,
+          "parserNotRun": 0,
+          "parserNotRecorded": 0
+        }
+      }
+    },
+    {
+      "id": "kamiyama-input-output-official",
+      "name": "Tomohiro Kamiyama 1st LIVE TOUR 2026 INPUT⇄OUTPUT 公式",
+      "type": "artist_official",
+      "parserIds": [
+        "kamiyama-input-output-html"
+      ],
+      "status": "skipped",
+      "startedAt": "2026-12-22T09:52:43.147Z",
+      "finishedAt": "2026-12-22T09:52:44.084Z",
+      "recordCount": 0,
+      "reason": "目标 collection window 与 INPUT⇄OUTPUT tour 月份不重叠: 2026-09, 2026-10",
+      "health": {
+        "state": "skipped",
+        "actionable": false,
+        "reasons": [
+          "skipped:目标 collection window 与 INPUT⇄OUTPUT tour 月份不重叠: 2026-09, 2026-10"
+        ],
+        "expectedZero": false,
+        "expectedZeroReason": null,
+        "previousState": "skipped",
+        "previousRecordCount": 0,
+        "comparableWindow": true,
+        "recordCountRatio": null,
+        "consecutiveAnomalies": 0,
+        "evidence": {
+          "requestCount": 1,
+          "attemptCount": 1,
+          "fetchSuccesses": 1,
+          "fetchFailures": 0,
+          "parserSuccesses": 1,
+          "parserFailures": 0,
+          "parserNotRun": 0,
+          "parserNotRecorded": 0
+        }
+      }
+    },
+    {
+      "id": "kismyft2-fanis-september-official",
+      "name": "Kis-My-Ft2 LIVE TOUR 2026 fan IS September 公式",
+      "type": "artist_official",
+      "parserIds": [
+        "kismyft2-fanis-september-html"
+      ],
+      "status": "skipped",
+      "startedAt": "2026-12-22T09:52:43.147Z",
+      "finishedAt": "2026-12-22T09:52:44.084Z",
+      "recordCount": 0,
+      "reason": "目标 collection window 与 fan IS 9 月最终段不重叠: 2026-09",
+      "health": {
+        "state": "skipped",
+        "actionable": false,
+        "reasons": [
+          "skipped:目标 collection window 与 fan IS 9 月最终段不重叠: 2026-09"
+        ],
+        "expectedZero": false,
+        "expectedZeroReason": null,
+        "previousState": "skipped",
+        "previousRecordCount": 0,
+        "comparableWindow": true,
+        "recordCountRatio": null,
+        "consecutiveAnomalies": 0,
+        "evidence": {
+          "requestCount": 1,
+          "attemptCount": 1,
+          "fetchSuccesses": 1,
+          "fetchFailures": 0,
+          "parserSuccesses": 1,
+          "parserFailures": 0,
+          "parserNotRun": 0,
+          "parserNotRecorded": 0
+        }
+      }
+    },
+    {
+      "id": "rock-for-you-official",
+      "name": "ROCK FOR YOU LIVE TOUR 公式",
+      "type": "artist_official",
+      "parserIds": [
+        "rock-for-you-html"
+      ],
+      "status": "skipped",
+      "startedAt": "2026-12-22T09:52:43.147Z",
+      "finishedAt": "2026-12-22T09:52:44.084Z",
+      "recordCount": 0,
+      "reason": "目标 collection window 与 ROCK FOR YOU 剩余段不重叠: 2026-09, 2026-10",
+      "health": {
+        "state": "skipped",
+        "actionable": false,
+        "reasons": [
+          "skipped:目标 collection window 与 ROCK FOR YOU 剩余段不重叠: 2026-09, 2026-10"
+        ],
+        "expectedZero": false,
+        "expectedZeroReason": null,
+        "previousState": "skipped",
+        "previousRecordCount": 0,
+        "comparableWindow": true,
+        "recordCountRatio": null,
+        "consecutiveAnomalies": 0,
+        "evidence": {
+          "requestCount": 1,
+          "attemptCount": 1,
+          "fetchSuccesses": 1,
+          "fetchFailures": 0,
+          "parserSuccesses": 1,
+          "parserFailures": 0,
+          "parserNotRun": 0,
+          "parserNotRecorded": 0
+        }
+      }
+    },
+    {
+      "id": "milk-shakariki-official",
+      "name": "M!LK ARENA TOUR 2026-2027 シャカリキレボリューション 公式",
+      "type": "artist_official",
+      "parserIds": [
+        "milk-shakariki-html"
+      ],
+      "status": "ok",
+      "startedAt": "2026-12-22T09:52:43.147Z",
+      "finishedAt": "2026-12-22T09:52:44.084Z",
+      "recordCount": 10,
+      "health": {
+        "state": "healthy",
+        "actionable": false,
+        "reasons": [],
+        "expectedZero": false,
+        "expectedZeroReason": null,
+        "previousState": "healthy",
+        "previousRecordCount": 10,
+        "comparableWindow": true,
+        "recordCountRatio": 1,
+        "consecutiveAnomalies": 0,
+        "evidence": {
+          "requestCount": 1,
+          "attemptCount": 1,
+          "fetchSuccesses": 1,
+          "fetchFailures": 0,
+          "parserSuccesses": 1,
+          "parserFailures": 0,
+          "parserNotRun": 0,
+          "parserNotRecorded": 0
+        }
+      }
     }
-  ]
+  ],
+  "collectionWindow": {
+    "from": "2026-12-22",
+    "months": [
+      "2026-12",
+      "2027-01",
+      "2027-02",
+      "2027-03"
+    ]
+  },
+  "sourceHealthSummary": {
+    "total": 51,
+    "actionable": 1,
+    "stateCounts": {
+      "skipped": 13,
+      "healthy": 37,
+      "unexpected_zero": 1
+    }
+  }
 }

@@ -17,7 +17,7 @@ export function createAnabukiArenaKagawaSourceAdapter(context) {
       "anabuki-arena-home-html",
       "anabuki-arena-detail-html",
     ],
-    parserVersion: "1",
+    parserVersion: "2",
     url: "https://kagawa-arena.com/",
     fetchedAt: context.generatedAt,
   };

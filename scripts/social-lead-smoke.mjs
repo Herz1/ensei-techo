@@ -46,4 +46,10 @@ assert.ok(matched[0].reasons.some((reason) => reason.includes("场馆")));
 assert.ok(matched.length <= 5);
 assert.deepEqual(matchSocialLead({ pastedText: "完全无关的私人备忘" }, contexts, 5), []);
 
+const yearly = [{ id: "event-c", titleJa: "NEW YEAR LIVE", date: "2027-01-01", artistNames: ["Eve"], venueNames: [] }];
+assert.deepEqual(matchSocialLead({ pastedText: "完全不存在的演出 2099/01/01" }, yearly), [], "写明其他年份时不得按月日匹配");
+assert.equal(matchSocialLead({ pastedText: "1月1日 见" }, yearly)[0]?.eventId, "event-c");
+assert.deepEqual(matchSocialLead({ pastedText: "some event info" }, yearly), [], "短英文名不得命中单词的一部分");
+assert.equal(matchSocialLead({ pastedText: "Eve 新公演" }, yearly)[0]?.eventId, "event-c");
+
 console.log("社媒线索测试通过：URL 去追踪/凭据、平台识别、本地候选排序、未匹配均正常。");

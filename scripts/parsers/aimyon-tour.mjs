@@ -53,7 +53,7 @@ function venueFromSegment(segment) {
 export function parseAimyonTour2027(html, sourceUrl, { months = [] } = {}) {
   const $ = cheerio.load(html);
   const bodyText = cleanText($("body").text()).normalize("NFKC");
-  if (!TITLE_RE.test(bodyText) || !bodyText.includes("SCHEDULE 2027")) {
+  if (!TITLE_RE.test(bodyText) || !/SCHEDULE\s*2027/u.test(bodyText)) {
     return {
       ok: false,
       reason: "AIMYON official tour page 缺少 2027 cosmic tour / schedule 标识",
@@ -64,6 +64,32 @@ export function parseAimyonTour2027(html, sourceUrl, { months = [] } = {}) {
   const allowed = allowedMonthKeys(months);
   if (!allowed.size) {
     return { ok: false, reason: "AIMYON parser 需要明确目标月份窗口", records: [] };
+  }
+
+  const lists = $("#schedule .scheduleList.pc");
+  if (lists.length) {
+    const records = [];
+    const failure = { ok: false, reason: "AIMYON 日期、场馆或 OPEN / START 不明确", records: [] };
+    for (const list of lists.toArray()) {
+      if (!/OPEN\s*\/\s*START/u.test($(list).find(".scheduleHead .time").text())) return failure;
+      for (const row of $(list).children("li:not(.scheduleHead)").toArray()) {
+        const venue = $(row).find(".venue");
+        const venueName = venue.length === 1 && venueFromSegment(venue.text());
+        if (!venueName || !$(row).find(".day").length) return failure;
+        for (const day of $(row).find(".day").toArray()) {
+          const dateParts = cleanText($(day).text()).match(/^(\d{1,2})\.(\d{1,2})\s*(?:MON|TUE|WED|THU|FRI|SAT|SUN)$/u);
+          const date = dateParts && toIsoDate(2027, dateParts[1], dateParts[2]);
+          const pair = cleanText($(day).next(".time").text()).match(/^(\d{1,2}:\d{2})\s*[/／]\s*(\d{1,2}:\d{2})$/u);
+          const openTime = normalizeTime(pair?.[1]);
+          const startTime = normalizeTime(pair?.[2]);
+          if (!date || !openTime || !startTime) return failure;
+          if (allowed.has(date.slice(0, 7))) {
+            records.push({ title: TITLE, artistNames: ["あいみょん"], venueName, date, openTime, startTime });
+          }
+        }
+      }
+    }
+    return { ok: true, records };
   }
 
   const matches = [...bodyText.matchAll(DATE_TIME_RE)];

@@ -143,6 +143,17 @@ function officialSiteUrls($, sourceUrl) {
 export function parseIgArenaScheduleIndex(html, sourceUrl, { year, month }) {
   const $ = cheerio.load(html);
   const bodyText = cleanText($("body").text());
+  const expected = `${year}-${String(month).padStart(2, "0")}`;
+  const state = $("script").text().replaceAll('\\"', '"');
+  const initial = state.match(/"initialMonthKey":"(\d{4}-\d{2})"/u)?.[1];
+  if (initial && initial !== expected) {
+    return { ok: false, reason: "IGアリーナ月历与请求月份不符", events: [] };
+  }
+  const empty = state.includes(`"initialMonthKey":"${expected}","initialEvents":[]`);
+  if (empty && $("div").toArray().some((node) => cleanText($(node).text()) === "Coming soon ...") &&
+      !$("a[href]").toArray().some((a) => isDetailUrl($(a).attr("href"), sourceUrl))) {
+    return { ok: true, events: [] };
+  }
   const monthToken = new RegExp(`${year}\\s+${Number(month)}(?:\\D|$)`, "u");
   if (!bodyText.includes("イベント・チケット") || !monthToken.test(bodyText)) {
     return {

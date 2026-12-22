@@ -151,4 +151,23 @@ const malformed = parseTokyoGardenTheaterDetail(
 assert.equal(malformed.ok, false);
 assert.deepEqual(malformed.records, []);
 
+const concert = `<h2>イベント詳細</h2><div class="info">
+<div class="tag">コンサート・ショー</div><div class="eventTitle">ゼルダの伝説40周年コンサート</div>
+<div class="data"><dl><dt><span>OPEN / START</span></dt>
+<dd><div>2027 / 01 / 23 (土) 【開場】12:00 【開演】13:00</div></dd>
+<dd><div>2027 / 01 / 23 (土) 【開場】18:00 【開演】19:00</div></dd>
+</dl></div></div><h3 class="information">INFORMATION</h3>S席 ￥14,300<br>A席 ￥11,000`;
+const shows = parseTokyoGardenTheaterDetail(concert, octoberUrl).records;
+assert.deepEqual(shows.map((r) => [r.date, r.openTime, r.startTime]), [
+  ["2027-01-23", "12:00", "13:00"], ["2027-01-23", "18:00", "19:00"],
+]);
+assert.deepEqual(shows[0].pricesJpy, [11000, 14300]);
+assert.equal(parseTokyoGardenTheaterDetail(concert.replaceAll("【開演】", "終演"), octoberUrl).ok, false);
+assert.equal(parseTokyoGardenTheaterDetail(concert.replace("ゼルダの伝説40周年コンサート", "セミナー"), octoberUrl).records.length, 0);
+
+const seatPrices = concert.replace("S席 ￥14,300<br>A席 ￥11,000", "料金： S席 ¥19,000 A席 ¥18,000（税込）");
+assert.deepEqual(parseTokyoGardenTheaterDetail(seatPrices, octoberUrl).records[0].pricesJpy, [18000, 19000]);
+const premium = concert.replace("S席 ￥14,300<br>A席 ￥11,000", "1.全席指定： ¥16,500（チケット代 ¥15,000＋税）");
+assert.deepEqual(parseTokyoGardenTheaterDetail(premium, octoberUrl).records[0].pricesJpy, [16500]);
+
 console.log("Tokyo Garden Theater source smoke: ok");

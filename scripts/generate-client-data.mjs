@@ -5,13 +5,16 @@ const ROOT = resolve(import.meta.dirname, "..");
 const checkOnly = process.argv.includes("--check");
 const source = (path) => resolve(ROOT, "src/data", path);
 
-const [events, baseArtists, ingestedArtists, baseVenues, ingestedVenues] = await Promise.all([
+const [activeEvents, archivedEvents, baseArtists, ingestedArtists, baseVenues, ingestedVenues] = await Promise.all([
   readFile(source("events.json"), "utf8").then(JSON.parse),
+  readFile(source("events-archive.json"), "utf8").then(JSON.parse),
   readFile(source("artists.json"), "utf8").then(JSON.parse),
   readFile(source("artists-ingested.json"), "utf8").then(JSON.parse),
   readFile(source("venues.json"), "utf8").then(JSON.parse),
   readFile(source("venues-ingested.json"), "utf8").then(JSON.parse),
 ]);
+
+const events = [...archivedEvents, ...activeEvents];
 
 const artists = [...baseArtists, ...ingestedArtists].map((artist) => ({
   id: artist.id,

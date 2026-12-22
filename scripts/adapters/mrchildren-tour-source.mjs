@@ -42,15 +42,15 @@ export function createMrChildrenTourSourceAdapter(context) {
     name: "Mr.Children Tour 2026 公式特設サイト",
     type: "artist_official",
     role: "artist_official",
-    parserIds: ["mrchildren-tour-2026-html"],
-    parserVersion: "1",
+    parserIds: ["mrchildren-tour-2026-html", "mrchildren-tour-2026-json"],
+    parserVersion: "2",
     url: "https://tour.mrchildren.jp/index.html",
     fetchedAt: context.generatedAt,
   };
 
   return {
     definition,
-    async collect({ fetchText, recordParserResult, getRawEvidence }) {
+    async collect({ fetchText, fetchJson, recordParserResult, getRawEvidence }) {
       if (!collectionOverlapsTour(context.months)) {
         return {
           skipped: true,
@@ -62,13 +62,25 @@ export function createMrChildrenTourSourceAdapter(context) {
       const html = await fetchText(definition.url, {
         evidenceRole: "artist_official",
       });
+      // The tour site's assets/js/script.js loads both seasonal lists from this file.
+      const scheduleUrl = new URL("assets/schedule.json?260911", definition.url).href;
+      const schedule = await fetchJson(scheduleUrl, { evidenceRole: "structured_api" });
+      const scheduleRaw = getRawEvidence(scheduleUrl);
       const parsed = parseMrChildrenTour(html, definition.url, {
+        schedule,
         months: context.months,
       });
       const raw = getRawEvidence(definition.url);
       await recordParserResult({
         url: definition.url,
         parserId: "mrchildren-tour-2026-html",
+        status: parsed.ok ? "success" : "parser_failed",
+        error: parsed.ok ? undefined : parsed.reason,
+        outputCount: parsed.records.length,
+      });
+      await recordParserResult({
+        url: scheduleUrl,
+        parserId: "mrchildren-tour-2026-json",
         status: parsed.ok ? "success" : "parser_failed",
         error: parsed.ok ? undefined : parsed.reason,
         outputCount: parsed.records.length,
@@ -103,6 +115,15 @@ export function createMrChildrenTourSourceAdapter(context) {
               contentType: raw?.contentType,
               httpStatus: raw?.httpStatus,
               fetchedAt: raw?.fetchedAt,
+            }, {
+              role: "structured_api",
+              sourceId: definition.id,
+              url: scheduleUrl,
+              fetchStatus: "success",
+              contentHash: scheduleRaw?.contentHash,
+              contentType: scheduleRaw?.contentType,
+              httpStatus: scheduleRaw?.httpStatus,
+              fetchedAt: scheduleRaw?.fetchedAt,
             }],
             fieldAvailability: {
               ticketTypes: event.ticketTypes.length ? "published" : "not_found_on_page",

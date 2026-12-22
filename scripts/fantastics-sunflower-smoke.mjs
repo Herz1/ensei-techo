@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createFantasticsSunflowerSourceAdapter } from "./adapters/fantastics-sunflower-source.mjs";
 import { parseFantasticsSunflower } from "./parsers/fantastics-sunflower.mjs";
 
 const sourceUrl = "https://www.ldh-liveschedule.jp/sys/tour/40198/";
@@ -84,5 +85,18 @@ const malformed = parseFantasticsSunflower(
 );
 assert.equal(malformed.ok, false);
 assert.deepEqual(malformed.records, []);
+
+const closed = createFantasticsSunflowerSourceAdapter({ months: [{ year: 2026, month: 12 }] });
+assert.equal((await closed.collect({ fetchText: assert.fail })).skipped, true);
+const missingPage = "<h1>PAGE NOT FOUND</h1><p>申し訳ございません。お探しのページは見つかりませんでした。</p>";
+assert.equal(parseFantasticsSunflower(missingPage, sourceUrl).ok, false);
+const biography = `<br>2026年5月から10月にかけて、グループ単独3度目となるアリーナツアー「FANTASTICS LIVE TOUR 2026 "SUNFLOWER"」を完走。<br>`;
+assert.equal(parseFantasticsSunflower(biography, sourceUrl).ok, false);
+const october = createFantasticsSunflowerSourceAdapter({ months: [{ year: 2026, month: 10 }] });
+const duringTour = await october.collect({
+  fetchText: async () => html, getRawEvidence: () => undefined, recordParserResult: () => {},
+});
+assert.deepEqual(duringTour.records.map((r) => [r.date, r.openTime, r.startTime]),
+  [["2026-10-11", "15:00", "16:00"]]);
 
 console.log("FANTASTICS SUNFLOWER source smoke: ok");

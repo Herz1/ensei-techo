@@ -21,7 +21,7 @@ export function createTokyoGardenTheaterSourceAdapter(context) {
       "tokyo-garden-theater-month-html",
       "tokyo-garden-theater-detail-html",
     ],
-    parserVersion: "1",
+    parserVersion: "2",
     url: "https://www.shopping-sumitomo-rd.com/tokyo_garden_theater/schedule/",
     fetchedAt: context.generatedAt,
   };

@@ -39,12 +39,23 @@ function key(value) {
     .replace(/[\s・･\-_/()（）「」『』【】：:,.。!！?？~～]/gu, "");
 }
 
+/** 纯英数的短艺人名（ab、MC、Eve…）要求是独立单词，否则会命中 event、about 这类词。 */
+function mentionsArtist(source, sourceKey, name) {
+  const candidate = key(name);
+  if (candidate.length < 2) return false;
+  if (candidate.length > 4 || !/^[a-z0-9]+$/u.test(candidate)) return sourceKey.includes(candidate);
+  const text = source.normalize("NFKC").toLocaleLowerCase("ja").replace(/https?:\/\/\S+/gu, " ");
+  return new RegExp(`(?<![a-z0-9])${candidate}(?![a-z0-9])`, "u").test(text);
+}
+
 function dateSignals(text) {
   const values = new Set();
-  for (const match of text.matchAll(/(20\d{2})[\/\.年-](\d{1,2})[\/\.月-](\d{1,2})日?/gu)) {
+  const fullDate = /(20\d{2})[\/\.年-](\d{1,2})[\/\.月-](\d{1,2})日?/gu;
+  for (const match of text.matchAll(fullDate)) {
     values.add(`${match[1]}-${match[2].padStart(2, "0")}-${match[3].padStart(2, "0")}`);
   }
-  for (const match of text.matchAll(/(?:^|\D)(\d{1,2})[\/\.月](\d{1,2})日?/gu)) {
+  // 写明年份的日期只按完整日期匹配，不再退回到「月日」。
+  for (const match of text.replace(fullDate, " ").matchAll(/(?:^|\D)(\d{1,2})[\/\.月](\d{1,2})日?/gu)) {
     values.add(`${match[1].padStart(2, "0")}-${match[2].padStart(2, "0")}`);
   }
   return values;
@@ -59,10 +70,7 @@ export function matchSocialLead(lead, eventContexts, limit = 5) {
     .map((event) => {
       let score = 0;
       const reasons = [];
-      const artist = (event.artistNames ?? []).find((name) => {
-        const candidate = key(name);
-        return candidate.length >= 2 && sourceKey.includes(candidate);
-      });
+      const artist = (event.artistNames ?? []).find((name) => mentionsArtist(source, sourceKey, name));
       if (artist) { score += 6; reasons.push(`艺人：${artist}`); }
       const title = key(event.titleJa);
       const titleZh = key(event.titleZh);
