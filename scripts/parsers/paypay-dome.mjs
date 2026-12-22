@@ -59,16 +59,7 @@ function titleFromBlock(text) {
 }
 
 function parseEventTimes(text) {
-  const labelFirst = text.match(
-    new RegExp(`開場\\s*[／/]?\\s*${CLOCK}\\s*(?:[／/|｜]\\s*)?開演\\s*[／/]?\\s*${CLOCK}`, "u"),
-  );
-  if (labelFirst) {
-    return {
-      openTime: normalizeTime(labelFirst[1]),
-      startTime: normalizeTime(labelFirst[2]),
-    };
-  }
-
+  // 官网有「08:30 開場 10:30 開演 20:30 終演予定」写法，先认时间在前，否则会错配成开演/终演。
   const timeFirst = text.match(
     new RegExp(`${CLOCK}\\s*開場\\s*(?:[／/|｜]\\s*)?${CLOCK}\\s*開演`, "u"),
   );
@@ -76,6 +67,16 @@ function parseEventTimes(text) {
     return {
       openTime: normalizeTime(timeFirst[1]),
       startTime: normalizeTime(timeFirst[2]),
+    };
+  }
+
+  const labelFirst = text.match(
+    new RegExp(`開場\\s*[／/]?\\s*${CLOCK}\\s*(?:[／/|｜]\\s*)?開演\\s*[／/]?\\s*${CLOCK}`, "u"),
+  );
+  if (labelFirst) {
+    return {
+      openTime: normalizeTime(labelFirst[1]),
+      startTime: normalizeTime(labelFirst[2]),
     };
   }
 

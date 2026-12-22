@@ -125,4 +125,19 @@ const wrongYear = parsePayPayDomeSchedule(
 assert.equal(wrongYear.ok, false);
 assert.equal(wrongYear.records.length, 0);
 
+// 官网真实写法：时间在前且带终演时间，不能错配成「开演/终演」。
+const withEnd = parsePayPayDomeSchedule(
+  `<html><body><h1>2026年みずほPayPayドームイベント日程</h1><div class="event">
+    <p>2026/8/1（土）</p>
+    <p>イベント | <a href="https://numbershot.jp/2026/">NUMBER SHOT2026</a></p>
+    <p>開演時間 | 08:30 開場 10:30 開演 20:30 終演予定</p>
+    <p>お問い合わせ | キョードー西日本</p>
+  </div></body></html>`,
+  sourceUrl,
+  { year: 2026, months: [{ year: 2026, month: 8 }], knownArtistNames },
+);
+assert.equal(withEnd.records.length, 1);
+assert.equal(withEnd.records[0].openTime, "08:30");
+assert.equal(withEnd.records[0].startTime, "10:30");
+
 console.log("PayPay Dome source smoke passed");
