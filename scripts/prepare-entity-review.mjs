@@ -123,6 +123,30 @@ const VENUE_FACTS = new Map([
     city: "北九州市小倉北区",
     sourceUrl: "https://hello-kitakyushu.or.jp/messe/",
   }],
+  ["ヤンマースタジアム長居", {
+    id: "yanmar-stadium-nagai",
+    prefecture: "osaka",
+    city: "大阪市東住吉区",
+    sourceUrl: "https://nagaipark.com/stadium/",
+  }],
+  ["刈谷市総合文化センター 大ホール", {
+    id: "kariya-cultural-center",
+    prefecture: "aichi",
+    city: "刈谷市",
+    sourceUrl: "https://kariya.hall-info.jp/",
+  }],
+  ["SENDAI GIGS", {
+    id: "sendai-gigs",
+    prefecture: "miyagi",
+    city: "仙台市若林区",
+    sourceUrl: "https://www.sendaigigs.com/",
+  }],
+  ["マリンメッセ福岡B館", {
+    id: "marine-messe-b",
+    prefecture: "fukuoka",
+    city: "福岡市博多区",
+    sourceUrl: "https://www.marinemesse.or.jp/messe-b/",
+  }],
 ]);
 
 async function readJson(file) {
