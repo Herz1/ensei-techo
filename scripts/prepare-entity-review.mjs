@@ -39,6 +39,114 @@ const VENUE_FACTS = new Map([
     city: "松山市",
     sourceUrl: "https://www.cul-spo.or.jp/mcph/access",
   }],
+  ["IGアリーナ", {
+    id: "ig-arena",
+    prefecture: "aichi",
+    city: "名古屋市北区",
+    sourceUrl: "https://www.ig-arena.jp/access/",
+  }],
+  ["ゼビオアリーナ仙台", {
+    id: "xebio-arena-sendai",
+    prefecture: "miyagi",
+    city: "仙台市太白区",
+    sourceUrl: "https://www.xebioarena.com/",
+  }],
+  ["あなぶきアリーナ香川", {
+    id: "anabuki-arena-kagawa",
+    prefecture: "kagawa",
+    city: "高松市",
+    sourceUrl: "https://kagawa-arena.com/",
+  }],
+  ["サンドーム福井", {
+    id: "sundome-fukui",
+    prefecture: "fukui",
+    city: "越前市",
+    sourceUrl: "https://sundome.sankan.jp/",
+  }],
+  ["ビッグハット", {
+    id: "big-hat-nagano",
+    prefecture: "nagano",
+    city: "長野市",
+    sourceUrl: "https://www.nagano-mwave.co.jp/bighat/",
+  }],
+  ["Aichi Sky Expo(愛知県国際展示場) ホールA", {
+    id: "aichi-sky-expo-hall-a",
+    prefecture: "aichi",
+    city: "常滑市",
+    sourceUrl: "https://www.aichiskyexpo.com/",
+  }],
+  ["函館サーモン・まるなまアリーナ（函館アリーナ）", {
+    id: "hakodate-arena",
+    prefecture: "hokkaido",
+    city: "函館市",
+    sourceUrl: "https://zaidan-hakodate.com/arena/",
+  }],
+  ["グランメッセ熊本", {
+    id: "grandmesse-kumamoto",
+    prefecture: "kumamoto",
+    city: "益城町",
+    sourceUrl: "https://www.grandmesse.jp/",
+  }],
+  ["和歌山ビッグホエール", {
+    id: "wakayama-big-whale",
+    prefecture: "wakayama",
+    city: "和歌山市",
+    sourceUrl: "https://www.wakayamasposhin.or.jp/big-whale/",
+  }],
+  ["ららアリーナ 東京ベイ", {
+    id: "lalaarena-tokyo-bay",
+    prefecture: "chiba",
+    city: "船橋市",
+    sourceUrl: "https://lalaarenatokyo-bay.com/access/",
+  }],
+  ["宮城セキスイハイムスーパーアリーナ", {
+    id: "sekisui-heim-super-arena",
+    prefecture: "miyagi",
+    city: "利府町",
+    sourceUrl: "https://www.pref.miyagi.jp/documents/52696/kaisaiannai.pdf",
+  }],
+  ["静岡エコパアリーナ", {
+    id: "ecopa-arena",
+    prefecture: "shizuoka",
+    city: "袋井市",
+    sourceUrl: "https://www.ecopa.jp/facility/arena/",
+  }],
+  ["SAGAアリーナ", {
+    id: "saga-arena",
+    prefecture: "saga",
+    city: "佐賀市",
+    sourceUrl: "https://saga-sunrisepark.com/",
+  }],
+  ["北九州メッセ", {
+    id: "kitakyushu-messe",
+    prefecture: "fukuoka",
+    city: "北九州市小倉北区",
+    sourceUrl: "https://hello-kitakyushu.or.jp/messe/",
+  }],
+  ["ヤンマースタジアム長居", {
+    id: "yanmar-stadium-nagai",
+    prefecture: "osaka",
+    city: "大阪市東住吉区",
+    sourceUrl: "https://nagaipark.com/stadium/",
+  }],
+  ["刈谷市総合文化センター 大ホール", {
+    id: "kariya-cultural-center",
+    prefecture: "aichi",
+    city: "刈谷市",
+    sourceUrl: "https://kariya.hall-info.jp/",
+  }],
+  ["SENDAI GIGS", {
+    id: "sendai-gigs",
+    prefecture: "miyagi",
+    city: "仙台市若林区",
+    sourceUrl: "https://www.sendaigigs.com/",
+  }],
+  ["マリンメッセ福岡B館", {
+    id: "marine-messe-b",
+    prefecture: "fukuoka",
+    city: "福岡市博多区",
+    sourceUrl: "https://www.marinemesse.or.jp/messe-b/",
+  }],
 ]);
 
 async function readJson(file) {
@@ -124,7 +232,7 @@ async function main() {
     const sources = [...group.sources.values()];
     const hashes = rawHashes(sources);
     const decision = facts && hashes.length ? "approve" : "reject";
-    const id = `venue-ext-${sha256(normalizeName(group.nameJa)).slice(0, 16)}`;
+    const id = facts?.id ?? `venue-ext-${sha256(normalizeName(group.nameJa)).slice(0, 16)}`;
     const evidenceHash = sha256(JSON.stringify({
       nameJa: group.nameJa,
       prefecture: facts?.prefecture ?? null,

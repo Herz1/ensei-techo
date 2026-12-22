@@ -259,5 +259,86 @@
         }
       ]
     }
+  },
+  {
+    "id": "xebio-arena-sendai",
+    "nameJa": "ゼビオアリーナ仙台",
+    "nameZh": null,
+    "prefecture": "miyagi",
+    "city": "仙台市太白区",
+    "lat": null,
+    "lng": null,
+    "capacity": null,
+    "tier": null,
+    "stations": [],
+    "hubAccess": [],
+    "profileStatus": "minimal",
+    "verification": {
+      "state": "verified",
+      "checkedAt": "2026-09-15T08:19:43.000Z",
+      "evidenceHash": "1a88d28a96fb7177d06bfb1d54eec6d37feb5708c5bdfd5da8ac33d0b156a259",
+      "sources": [
+        {
+          "name": "ゼビオアリーナ仙台公式サイト",
+          "type": "venue_official",
+          "url": "https://www.xebioarena.com/",
+          "fetchedAt": "2026-09-15T08:19:43.000Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "anabuki-arena-kagawa",
+    "nameJa": "あなぶきアリーナ香川",
+    "nameZh": null,
+    "prefecture": "kagawa",
+    "city": "高松市",
+    "lat": null,
+    "lng": null,
+    "capacity": null,
+    "tier": null,
+    "stations": [],
+    "hubAccess": [],
+    "profileStatus": "minimal",
+    "verification": {
+      "state": "verified",
+      "checkedAt": "2026-09-15T09:15:00.000Z",
+      "evidenceHash": "3a9ec15fdaab96f376592a72552bfcef6da86204447dd58a34d11b61daa50c79",
+      "sources": [
+        {
+          "name": "あなぶきアリーナ香川公式サイト",
+          "type": "venue_official",
+          "url": "https://kagawa-arena.com/",
+          "fetchedAt": "2026-09-15T09:15:00.000Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "sundome-fukui",
+    "nameJa": "サンドーム福井",
+    "nameZh": null,
+    "prefecture": "fukui",
+    "city": "越前市",
+    "lat": null,
+    "lng": null,
+    "capacity": null,
+    "tier": null,
+    "stations": [],
+    "hubAccess": [],
+    "profileStatus": "minimal",
+    "verification": {
+      "state": "verified",
+      "checkedAt": "2026-09-15T09:20:00.000Z",
+      "evidenceHash": "b875d7bb6f916dc0ec874e1e1e5ea0b04def6b9bff7e01e016033113acc04c21",
+      "sources": [
+        {
+          "name": "サンドーム福井公式サイト",
+          "type": "venue_official",
+          "url": "https://sundome.sankan.jp/",
+          "fetchedAt": "2026-09-15T09:20:00.000Z"
+        }
+      ]
+    }
   }
 ]

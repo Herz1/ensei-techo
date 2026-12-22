@@ -7,6 +7,30 @@ import {
   normalizeAndMerge,
 } from "./event-ingest-lib.mjs";
 import { createOfficialSourceAdapters } from "./adapters/official-sources.mjs";
+import { createKArenaSourceAdapter } from "./adapters/k-arena-source.mjs";
+import { createOsakaJoHallSourceAdapter } from "./adapters/osaka-johall-source.mjs";
+import { createSaitamaArenaSourceAdapter } from "./adapters/saitama-arena-source.mjs";
+import { createBudokanSogoSourceAdapter } from "./adapters/budokan-sogo-source.mjs";
+import { createTokyoDomeSourceAdapter } from "./adapters/tokyo-dome-source.mjs";
+import { createIgArenaSourceAdapter } from "./adapters/ig-arena-source.mjs";
+import { createPayPayDomeSourceAdapter } from "./adapters/paypay-dome-source.mjs";
+import { createMarineMesseASourceAdapter } from "./adapters/marine-messe-a-source.mjs";
+import { createVantelinDomeSourceAdapter } from "./adapters/vantelin-dome-source.mjs";
+import { createKyoceraDomeSourceAdapter } from "./adapters/kyocera-dome-source.mjs";
+import { createAriakeArenaSourceAdapter } from "./adapters/ariake-arena-source.mjs";
+import { createTokyoGardenTheaterSourceAdapter } from "./adapters/tokyo-garden-theater-source.mjs";
+import { createKurokoKunHallSourceAdapter } from "./adapters/kuroko-kun-hall-source.mjs";
+import { createPremistDomeSourceAdapter } from "./adapters/premist-dome-source.mjs";
+import { createXebioArenaSendaiSourceAdapter } from "./adapters/xebio-arena-sendai-source.mjs";
+import { createWorldMemorialHallSourceAdapter } from "./adapters/world-memorial-hall-source.mjs";
+import { createAnabukiArenaKagawaSourceAdapter } from "./adapters/anabuki-arena-kagawa-source.mjs";
+import { createSundomeFukuiSourceAdapter } from "./adapters/sundome-fukui-source.mjs";
+import { createBigHatNaganoSourceAdapter } from "./adapters/big-hat-nagano-source.mjs";
+import { createGlayLiveSourceAdapter } from "./adapters/glay-live-source.mjs";
+import { createSuperBeaverArenaSourceAdapter } from "./adapters/super-beaver-arena-source.mjs";
+import { createMrChildrenTourSourceAdapter } from "./adapters/mrchildren-tour-source.mjs";
+import { createBumpTourSourceAdapter } from "./adapters/bump-tour-source.mjs";
+import { createPendingSourceAdapters } from "./adapters/pending-source-registry.mjs";
 import { createRawEvidenceStore } from "./raw-evidence-store.mjs";
 import {
   nextCheckAt,
@@ -292,7 +316,7 @@ async function main() {
     rejected: [],
   });
 
-  const adapters = createOfficialSourceAdapters({
+  const adapterContext = {
     today,
     months,
     monthCount,
@@ -309,7 +333,34 @@ async function main() {
         ...(artist.aliases ?? []),
       ]).filter(Boolean).map(normalizeName),
     ),
-  });
+  };
+  const adapters = [
+    ...createOfficialSourceAdapters(adapterContext),
+    createKArenaSourceAdapter(adapterContext),
+    createOsakaJoHallSourceAdapter(adapterContext),
+    createSaitamaArenaSourceAdapter(adapterContext),
+    createBudokanSogoSourceAdapter(adapterContext),
+    createTokyoDomeSourceAdapter(adapterContext),
+    createIgArenaSourceAdapter(adapterContext),
+    createPayPayDomeSourceAdapter(adapterContext),
+    createMarineMesseASourceAdapter(adapterContext),
+    createVantelinDomeSourceAdapter(adapterContext),
+    createKyoceraDomeSourceAdapter(adapterContext),
+    createAriakeArenaSourceAdapter(adapterContext),
+    createTokyoGardenTheaterSourceAdapter(adapterContext),
+    createKurokoKunHallSourceAdapter(adapterContext),
+    createPremistDomeSourceAdapter(adapterContext),
+    createXebioArenaSendaiSourceAdapter(adapterContext),
+    createWorldMemorialHallSourceAdapter(adapterContext),
+    createAnabukiArenaKagawaSourceAdapter(adapterContext),
+    createSundomeFukuiSourceAdapter(adapterContext),
+    createBigHatNaganoSourceAdapter(adapterContext),
+    createGlayLiveSourceAdapter(adapterContext),
+    createSuperBeaverArenaSourceAdapter(adapterContext),
+    createMrChildrenTourSourceAdapter(adapterContext),
+    createBumpTourSourceAdapter(adapterContext),
+  ];
+  adapters.push(...await createPendingSourceAdapters(adapterContext));
   const rawStore = createRawEvidenceStore({
     rawRoot: path.join(ingestDir, "raw"),
     batchId,
