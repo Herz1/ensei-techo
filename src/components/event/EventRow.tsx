@@ -2,84 +2,96 @@ import Link from "next/link";
 import { MapPin, Radio } from "lucide-react";
 import type { ArtistSummary, EventSummary, VenueSummary } from "@/lib/types";
 import { prefectureById } from "@/data/prefectures";
-import { formatJaDateShort, relativeDayLabel } from "@/lib/time";
+import { relativeDayLabel } from "@/lib/time";
 import PreferencePrice from "@/components/ui/PreferencePrice";
+import DateStub from "./DateStub";
 import StatusBadge from "./StatusBadge";
 import WantButton from "./WantButton";
-import { minPrice, TYPE_LABEL } from "./status";
+import { hasNotableStatus, minPrice, TYPE_LABEL } from "./status";
 
-/** 列表行 */
+/** 列表行；已按日期分组时 showDate=false，左侧改为开演时刻。 */
 export default function EventRow({
   event,
   artists,
   venue,
+  showDate = true,
 }: {
   event: EventSummary;
   artists: ArtistSummary[];
   venue?: VenueSummary;
+  showDate?: boolean;
 }) {
   const pref = venue ? prefectureById.get(venue.prefecture) : undefined;
   const price = minPrice(event);
-  const rel = relativeDayLabel(event.date);
   const ended = event.status === "ended";
+  const artistNames = artists.map((artist) => artist.nameJa);
+  const artistText = artistNames.length > 3
+    ? `${artistNames.slice(0, 3).join(" / ")} 等 ${artistNames.length} 组`
+    : artistNames.join(" / ");
+  const showBadges = hasNotableStatus(event) || event.type !== "oneman" || Boolean(event.streaming);
 
   return (
     <article
-      className={`group flex items-center gap-4 rounded-xl border border-zinc-200 bg-white p-3.5 transition hover:border-violet-300 hover:shadow-md hover:shadow-violet-500/5 sm:p-4 dark:border-zinc-800 dark:bg-card-dark dark:hover:border-violet-700 ${ended ? "opacity-60" : ""}`}
+      className={`group flex items-center gap-2 rounded-xl border border-zinc-200 bg-white px-3 py-3 transition-colors hover:border-violet-400 sm:gap-4 sm:px-4 dark:border-zinc-800 dark:bg-card-dark dark:hover:border-violet-600 ${ended ? "opacity-70" : ""}`}
     >
       <Link
         href={`/events/${event.id}`}
         prefetch={false}
         className="flex min-w-0 flex-1 items-center gap-3 rounded-lg sm:gap-4"
       >
-        <div className="w-16 shrink-0 text-center sm:w-20">
-          <p className="text-base font-bold tabular-nums sm:text-lg">
-            {formatJaDateShort(event.date)}
-          </p>
-          <p className="text-xs font-semibold text-brand-strong dark:text-violet-300">
-            {rel}
-          </p>
-          <p className="text-xs text-zinc-400">{event.startTime} 開演</p>
-        </div>
+        {showDate ? (
+          <DateStub date={event.date} note={relativeDayLabel(event.date)} />
+        ) : (
+          <div className="w-14 shrink-0 border-r border-dashed border-zinc-300 pr-3 text-center sm:w-16 dark:border-zinc-700">
+            <p className="text-base font-bold tabular-nums">{event.startTime}</p>
+            <p className="text-xs text-zinc-500 dark:text-zinc-400">開演</p>
+          </div>
+        )}
 
         <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <StatusBadge event={event} />
-            <span className="rounded bg-zinc-100 px-1.5 py-0.5 text-xs text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400">
-              {TYPE_LABEL[event.type]}
-            </span>
-            {event.streaming && (
-              <span className="flex items-center gap-0.5 rounded bg-sky-100 px-1.5 py-0.5 text-xs text-sky-600 dark:bg-sky-500/20 dark:text-sky-300">
-                <Radio size={12} /> 配信
-              </span>
-            )}
-          </div>
-          <p className="mt-1 truncate text-sm font-semibold group-hover:text-brand-strong sm:text-[15px] dark:group-hover:text-violet-300">
+          {showBadges && (
+            <div className="mb-1 flex flex-wrap items-center gap-1.5">
+              {hasNotableStatus(event) && <StatusBadge event={event} />}
+              {event.type !== "oneman" && (
+                <span className="rounded bg-zinc-100 px-1.5 py-0.5 text-xs text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
+                  {TYPE_LABEL[event.type]}
+                </span>
+              )}
+              {event.streaming && (
+                <span className="flex items-center gap-0.5 rounded bg-sky-100 px-1.5 py-0.5 text-xs text-sky-700 dark:bg-sky-500/20 dark:text-sky-300">
+                  <Radio size={12} /> 配信
+                </span>
+              )}
+            </div>
+          )}
+          <p className="line-clamp-2 text-sm leading-snug font-semibold group-hover:text-brand-strong sm:text-[15px] dark:group-hover:text-violet-300">
             {event.titleJa}
           </p>
-          <p className="mt-0.5 flex items-center gap-1 truncate text-xs text-zinc-500 dark:text-zinc-400">
-            <span className="truncate">
-              {artists.map((a) => a.nameJa).slice(0, 3).join(" / ")}
-            </span>
-            <span className="mx-1 text-zinc-300 dark:text-zinc-700">|</span>
+          {artistText && artistText !== event.titleJa && (
+            <p className="mt-1 truncate text-xs font-medium text-zinc-700 dark:text-zinc-300">{artistText}</p>
+          )}
+          <p className="mt-0.5 flex items-center gap-1 text-xs text-zinc-500 dark:text-zinc-400">
             <MapPin size={12} className="shrink-0" />
-            <span className="truncate">{venue?.nameJa}</span>
+            <span className="truncate">{venue?.nameJa ?? "场馆待确认"}</span>
             {pref && <span className="shrink-0">· {pref.nameZh}</span>}
+            {showDate && <span className="hidden shrink-0 sm:inline">· {event.startTime} 開演</span>}
+          </p>
+          <p className="mt-0.5 text-xs text-zinc-500 tabular-nums sm:hidden dark:text-zinc-400">
+            {showDate && `${event.startTime} 開演`}
+            {showDate && price !== null && " · "}
+            {price !== null && `¥${price.toLocaleString()} 起`}
           </p>
         </div>
 
-        <div className="hidden shrink-0 text-right sm:block">
+        <div className="hidden w-24 shrink-0 text-right sm:block">
           {price !== null ? (
             <PreferencePrice
               amountJpy={price}
               suffix="〜"
               className="text-sm font-bold tabular-nums"
-              referenceClassName="mt-1 text-xs font-normal text-zinc-400"
+              referenceClassName="mt-0.5 text-xs font-normal text-zinc-500 dark:text-zinc-400"
             />
-          ) : <p className="text-sm font-bold">未定</p>}
-          <p className="mt-1 text-xs font-medium text-zinc-500 dark:text-zinc-400">
-            演出官方来源
-          </p>
+          ) : <p className="text-xs text-zinc-400 dark:text-zinc-500">票价未公布</p>}
         </div>
       </Link>
 

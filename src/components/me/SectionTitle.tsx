@@ -4,21 +4,19 @@ export default function SectionTitle({
   sub,
   right,
 }: {
-  icon: React.ReactNode;
+  icon?: React.ReactNode;
   title: string;
   sub?: string;
   right?: React.ReactNode;
 }) {
   return (
-    <div className="mb-4 flex items-end justify-between">
-      <div className="flex items-center gap-2.5">
-        <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-soft text-brand-strong dark:bg-brand/20 dark:text-violet-300">
-          {icon}
-        </span>
-        <div>
-          <h2 className="text-lg leading-tight font-bold">{title}</h2>
-          {sub && <p className="text-xs text-zinc-400 dark:text-zinc-500">{sub}</p>}
-        </div>
+    <div className="mb-3 flex items-end justify-between gap-3">
+      <div className="min-w-0">
+        <h2 className="flex items-center gap-2 text-lg leading-tight font-bold">
+          {icon && <span aria-hidden="true" className="text-zinc-400 dark:text-zinc-500">{icon}</span>}
+          {title}
+        </h2>
+        {sub && <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">{sub}</p>}
       </div>
       {right}
     </div>

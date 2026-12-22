@@ -21,11 +21,12 @@ import type {
   VenueTier,
 } from "@/lib/types";
 import { prefectures, regionNames } from "@/data/prefectures";
-import { addDays, formatJaDate, todayJst } from "@/lib/time";
+import { addDays, formatJaDate, relativeDayLabel, todayJst } from "@/lib/time";
 import { useFollows } from "@/lib/store";
 import MapClient from "@/components/map/MapClient";
 import EventRow from "./EventRow";
-import { minPrice } from "./status";
+import MonthCalendar from "./MonthCalendar";
+import { minPrice, TIER_LABEL } from "./status";
 import { actionableTicketOffersOf, ticketOffersOf } from "@/lib/ticket-offer";
 
 type View = "list" | "calendar" | "map";
@@ -39,8 +40,10 @@ const VIEW_TABS: { key: View; label: string; icon: React.ReactNode }[] = [
   { key: "map", label: "地图", icon: <MapIcon size={14} /> },
 ];
 
+const PAGE_SIZE = 100;
+
 const FIELD =
-  "h-11 rounded-xl border border-zinc-200 bg-white px-3 text-sm font-medium text-zinc-700 outline-none focus:border-violet-400 dark:border-zinc-700 dark:bg-card-dark dark:text-zinc-200";
+  "h-11 w-full rounded-xl border border-zinc-200 bg-white px-3 text-sm font-medium text-zinc-700 outline-none focus:border-violet-400 dark:border-zinc-700 dark:bg-card-dark dark:text-zinc-200";
 
 function matchQuery(
   event: EventSummary,
@@ -94,7 +97,7 @@ function Select({
   options: { value: string; label: string }[];
 }) {
   return (
-    <label className="text-xs font-semibold text-zinc-500">
+    <label className="block">
       <span className="sr-only">{label}</span>
       <select
         aria-label={label}
@@ -165,7 +168,10 @@ export default function EventsBrowser({
   const officialOnly = searchParams.get("official") === "1";
   const query = searchParams.get("q") ?? "";
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
-  const queryInputRef = useRef<HTMLInputElement>(null);
+  const [moreFiltersOpen, setMoreFiltersOpen] = useState(false);
+  const [paging, setPaging] = useState({ key: "", limit: PAGE_SIZE });
+  const mobileQueryRef = useRef<HTMLInputElement>(null);
+  const desktopQueryRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (!mobileFiltersOpen) return;
@@ -266,13 +272,24 @@ export default function EventsBrowser({
     ? prefectures
     : prefectures.filter((item) => item.region === (region as RegionId));
   const mapEventIds = useMemo(() => filtered.map((event) => event.id), [filtered]);
-  const calendarGroups = useMemo(() => {
+  // 换筛选条件就回到第一页，不需要额外的 effect 去重置。
+  const filterKey = searchParams.toString();
+  const limit = paging.key === filterKey ? paging.limit : PAGE_SIZE;
+  const shown = useMemo(() => filtered.slice(0, limit), [filtered, limit]);
+  const dateGroups = useMemo(() => {
     const groups = new Map<string, EventSummary[]>();
-    for (const event of filtered.slice(0, 120)) {
-      groups.set(event.date, [...(groups.get(event.date) ?? []), event]);
+    for (const event of shown) {
+      const group = groups.get(event.date);
+      if (group) group.push(event);
+      else groups.set(event.date, [event]);
     }
     return [...groups.entries()];
-  }, [filtered]);
+  }, [shown]);
+  const moreFilterCount = [sale, status, type, tier].filter((value) => value !== "all").length + (officialOnly ? 1 : 0);
+  const clearAll = () => router.replace(view === "list" ? pathname : `${pathname}?view=${view}`, { scroll: false });
+  const renderRow = (event: EventSummary, showDate: boolean) => (
+    <EventRow key={event.id} event={event} showDate={showDate} artists={event.artistIds.map((id) => artistById.get(id)).filter((artist): artist is ArtistSummary => Boolean(artist))} venue={venueById.get(event.venueId)} />
+  );
 
   const activeFilters: { key: string; label: string; clear: Record<string, null> }[] = [
     ...(start || end ? [{ key: "date", label: `日期 ${start || "不限"} ～ ${end || "不限"}`, clear: { start: null, end: null } }] : []),
@@ -281,7 +298,7 @@ export default function EventsBrowser({
     ...(type !== "all" ? [{ key: "type", label: { oneman: "ワンマン", taiban: "対バン", fes: "音乐节", idol_seiyu: "偶像／声优", release_event: "リリイベ" }[type] ?? type, clear: { type: null } }] : []),
     ...(status !== "all" ? [{ key: "status", label: { selling: "受付／发售中", sold_out: "已售罄", announced: "已公布", ended: "已结束" }[status] ?? status, clear: { status: null } }] : []),
     ...(sale !== "all" ? [{ key: "sale", label: sale === "open" ? "售票／受付中" : "即将开票", clear: { sale: null } }] : []),
-    ...(tier !== "all" ? [{ key: "tier", label: `场馆 ${tier}`, clear: { tier: null } }] : []),
+    ...(tier !== "all" ? [{ key: "tier", label: TIER_LABEL[tier as VenueTier] ?? tier, clear: { tier: null } }] : []),
     ...(followedOnly ? [{ key: "followed", label: "仅关注艺人", clear: { followed: null } }] : []),
     ...(officialOnly ? [{ key: "official", label: "有具体购票页", clear: { official: null } }] : []),
     ...(sort !== "date" ? [{ key: "sort", label: sort === "deadline" ? "按最近截止" : "按最低价格", clear: { sort: null } }] : []),
@@ -305,44 +322,44 @@ export default function EventsBrowser({
     </div>
   );
 
-  const renderFilterControls = () => (
-    <div className="grid gap-3 sm:grid-cols-2 md:flex md:flex-wrap md:items-end md:gap-2">
-      <label className="text-xs font-semibold text-zinc-500">
-        开始日期
-        <input type="date" value={start} onChange={(event) => update({ start: event.target.value || null })} className={`mt-1 block w-full ${FIELD}`} />
-      </label>
-      <label className="text-xs font-semibold text-zinc-500">
-        结束日期
-        <input type="date" value={end} onChange={(event) => update({ end: event.target.value || null })} className={`mt-1 block w-full ${FIELD}`} />
-      </label>
-      <div className="flex gap-1 sm:col-span-2 lg:col-span-1">
-        {[
-          { label: "今天", days: 0 },
-          { label: "7 天", days: 7 },
-          { label: "30 天", days: 30 },
-        ].map((quick) => (
-          <button key={quick.label} type="button" onClick={() => update({ start: today, end: addDays(today, quick.days) })} className="min-h-11 flex-1 rounded-xl border border-zinc-200 bg-white px-3 text-xs font-semibold text-zinc-500 hover:border-violet-300 lg:flex-none dark:border-zinc-700 dark:bg-card-dark">{quick.label}</button>
-        ))}
+  const toggleClass = (active: boolean) =>
+    `inline-flex min-h-11 items-center justify-center gap-1 rounded-xl border px-3 text-sm font-medium ${
+      active
+        ? "border-violet-500 bg-violet-50 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300"
+        : "border-zinc-200 bg-white text-zinc-600 hover:border-violet-400 dark:border-zinc-700 dark:bg-card-dark dark:text-zinc-300"
+    }`;
+
+  const weekday = new Date(`${today}T12:00:00Z`).getUTCDay();
+  // 周日当天仍算「本周末」，不跳到下一周。
+  const saturday = weekday === 0 ? today : addDays(today, 6 - weekday);
+  const sunday = weekday === 0 ? today : addDays(saturday, 1);
+  const quickRanges = [
+    { label: "今天", start: today, end: today },
+    { label: "本周末", start: saturday, end: sunday },
+    { label: "7 天", start: today, end: addDays(today, 7) },
+    { label: "30 天", start: today, end: addDays(today, 30) },
+  ];
+
+  const renderPrimaryFilters = () => (
+    <>
+      <div className="col-span-2 flex min-w-0 items-end gap-1.5">
+        <label className="min-w-0 flex-1 text-xs font-semibold text-zinc-500 dark:text-zinc-400">
+          开始日期
+          <input type="date" value={start} onChange={(event) => update({ start: event.target.value || null })} className={`mt-1 block w-full min-w-0 ${FIELD}`} />
+        </label>
+        <label className="min-w-0 flex-1 text-xs font-semibold text-zinc-500 dark:text-zinc-400">
+          结束日期
+          <input type="date" value={end} onChange={(event) => update({ end: event.target.value || null })} className={`mt-1 block w-full min-w-0 ${FIELD}`} />
+        </label>
       </div>
-      <button type="button" aria-pressed={followedOnly} onClick={() => update({ followed: followedOnly ? null : "1" })} className={`inline-flex min-h-11 items-center justify-center gap-1 rounded-xl border px-3 text-xs font-semibold ${followedOnly ? "border-violet-500 bg-violet-50 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300" : "border-zinc-200 bg-white text-zinc-500 dark:border-zinc-700 dark:bg-card-dark"}`}>
-        {followedOnly && <Check size={12} />} 仅关注艺人
-      </button>
-      <button type="button" aria-pressed={officialOnly} onClick={() => update({ official: officialOnly ? null : "1" })} className={`inline-flex min-h-11 items-center justify-center gap-1 rounded-xl border px-3 text-xs font-semibold ${officialOnly ? "border-violet-500 bg-violet-50 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300" : "border-zinc-200 bg-white text-zinc-500 dark:border-zinc-700 dark:bg-card-dark"}`}>
-        {officialOnly && <Check size={12} />} 有具体购票页
-      </button>
-      <Select label="售票阶段" value={sale} onChange={(value) => update({ sale: value })} options={[
-        { value: "all", label: "全部售票阶段" },
-        { value: "open", label: "售票／受付中" },
-        { value: "upcoming", label: "即将开票" },
-      ]} />
-      <Select label="场馆等级" value={tier} onChange={(value) => update({ tier: value })} options={[
-        { value: "all", label: "全部场馆等级" },
-        { value: "livehouse", label: "Livehouse" },
-        { value: "hall", label: "音乐厅" },
-        { value: "arena", label: "竞技馆" },
-        { value: "dome", label: "巨蛋" },
-        { value: "stadium", label: "体育场" },
-      ] satisfies { value: VenueTier | "all"; label: string }[]} />
+      <div className="col-span-2 grid grid-cols-4 gap-1.5 md:flex">
+        {quickRanges.map((quick) => {
+          const active = start === quick.start && end === quick.end;
+          return (
+            <button key={quick.label} type="button" aria-pressed={active} onClick={() => update(active ? { start: null, end: null } : { start: quick.start, end: quick.end })} className={toggleClass(active)}>{quick.label}</button>
+          );
+        })}
+      </div>
       <Select label="地区" value={region} onChange={(value) => update({ region: value, pref: null })} options={[
         { value: "all", label: "全部地区" },
         ...Object.entries(regionNames).map(([value, name]) => ({ value, label: name.zh })),
@@ -350,6 +367,26 @@ export default function EventsBrowser({
       <Select label="都道府县" value={prefecture} onChange={(value) => update({ pref: value })} options={[
         { value: "all", label: "全部都道府县" },
         ...activePrefectures.map((item) => ({ value: item.id, label: item.nameZh })),
+      ]} />
+      <button type="button" aria-pressed={followedOnly} onClick={() => update({ followed: followedOnly ? null : "1" })} className={toggleClass(followedOnly)}>
+        {followedOnly && <Check size={14} />} 仅关注艺人
+      </button>
+    </>
+  );
+
+  const renderMoreFilters = () => (
+    <>
+      <Select label="售票阶段" value={sale} onChange={(value) => update({ sale: value })} options={[
+        { value: "all", label: "全部售票阶段" },
+        { value: "open", label: "售票／受付中" },
+        { value: "upcoming", label: "即将开票" },
+      ]} />
+      <Select label="公演状态" value={status} onChange={(value) => update({ status: value })} options={[
+        { value: "all", label: "全部状态" },
+        { value: "selling", label: "受付／发售中" },
+        { value: "announced", label: "已公布" },
+        { value: "sold_out", label: "已售罄" },
+        { value: "ended", label: "已结束" },
       ]} />
       <Select label="公演类型" value={type} onChange={(value) => update({ type: value })} options={[
         { value: "all", label: "全部类型" },
@@ -359,43 +396,70 @@ export default function EventsBrowser({
         { value: "fes", label: "音乐节" },
         { value: "release_event", label: "リリイベ" },
       ]} />
-      <Select label="公演状态" value={status} onChange={(value) => update({ status: value })} options={[
-        { value: "all", label: "全部状态" },
-        { value: "selling", label: "受付／发售中" },
-        { value: "announced", label: "已公布" },
-        { value: "sold_out", label: "已售罄" },
-        { value: "ended", label: "已结束" },
-      ]} />
-      <Select label="排序" value={sort} onChange={(value) => update({ sort: value })} options={[
-        { value: "date", label: "按公演日期" },
-        { value: "deadline", label: "按最近截止" },
-        { value: "price", label: "按最低价格" },
-      ]} />
+      <Select label="场馆等级" value={tier} onChange={(value) => update({ tier: value })} options={[
+        { value: "all", label: "全部场馆等级" },
+        { value: "livehouse", label: "Livehouse" },
+        { value: "hall", label: "音乐厅" },
+        { value: "arena", label: "竞技馆" },
+        { value: "dome", label: "巨蛋" },
+        { value: "stadium", label: "体育场" },
+      ] satisfies { value: VenueTier | "all"; label: string }[]} />
+      <button type="button" aria-pressed={officialOnly} onClick={() => update({ official: officialOnly ? null : "1" })} className={toggleClass(officialOnly)}>
+        {officialOnly && <Check size={14} />} 有具体购票页
+      </button>
+    </>
+  );
+
+  const renderSort = () => (
+    <Select label="排序" value={sort} onChange={(value) => update({ sort: value })} options={[
+      { value: "date", label: "按公演日期" },
+      { value: "deadline", label: "按最近截止" },
+      { value: "price", label: "按最低价格" },
+    ]} />
+  );
+
+  const renderActiveFilters = () => activeFilters.length > 0 && (
+    <div aria-label="已启用筛选" className="mt-2 flex gap-2 overflow-x-auto pb-1 scrollbar-hide md:flex-wrap md:pb-0">
+      {activeFilters.map((filter) => (
+        <button key={filter.key} type="button" onClick={() => update(filter.clear)} aria-label={`移除筛选：${filter.label}`} className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-full bg-violet-50 px-3 text-xs font-semibold text-violet-700 hover:bg-violet-100 dark:bg-violet-500/15 dark:text-violet-300">
+          {filter.label} <X size={12} />
+        </button>
+      ))}
+      <button type="button" onClick={clearAll} className="inline-flex min-h-9 shrink-0 items-center gap-1 px-2 text-xs font-semibold text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100">
+        <RotateCcw size={12} /> 清除筛选
+      </button>
     </div>
+  );
+
+  const renderSearch = (inputRef: React.RefObject<HTMLInputElement | null>, className: string) => (
+    <form
+      className={className}
+      onSubmit={(event) => {
+        event.preventDefault();
+        update({ q: inputRef.current?.value.trim() || null });
+      }}
+    >
+      <label className="relative block">
+        <span className="sr-only">搜索公演</span>
+        <Search size={16} className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-zinc-400" />
+        <input
+          key={query}
+          ref={inputRef}
+          type="search"
+          defaultValue={query}
+          placeholder="搜索艺人、场地或巡演"
+          className="h-11 w-full rounded-xl border border-zinc-200 bg-white pr-3 pl-9 text-sm outline-none focus:border-violet-400 dark:border-zinc-700 dark:bg-card-dark"
+        />
+      </label>
+      <button type="submit" className="sr-only">执行搜索</button>
+    </form>
   );
 
   return (
     <div>
-      <div className="sticky top-14 z-30 -mx-4 border-b border-zinc-200 bg-surface/95 px-4 py-3 backdrop-blur-md md:hidden dark:border-zinc-800 dark:bg-surface-dark/95">
-        <form
-          className="flex items-center gap-2"
-          onSubmit={(event) => {
-            event.preventDefault();
-            update({ q: queryInputRef.current?.value.trim() || null });
-          }}
-        >
-          <label className="relative min-w-0 flex-1">
-            <span className="sr-only">搜索公演</span>
-            <Search size={16} className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-zinc-400" />
-            <input
-              key={query}
-              ref={queryInputRef}
-              defaultValue={query}
-              placeholder="搜索艺人、场地或巡演"
-              className="h-11 w-full rounded-xl border border-zinc-200 bg-white pr-3 pl-9 text-sm outline-none dark:border-zinc-700 dark:bg-card-dark"
-            />
-          </label>
-          <button type="submit" className="sr-only">执行搜索</button>
+      <div className="sticky top-14 z-30 -mx-4 border-b border-zinc-200 bg-surface px-4 py-3 md:hidden dark:border-zinc-800 dark:bg-surface-dark">
+        <div className="flex items-center gap-2">
+          {renderSearch(mobileQueryRef, "min-w-0 flex-1")}
           <button
             type="button"
             aria-haspopup="dialog"
@@ -406,36 +470,32 @@ export default function EventsBrowser({
             <SlidersHorizontal size={16} /> 筛选
             {activeFilters.length > 0 && <span className="rounded-full bg-violet-600 px-1.5 text-xs text-white">{activeFilters.length}</span>}
           </button>
-        </form>
+        </div>
         <div className="mt-2 flex items-center justify-between gap-2">
           <p className="text-sm font-semibold">{filtered.length} 场结果</p>
           {renderViewTabs()}
         </div>
-        {activeFilters.length > 0 && (
-          <div aria-label="已启用筛选" className="mt-2 flex gap-2 overflow-x-auto pb-1 scrollbar-hide">
-            {activeFilters.map((filter) => (
-              <button key={filter.key} type="button" onClick={() => update(filter.clear)} aria-label={`移除筛选：${filter.label}`} className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-full bg-violet-50 px-3 text-xs font-semibold text-violet-700 dark:bg-violet-500/15 dark:text-violet-300">
-                {filter.label} <X size={12} />
-              </button>
-            ))}
-          </div>
-        )}
+        {renderActiveFilters()}
       </div>
 
-      <div className="sticky top-14 z-30 -mx-4 hidden border-b border-zinc-200 bg-surface/95 px-4 py-3 backdrop-blur-md md:block dark:border-zinc-800 dark:bg-surface-dark/95">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="hidden border-b border-zinc-200 pb-4 md:block dark:border-zinc-800">
+        <div className="flex items-center gap-3">
           {renderViewTabs()}
-          <div className="flex items-center gap-3">
-            <span className="text-sm font-semibold text-zinc-500">{filtered.length} 场结果</span>
-            <button type="button" onClick={() => router.replace(pathname, { scroll: false })} className="inline-flex min-h-10 items-center gap-1 px-2 text-xs font-semibold text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200">
-              <RotateCcw size={13} /> 清除筛选
-            </button>
+          {renderSearch(desktopQueryRef, "min-w-0 flex-1")}
+          {renderSort()}
+        </div>
+        <div className="mt-3 flex flex-wrap items-end gap-2">
+          {renderPrimaryFilters()}
+          <button type="button" aria-expanded={moreFiltersOpen} aria-controls="more-filters" onClick={() => setMoreFiltersOpen((value) => !value)} className={toggleClass(moreFiltersOpen || moreFilterCount > 0)}>
+            <SlidersHorizontal size={14} /> 更多筛选{moreFilterCount > 0 && ` · ${moreFilterCount}`}
+          </button>
+        </div>
+        {moreFiltersOpen && (
+          <div id="more-filters" className="mt-2 flex flex-wrap items-end gap-2">
+            {renderMoreFilters()}
           </div>
-        </div>
-        <div className="mt-3 border-t border-zinc-200 pt-3 dark:border-zinc-800">
-          {renderFilterControls()}
-        </div>
-        {query && <p className="mt-2 text-xs text-zinc-500">搜索「<span className="font-semibold text-brand-strong">{query}</span>」</p>}
+        )}
+        {renderActiveFilters()}
       </div>
 
       {mobileFiltersOpen && (
@@ -449,9 +509,13 @@ export default function EventsBrowser({
               <button type="button" aria-label="关闭筛选" onClick={() => setMobileFiltersOpen(false)} className="flex h-11 w-11 items-center justify-center rounded-full text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800"><X size={18} /></button>
             </div>
             <div className="max-h-[calc(88dvh-8rem)] overflow-y-auto p-4 pb-8">
-              {renderFilterControls()}
+              <div className="grid grid-cols-2 gap-3">
+                {renderPrimaryFilters()}
+                {renderMoreFilters()}
+                {renderSort()}
+              </div>
               <div className="mt-5 flex gap-2">
-                <button type="button" onClick={() => router.replace(pathname, { scroll: false })} className="inline-flex min-h-11 flex-1 items-center justify-center gap-1 rounded-xl border border-zinc-300 text-sm font-semibold text-zinc-600 dark:border-zinc-700 dark:text-zinc-300"><RotateCcw size={14} /> 清除</button>
+                <button type="button" onClick={clearAll} className="inline-flex min-h-11 flex-1 items-center justify-center gap-1 rounded-xl border border-zinc-300 text-sm font-semibold text-zinc-600 dark:border-zinc-700 dark:text-zinc-300"><RotateCcw size={14} /> 清除</button>
                 <button type="button" onClick={() => setMobileFiltersOpen(false)} className="min-h-11 flex-[2] rounded-xl bg-violet-600 text-sm font-bold text-white">查看 {filtered.length} 场公演</button>
               </div>
             </div>
@@ -459,36 +523,60 @@ export default function EventsBrowser({
         </div>
       )}
 
-      <div className="mt-4 mb-3 hidden items-center justify-between text-xs text-zinc-400 md:flex">
-        <p>筛选状态保存在当前 URL，可复制分享</p>
-      </div>
+      <p className="mt-4 mb-3 hidden text-sm text-zinc-500 md:block dark:text-zinc-400">
+        <b className="font-semibold text-zinc-900 dark:text-zinc-100">{filtered.length}</b> 场结果
+        {query && <> · 搜索「<span className="font-semibold text-brand-strong dark:text-violet-300">{query}</span>」</>}
+      </p>
 
-      {view === "map" ? (
-        <div className="h-[calc(100dvh-14rem)] min-h-[520px] overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800">
+      {filtered.length === 0 ? (
+        <div className="mt-4 rounded-xl border border-dashed border-zinc-300 px-4 py-14 text-center text-sm text-zinc-500 dark:border-zinc-700 dark:text-zinc-400">
+          <p>没有符合条件的公演。</p>
+          {(activeFilters.length > 0 || query) && (
+            <button type="button" onClick={clearAll} className="mt-3 inline-flex min-h-11 items-center gap-1 rounded-xl border border-zinc-300 px-4 font-semibold text-zinc-700 hover:border-violet-400 dark:border-zinc-700 dark:text-zinc-200">
+              <RotateCcw size={14} /> 清除筛选
+            </button>
+          )}
+        </div>
+      ) : view === "map" ? (
+        <div className="mt-4 h-[calc(100dvh-14rem)] min-h-[520px] overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800">
           <MapClient eventIds={mapEventIds} events={events} venues={venues} />
         </div>
       ) : view === "calendar" ? (
-        <div className="grid gap-4 lg:grid-cols-2">
-          {calendarGroups.map(([date, dateEvents]) => (
-            <section key={date} className="rounded-2xl border border-zinc-200 bg-white p-3 dark:border-zinc-800 dark:bg-card-dark">
-              <h2 className="mb-2 text-sm font-bold text-zinc-600 dark:text-zinc-300">{formatJaDate(date)} <span className="ml-1 text-xs font-normal text-zinc-400">{dateEvents.length} 场</span></h2>
-              <div className="space-y-2">
-                {dateEvents.map((event) => <EventRow key={event.id} event={event} artists={event.artistIds.map((id) => artistById.get(id)).filter((artist): artist is ArtistSummary => Boolean(artist))} venue={venueById.get(event.venueId)} />)}
-              </div>
-            </section>
-          ))}
+        <div className="mt-4">
+          <MonthCalendar events={filtered} artistById={artistById} venueById={venueById} today={today} />
         </div>
       ) : (
-        <div className="space-y-2.5">
-          {filtered.slice(0, 120).map((event) => <EventRow key={event.id} event={event} artists={event.artistIds.map((id) => artistById.get(id)).filter((artist): artist is ArtistSummary => Boolean(artist))} venue={venueById.get(event.venueId)} />)}
-        </div>
-      )}
-
-      {filtered.length === 0 && (
-        <p className="rounded-2xl border border-dashed border-zinc-300 py-16 text-center text-sm text-zinc-400 dark:border-zinc-700">没有符合条件的公演，请调整筛选。</p>
-      )}
-      {view !== "map" && filtered.length > 120 && (
-        <p className="py-4 text-center text-xs text-zinc-400">仅显示前 120 条，请继续缩小日期或地区范围。</p>
+        <>
+          {sort === "date" ? (
+            <div className="mt-4 space-y-6">
+              {dateGroups.map(([date, dateEvents]) => {
+                const relative = relativeDayLabel(date);
+                return (
+                  <section key={date} aria-label={formatJaDate(date)}>
+                    <h2 className="mb-2 flex items-baseline gap-2 text-base font-bold tabular-nums">
+                      {formatJaDate(date)}
+                      {relative && <span className="text-xs font-semibold text-violet-700 dark:text-violet-300">{relative}</span>}
+                      <span className="text-xs font-normal text-zinc-500">{dateEvents.length} 场</span>
+                    </h2>
+                    <div className="space-y-2">
+                      {dateEvents.map((event) => renderRow(event, false))}
+                    </div>
+                  </section>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="mt-4 space-y-2">{shown.map((event) => renderRow(event, true))}</div>
+          )}
+          {filtered.length > shown.length && (
+            <div className="py-6 text-center">
+              <button type="button" onClick={() => setPaging({ key: filterKey, limit: limit + PAGE_SIZE })} className="min-h-11 rounded-xl border border-zinc-300 bg-white px-6 text-sm font-semibold text-zinc-700 hover:border-violet-400 dark:border-zinc-700 dark:bg-card-dark dark:text-zinc-200">
+                再显示 {Math.min(PAGE_SIZE, filtered.length - shown.length)} 场
+              </button>
+              <p className="mt-2 text-xs text-zinc-500">已显示 {shown.length} / {filtered.length}</p>
+            </div>
+          )}
+        </>
       )}
     </div>
   );

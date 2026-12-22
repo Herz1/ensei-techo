@@ -5,7 +5,7 @@ import { prefectureById } from "@/data/prefectures";
 import { formatJaDateShort, relativeDayLabel } from "@/lib/time";
 import PreferencePrice from "@/components/ui/PreferencePrice";
 import StatusBadge from "./StatusBadge";
-import { minPrice } from "./status";
+import { hasNotableStatus, minPrice } from "./status";
 import { actionableTicketOffersOf, ticketOffersOf, ticketUrlKindLabel } from "@/lib/ticket-offer";
 
 /** 横向流卡片 */
@@ -34,7 +34,7 @@ export default function EventCard({
     <Link
       href={`/events/${event.id}`}
       prefetch={false}
-      className="group flex w-64 shrink-0 snap-start flex-col rounded-2xl border border-zinc-200 bg-white p-4 transition hover:border-violet-300 dark:border-zinc-800 dark:bg-card-dark dark:hover:border-violet-700"
+      className="group flex w-64 shrink-0 snap-start flex-col rounded-xl border border-zinc-200 bg-white p-4 transition-colors hover:border-violet-300 dark:border-zinc-800 dark:bg-card-dark dark:hover:border-violet-700"
     >
       <div className="flex items-start justify-between gap-2">
         <div>
@@ -47,7 +47,7 @@ export default function EventCard({
             </span>
           )}
         </div>
-        <StatusBadge event={event} />
+        {hasNotableStatus(event) && <StatusBadge event={event} />}
       </div>
 
       <p className="mt-2 line-clamp-2 min-h-10 text-sm leading-5 font-semibold group-hover:text-brand-strong dark:group-hover:text-violet-300">
@@ -70,10 +70,10 @@ export default function EventCard({
         </p>
         <div className="mt-2 flex items-center justify-between border-t border-zinc-100 pt-2 dark:border-zinc-800">
           <span className="text-sm font-bold tabular-nums">
-            {price !== null ? <PreferencePrice amountJpy={price} suffix="〜" /> : "价格未定"}
+            {price !== null ? <PreferencePrice amountJpy={price} suffix="〜" /> : <span className="text-xs font-normal text-zinc-500 dark:text-zinc-400">票价未公布</span>}
           </span>
           <span className="text-xs font-semibold text-zinc-500 dark:text-zinc-400">
-            {ticketEntry ? ticketUrlKindLabel(ticketEntry.urlKind) : "演出官方来源"}
+            {ticketEntry ? ticketUrlKindLabel(ticketEntry.urlKind) : `${event.startTime} 開演`}
           </span>
         </div>
       </div>

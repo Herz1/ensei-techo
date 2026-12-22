@@ -75,3 +75,9 @@ export function minPrice(e: Pick<EventItem, "tiers">): number | null {
   if (!e.tiers.length) return null;
   return Math.min(...e.tiers.map((t) => t.priceJpy));
 }
+
+/** 「情報解禁」是默认状态，不值得每张卡片都占一枚徽章。 */
+export function hasNotableStatus(event: Pick<EventItem, "eventStatus" | "status">): boolean {
+  return event.status !== "announced" ||
+    ["cancelled", "postponed", "rescheduled"].includes(event.eventStatus);
+}

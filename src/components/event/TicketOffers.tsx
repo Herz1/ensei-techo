@@ -61,6 +61,19 @@ function OfferDetails({
   const historicalPrefix = freshness.isStale
     ? freshness.recorded ? "上次核验：" : "未核验："
     : "";
+  const requirements: [string, string | null][] = [
+    ["申请资格", offer.eligibility.length ? offer.eligibility.join("；") : null],
+    ["会员／账号", offer.membershipRequirement ?? null],
+    ["日本手机号", offer.requiresJapanesePhone === true ? "需要" : offer.requiresJapanesePhone === false ? "不需要" : null],
+    ["地区限制", offer.regionRestriction ?? null],
+    ["电话／SMS 认证", offer.phoneVerification ?? null],
+    ["本人确认", offer.identityCheck === true ? "官方说明需要" : offer.identityCheck === false ? "官方说明不需要" : null],
+    ["电子票 App", offer.ticketApp ?? null],
+    ["同行者限制", offer.companionRestriction ?? null],
+    ["票券分配", offer.ticketDistribution ?? null],
+  ];
+  const stated = requirements.filter((item): item is [string, string] => item[1] !== null);
+  const unstated = requirements.filter((item) => item[1] === null).map(([label]) => label);
   return (
     <div data-offer-id={offer.id} className="rounded-2xl border border-zinc-200 bg-white p-3.5 dark:border-zinc-700 dark:bg-zinc-900/50">
       <div className="flex flex-wrap items-start justify-between gap-2">
@@ -118,17 +131,18 @@ function OfferDetails({
       </dl>
       <div className="mt-3 border-t border-zinc-100 pt-3 dark:border-zinc-800">
         <p className="inline-flex rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-bold text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300">本场明确要求 · 官方页</p>
-        <dl className="mt-2 grid gap-1.5 text-xs text-zinc-500 sm:grid-cols-2 dark:text-zinc-400">
-          <div><dt className="inline font-semibold">申请资格：</dt><dd className="inline">{offer.eligibility.length ? offer.eligibility.join("；") : "未说明"}</dd></div>
-          <div><dt className="inline font-semibold">会员／账号：</dt><dd className="inline">{offer.membershipRequirement ?? "未说明"}</dd></div>
-          <div><dt className="inline font-semibold">日本手机号：</dt><dd className="inline">{offer.requiresJapanesePhone === true ? "需要" : offer.requiresJapanesePhone === false ? "不需要" : "未说明"}</dd></div>
-          <div><dt className="inline font-semibold">地区限制：</dt><dd className="inline">{offer.regionRestriction ?? "未说明"}</dd></div>
-          <div><dt className="inline font-semibold">电话／SMS 认证：</dt><dd className="inline">{offer.phoneVerification ?? "未说明"}</dd></div>
-          <div><dt className="inline font-semibold">本人确认：</dt><dd className="inline">{offer.identityCheck === true ? "官方说明需要" : offer.identityCheck === false ? "官方说明不需要" : "未说明"}</dd></div>
-          <div><dt className="inline font-semibold">电子票 App：</dt><dd className="inline">{offer.ticketApp ?? "未说明"}</dd></div>
-          <div><dt className="inline font-semibold">同行者限制：</dt><dd className="inline">{offer.companionRestriction ?? "未说明"}</dd></div>
-          <div><dt className="inline font-semibold">票券分配：</dt><dd className="inline">{offer.ticketDistribution ?? "未说明"}</dd></div>
-        </dl>
+        {stated.length > 0 && (
+          <dl className="mt-2 grid gap-1.5 text-xs text-zinc-700 sm:grid-cols-2 dark:text-zinc-300">
+            {stated.map(([label, value]) => (
+              <div key={label}><dt className="inline font-semibold">{label}：</dt><dd className="inline">{value}</dd></div>
+            ))}
+          </dl>
+        )}
+        {unstated.length > 0 && (
+          <p className="mt-2 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
+            <span className="font-semibold">官方页未说明：</span>{unstated.join("、")}
+          </p>
+        )}
       </div>
       <div className="mt-3 rounded-xl bg-sky-50 px-3 py-2 text-xs text-sky-800 dark:bg-sky-500/10 dark:text-sky-200">
         <p className="font-bold">平台准备建议 · 非本场明确要求</p>

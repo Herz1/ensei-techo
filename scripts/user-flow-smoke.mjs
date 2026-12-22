@@ -131,6 +131,7 @@ async function runFlow(browser, viewport, label) {
     await page.reload({ waitUntil: "networkidle" });
 
     await page.getByText("让发现页更贴近你的远征", { exact: true }).waitFor();
+    await page.getByRole("button", { name: "开始设置" }).click();
     await page.getByLabel("常驻都道府县").selectOption("tokyo");
     await page.getByLabel("常用出发地").fill("上海虹桥");
     await page.getByLabel("显示币种").selectOption("JPY");
