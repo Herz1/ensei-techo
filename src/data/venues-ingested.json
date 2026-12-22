@@ -340,5 +340,206 @@
         }
       ]
     }
+  },
+  {
+    "id": "grandmesse-kumamoto",
+    "nameJa": "グランメッセ熊本",
+    "nameZh": null,
+    "prefecture": "kumamoto",
+    "city": "益城町",
+    "lat": null,
+    "lng": null,
+    "capacity": null,
+    "tier": null,
+    "stations": [],
+    "hubAccess": [],
+    "profileStatus": "minimal",
+    "verification": {
+      "state": "verified",
+      "checkedAt": "2026-12-22T09:34:08.053Z",
+      "evidenceHash": "29a0d6f468a3f74f71da8ead4f3eb293f9dd9b6bacaf6a08a116a39c7ba0884c",
+      "sources": [
+        {
+          "name": "SUPER BEAVER 公式 2026-2027 Arena Tour",
+          "type": "artist_official",
+          "url": "https://sp.super-beaver.com/feature/tour2627",
+          "fetchedAt": "2026-12-22T09:15:02.140Z",
+          "rawContentHashes": [
+            "e823cfcef793f908ee0e95320c5db33feee6d3e4baad5e8a03c166c302f6d35c"
+          ]
+        },
+        {
+          "name": "SUPER BEAVER 公式 2026-2027 Arena Tour",
+          "type": "artist_official",
+          "url": "https://sp.super-beaver.com/feature/tour2627",
+          "fetchedAt": "2026-12-22T09:15:02.140Z",
+          "rawContentHashes": [
+            "e823cfcef793f908ee0e95320c5db33feee6d3e4baad5e8a03c166c302f6d35c"
+          ]
+        },
+        {
+          "name": "场馆官方网站（所在地）",
+          "type": "venue_official",
+          "url": "https://www.grandmesse.jp/",
+          "fetchedAt": "2026-12-22T09:33:49.168Z",
+          "rawContentHashes": [
+            "e823cfcef793f908ee0e95320c5db33feee6d3e4baad5e8a03c166c302f6d35c"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "aichi-sky-expo-hall-a",
+    "nameJa": "Aichi Sky Expo(愛知県国際展示場) ホールA",
+    "nameZh": null,
+    "prefecture": "aichi",
+    "city": "常滑市",
+    "lat": null,
+    "lng": null,
+    "capacity": null,
+    "tier": null,
+    "stations": [],
+    "hubAccess": [],
+    "profileStatus": "minimal",
+    "verification": {
+      "state": "verified",
+      "checkedAt": "2026-12-22T09:34:08.053Z",
+      "evidenceHash": "ffee795ded169261d9e0dd94d1767fe14102272625c618180df5da5f70cb3b3d",
+      "sources": [
+        {
+          "name": "GLAY 公式 LIVE",
+          "type": "artist_official",
+          "url": "https://www.glay.co.jp/feature/live",
+          "fetchedAt": "2026-12-22T09:15:02.140Z",
+          "rawContentHashes": [
+            "39b88190912d06b69e5fe634e0844421b96dd066509e2b4e155348c38809732a"
+          ]
+        },
+        {
+          "name": "GLAY 公式 LIVE",
+          "type": "artist_official",
+          "url": "https://www.glay.co.jp/feature/live",
+          "fetchedAt": "2026-12-22T09:15:02.140Z",
+          "rawContentHashes": [
+            "39b88190912d06b69e5fe634e0844421b96dd066509e2b4e155348c38809732a"
+          ]
+        },
+        {
+          "name": "场馆官方网站（所在地）",
+          "type": "venue_official",
+          "url": "https://www.aichiskyexpo.com/",
+          "fetchedAt": "2026-12-22T09:33:49.169Z",
+          "rawContentHashes": [
+            "39b88190912d06b69e5fe634e0844421b96dd066509e2b4e155348c38809732a"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "hakodate-arena",
+    "nameJa": "函館サーモン・まるなまアリーナ（函館アリーナ）",
+    "nameZh": null,
+    "prefecture": "hokkaido",
+    "city": "函館市",
+    "lat": null,
+    "lng": null,
+    "capacity": null,
+    "tier": null,
+    "stations": [],
+    "hubAccess": [],
+    "profileStatus": "minimal",
+    "verification": {
+      "state": "verified",
+      "checkedAt": "2026-12-22T09:34:08.053Z",
+      "evidenceHash": "8b3f37cab09f0593e38107d53781cb3900d7473d0811cd35a0a4f804371d431f",
+      "sources": [
+        {
+          "name": "GLAY 公式 LIVE",
+          "type": "artist_official",
+          "url": "https://www.glay.co.jp/feature/live",
+          "fetchedAt": "2026-12-22T09:15:02.140Z",
+          "rawContentHashes": [
+            "39b88190912d06b69e5fe634e0844421b96dd066509e2b4e155348c38809732a"
+          ]
+        },
+        {
+          "name": "GLAY 公式 LIVE",
+          "type": "artist_official",
+          "url": "https://www.glay.co.jp/feature/live",
+          "fetchedAt": "2026-12-22T09:15:02.140Z",
+          "rawContentHashes": [
+            "39b88190912d06b69e5fe634e0844421b96dd066509e2b4e155348c38809732a"
+          ]
+        },
+        {
+          "name": "GLAY 公式 LIVE",
+          "type": "artist_official",
+          "url": "https://www.glay.co.jp/feature/live",
+          "fetchedAt": "2026-12-22T09:15:02.140Z",
+          "rawContentHashes": [
+            "39b88190912d06b69e5fe634e0844421b96dd066509e2b4e155348c38809732a"
+          ]
+        },
+        {
+          "name": "场馆官方网站（所在地）",
+          "type": "venue_official",
+          "url": "https://zaidan-hakodate.com/arena/",
+          "fetchedAt": "2026-12-22T09:33:49.169Z",
+          "rawContentHashes": [
+            "39b88190912d06b69e5fe634e0844421b96dd066509e2b4e155348c38809732a"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "wakayama-big-whale",
+    "nameJa": "和歌山ビッグホエール",
+    "nameZh": null,
+    "prefecture": "wakayama",
+    "city": "和歌山市",
+    "lat": null,
+    "lng": null,
+    "capacity": null,
+    "tier": null,
+    "stations": [],
+    "hubAccess": [],
+    "profileStatus": "minimal",
+    "verification": {
+      "state": "verified",
+      "checkedAt": "2026-12-22T09:34:08.053Z",
+      "evidenceHash": "76bccff49618280375ae2ba38bd627466866c7b5f0a2c41fa0323e8da6cc328d",
+      "sources": [
+        {
+          "name": "SUPER BEAVER 公式 2026-2027 Arena Tour",
+          "type": "artist_official",
+          "url": "https://sp.super-beaver.com/feature/tour2627",
+          "fetchedAt": "2026-12-22T09:15:02.140Z",
+          "rawContentHashes": [
+            "e823cfcef793f908ee0e95320c5db33feee6d3e4baad5e8a03c166c302f6d35c"
+          ]
+        },
+        {
+          "name": "SUPER BEAVER 公式 2026-2027 Arena Tour",
+          "type": "artist_official",
+          "url": "https://sp.super-beaver.com/feature/tour2627",
+          "fetchedAt": "2026-12-22T09:15:02.140Z",
+          "rawContentHashes": [
+            "e823cfcef793f908ee0e95320c5db33feee6d3e4baad5e8a03c166c302f6d35c"
+          ]
+        },
+        {
+          "name": "场馆官方网站（所在地）",
+          "type": "venue_official",
+          "url": "https://www.wakayamasposhin.or.jp/big-whale/",
+          "fetchedAt": "2026-12-22T09:33:49.169Z",
+          "rawContentHashes": [
+            "e823cfcef793f908ee0e95320c5db33feee6d3e4baad5e8a03c166c302f6d35c"
+          ]
+        }
+      ]
+    }
   }
 ]

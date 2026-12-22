@@ -1,399 +1,662 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T09:14:51.285Z",
+  "generatedAt": "2026-12-22T09:52:36.968Z",
   "summary": {
-    "eventCount": 7,
-    "fieldCount": 53,
-    "blockedFieldCount": 31
+    "eventCount": 15,
+    "fieldCount": 71,
+    "blockedFieldCount": 100
   },
   "events": [
     {
-      "id": "evt_b538dbd31dcd623abe908601",
-      "title": "UVERworld LIVE “危ない” TOUR 2026 ～PREMIUM LIVE on Xmas～",
-      "date": "2026-12-25",
-      "venueId": "budokan",
+      "id": "evt_930e82bf158a95f31d7d4f56",
+      "title": "Travis Japan Concert Tour 2027 Jewelry Basket",
+      "date": "2027-01-04",
+      "venueId": "yokohama-arena",
       "sourceIds": [
-        "budokan-sogo-tokyo-official"
+        "yokohama-arena-official"
       ],
       "fields": {
         "title": {
-          "approvalHash": "c073d5a083a746c9c4f44f48ef38eed073ea73d9451666e6b34adb0fc2a48b0a",
+          "approvalHash": "31a4c4a163a74897b793df6ed0ddda2edd035481b78bd8b6f25d1f69a3e6bf10",
           "availabilityStatus": "published",
-          "confidence": 0.98
+          "confidence": 0.96
         },
         "artist": {
-          "approvalHash": "f50971fccdafa8b32fcac9d52787a270188337c48ee60e590c3fd4049c7de0ed",
+          "approvalHash": "ff8318a9c5a80154d63ed064c130d44feafc76cd1e11fd8202b7dc80b9cd596c",
           "availabilityStatus": "published",
-          "confidence": 0.98
+          "confidence": 0.96
         },
         "venue": {
-          "approvalHash": "1856e9042990980cdcf92857e294e23b3449edddab7332ddbe2324b2ff76e073",
+          "approvalHash": "8307984aa0c0a4aed6d5a803ddf179b612c46a79e4d8c741d2140b2de8aec235",
           "availabilityStatus": "published",
-          "confidence": 0.98
+          "confidence": 0.96
         },
         "eventDate": {
-          "approvalHash": "22bd02985638ee728f43d29156574559a805d440d8ecb3bc34be662fa15ac31e",
+          "approvalHash": "cd13cabf636c7c855ce80e90ccc391b1d966205b92c4920510435edef8c1fc48",
           "availabilityStatus": "published",
-          "confidence": 0.98
+          "confidence": 0.96
         },
-        "ticketTypes": {
-          "approvalHash": "4a37e668305cec46fb4501eb06587b03bb0a8c8500e90d734f745085d09d5ffd",
+        "startTime": {
+          "approvalHash": "014f912fb60c2f4bb9c534a55a508700b1e77ddd82bdc25c3c30952889d4e818",
           "availabilityStatus": "published",
-          "confidence": 0.98
-        },
-        "prices": {
-          "approvalHash": "6350ef84792bfb85c4d2be27623d91db482647a64cf669f695e3701400452cc5",
-          "availabilityStatus": "published",
-          "confidence": 0.98
-        },
-        "eligibility": {
-          "approvalHash": "515de7066515b28eec3aa78826f310f667059b9c0e07cfffda997b52b4e66a85",
-          "availabilityStatus": "published",
-          "confidence": 0.98
+          "confidence": 0.96
         }
       },
       "blockedFields": {
         "openTime": "not_found_on_page",
-        "startTime": "not_found_on_page",
-        "additionalFees": "not_checked",
-        "ticketPhases": "not_checked",
-        "purchaseUrls": "not_found_on_page"
-      }
-    },
-    {
-      "id": "evt_26d7869a7c9e4f76c36a3bd0",
-      "title": "UVERworld VS シリーズ UVERworld vs BE:FIRST",
-      "date": "2026-12-26",
-      "venueId": "budokan",
-      "sourceIds": [
-        "budokan-sogo-tokyo-official"
-      ],
-      "fields": {
-        "title": {
-          "approvalHash": "3314c90ac2695374c34cb3f6dd08d333a35c7f713dcb3d825b59fade17cac28c",
-          "availabilityStatus": "published",
-          "confidence": 0.98
-        },
-        "artist": {
-          "approvalHash": "a789df95670c9f07289df2a673db5f875786a2d266bff6a12cae8f80a80869b8",
-          "availabilityStatus": "published",
-          "confidence": 0.98
-        },
-        "venue": {
-          "approvalHash": "cbdfce51589c3237eb01f42e83b96f09bb930c0c8f11dec40999b0aa97825007",
-          "availabilityStatus": "published",
-          "confidence": 0.98
-        },
-        "eventDate": {
-          "approvalHash": "4d2b4f0421ada75b52de8977028d2f4283eb2bcf519571bdae64f520fb040f60",
-          "availabilityStatus": "published",
-          "confidence": 0.98
-        },
-        "openTime": {
-          "approvalHash": "6f664c08e9b4d69a304d1388085cf1b52887f3e7efb33a952d594ccc5d8bfe7d",
-          "availabilityStatus": "published",
-          "confidence": 0.98
-        },
-        "startTime": {
-          "approvalHash": "c14db1bebbc9155b54110ddc83bc6e207e78fbcdb09199354f623f0090329cc9",
-          "availabilityStatus": "published",
-          "confidence": 0.98
-        },
-        "ticketTypes": {
-          "approvalHash": "fc98e573d92395976f8dfb8a3b2372e39a1957c2cab564daadf4fc2bfbf2456f",
-          "availabilityStatus": "published",
-          "confidence": 0.98
-        },
-        "prices": {
-          "approvalHash": "8d7457073bd907b8c479b089f0290bdbe0ed43079d51464eb5597c3c405e05a6",
-          "availabilityStatus": "published",
-          "confidence": 0.98
-        },
-        "eligibility": {
-          "approvalHash": "48132edeb0fb735d0e9753f3c8c84d5a23072e1fed9e3d5129b75a0d794ce34b",
-          "availabilityStatus": "published",
-          "confidence": 0.98
-        }
-      },
-      "blockedFields": {
-        "additionalFees": "not_checked",
-        "ticketPhases": "not_checked",
-        "purchaseUrls": "not_found_on_page"
-      }
-    },
-    {
-      "id": "evt_54e2b3240ad0f7513560d227",
-      "title": "THE YELLOW MONKEY メカラウロコ 30th Anniversary メカラウロコ 37",
-      "date": "2026-12-28",
-      "venueId": "budokan",
-      "sourceIds": [
-        "budokan-sogo-tokyo-official"
-      ],
-      "fields": {
-        "title": {
-          "approvalHash": "5148c3dd0513002684ae6b1bd71d5223b412e8952efbc1ed20b7f8a149ac7e8b",
-          "availabilityStatus": "published",
-          "confidence": 0.98
-        },
-        "artist": {
-          "approvalHash": "df51434bcc16b05744fe385e8ce7a659977ee6be7ed92f5a250c794f071cd8c7",
-          "availabilityStatus": "published",
-          "confidence": 0.98
-        },
-        "venue": {
-          "approvalHash": "245fa486ded1abeaed21a77b977945edc4910282e118dad9861f304acb3da251",
-          "availabilityStatus": "published",
-          "confidence": 0.98
-        },
-        "eventDate": {
-          "approvalHash": "b43444b37e4f02531e92aa68263ba9ac184dc3821f9528275876e7c5275514bc",
-          "availabilityStatus": "published",
-          "confidence": 0.98
-        },
-        "openTime": {
-          "approvalHash": "587912e778139c0ed1f724941b220d8f7fe6d62c69e060057e957be46ec524d1",
-          "availabilityStatus": "published",
-          "confidence": 0.98
-        },
-        "startTime": {
-          "approvalHash": "9f6c475ba9162520b3865e1177be7beed1eead592bd20bf8aab415ad5aef6ecd",
-          "availabilityStatus": "published",
-          "confidence": 0.98
-        },
-        "ticketTypes": {
-          "approvalHash": "8dad4006801a177917e251f1e4eb3fbe12ddd07b53d3058bfff684e0585845f0",
-          "availabilityStatus": "published",
-          "confidence": 0.98
-        },
-        "prices": {
-          "approvalHash": "a2b3e021ab2095b1f80eab0716f1b2749fcad800e432ae508f2a5fad242c4967",
-          "availabilityStatus": "published",
-          "confidence": 0.98
-        },
-        "eligibility": {
-          "approvalHash": "1333ccfb12d06c7048532dda4308a61197bb80fc77db42fe0103e19e5071c75b",
-          "availabilityStatus": "published",
-          "confidence": 0.98
-        }
-      },
-      "blockedFields": {
-        "additionalFees": "not_checked",
-        "ticketPhases": "not_checked",
-        "purchaseUrls": "not_found_on_page"
-      }
-    },
-    {
-      "id": "evt_8aa7c3e3afc1b3033e6b3bf5",
-      "title": "aiko Live Tour Love Like Pop vol.26",
-      "date": "2027-01-29",
-      "venueId": "budokan",
-      "sourceIds": [
-        "budokan-sogo-tokyo-official"
-      ],
-      "fields": {
-        "title": {
-          "approvalHash": "70be47f344f589acbf1d6c27ac4cbeb63fadb6d5e1e0f11d3fc7cdbb0c5b7171",
-          "availabilityStatus": "published",
-          "confidence": 0.98
-        },
-        "artist": {
-          "approvalHash": "5262995d75c9de90e86140388da1677962685a6a1c94085070e5612470dd2b3d",
-          "availabilityStatus": "published",
-          "confidence": 0.98
-        },
-        "venue": {
-          "approvalHash": "d2acdcdf78f225f5fb0ec317cf86c6c5503970b9e9487be8ec7069e357a3d471",
-          "availabilityStatus": "published",
-          "confidence": 0.98
-        },
-        "eventDate": {
-          "approvalHash": "50ec72c9a85c3d6612cdec81175aef9470e2550e9b340c95a1283f1e9c64b966",
-          "availabilityStatus": "published",
-          "confidence": 0.98
-        },
-        "openTime": {
-          "approvalHash": "1e9b57297d86fc46754d298a9d256d03261d68b0bdd777b46a029a1ac3819b9c",
-          "availabilityStatus": "published",
-          "confidence": 0.98
-        },
-        "startTime": {
-          "approvalHash": "a716b75971e0e608a8afcfe53c437114becc78efc6e8b999b7f2e7b53e28c526",
-          "availabilityStatus": "published",
-          "confidence": 0.98
-        },
-        "prices": {
-          "approvalHash": "44ffa597863aabfb6fc67823669bfc19987183e735a844c3cd73e4dcd82d220b",
-          "availabilityStatus": "published",
-          "confidence": 0.98
-        },
-        "purchaseUrls": {
-          "approvalHash": "826240096bbf6de3864c21fc5ae53fa2425fac05f7106f5a5613bd7fd085764e",
-          "availabilityStatus": "published",
-          "confidence": 0.98
-        }
-      },
-      "blockedFields": {
         "ticketTypes": "not_found_on_page",
-        "additionalFees": "not_checked",
-        "ticketPhases": "not_checked",
-        "eligibility": "not_found_on_page"
+        "prices": "not_found_on_page",
+        "additionalFees": "not_found_on_page",
+        "ticketPhases": "not_found_on_page",
+        "eligibility": "not_found_on_page",
+        "purchaseUrls": "not_found_on_page"
       }
     },
     {
-      "id": "evt_a2df6fa85a549f638b636f64",
-      "title": "aiko Live Tour Love Like Pop vol.26",
-      "date": "2027-01-30",
-      "venueId": "budokan",
+      "id": "evt_58ffa16a2ab98e64a92a24c9",
+      "title": "Travis Japan Concert Tour 2027 Jewelry Basket",
+      "date": "2027-01-05",
+      "venueId": "yokohama-arena",
       "sourceIds": [
-        "budokan-sogo-tokyo-official"
+        "yokohama-arena-official"
       ],
       "fields": {
         "title": {
-          "approvalHash": "70be47f344f589acbf1d6c27ac4cbeb63fadb6d5e1e0f11d3fc7cdbb0c5b7171",
+          "approvalHash": "31a4c4a163a74897b793df6ed0ddda2edd035481b78bd8b6f25d1f69a3e6bf10",
           "availabilityStatus": "published",
-          "confidence": 0.98
+          "confidence": 0.96
         },
         "artist": {
-          "approvalHash": "5262995d75c9de90e86140388da1677962685a6a1c94085070e5612470dd2b3d",
+          "approvalHash": "ff8318a9c5a80154d63ed064c130d44feafc76cd1e11fd8202b7dc80b9cd596c",
           "availabilityStatus": "published",
-          "confidence": 0.98
+          "confidence": 0.96
         },
         "venue": {
-          "approvalHash": "d2acdcdf78f225f5fb0ec317cf86c6c5503970b9e9487be8ec7069e357a3d471",
+          "approvalHash": "8307984aa0c0a4aed6d5a803ddf179b612c46a79e4d8c741d2140b2de8aec235",
           "availabilityStatus": "published",
-          "confidence": 0.98
+          "confidence": 0.96
         },
         "eventDate": {
-          "approvalHash": "106e8061f1b0dd8064b55d4c88ecd4b73063f4580ecde84cc5345e136f939a71",
+          "approvalHash": "73fe620f0d264b08d5f03eb821a568568635443bf0f3cb8235ace7630d88e7ca",
           "availabilityStatus": "published",
-          "confidence": 0.98
-        },
-        "openTime": {
-          "approvalHash": "c2bfd7f03aa36cea9e59e59e3e9bf2395cd0e01e6b2074498f9179566e82fe2b",
-          "availabilityStatus": "published",
-          "confidence": 0.98
+          "confidence": 0.96
         },
         "startTime": {
-          "approvalHash": "8eebc406c38f51752cfa653345fbef253c7a950884de636964259c6b1abf48d2",
+          "approvalHash": "3f930b753be7b2b9b8f126770f6e55a36c0625c2d47ec4180d6102399f548058",
           "availabilityStatus": "published",
-          "confidence": 0.98
-        },
-        "prices": {
-          "approvalHash": "44ffa597863aabfb6fc67823669bfc19987183e735a844c3cd73e4dcd82d220b",
-          "availabilityStatus": "published",
-          "confidence": 0.98
-        },
-        "purchaseUrls": {
-          "approvalHash": "826240096bbf6de3864c21fc5ae53fa2425fac05f7106f5a5613bd7fd085764e",
-          "availabilityStatus": "published",
-          "confidence": 0.98
-        }
-      },
-      "blockedFields": {
-        "ticketTypes": "not_found_on_page",
-        "additionalFees": "not_checked",
-        "ticketPhases": "not_checked",
-        "eligibility": "not_found_on_page"
-      }
-    },
-    {
-      "id": "evt_c6335da0c7e1d245e4a3fedd",
-      "title": "aiko Live Tour Love Like Pop vol.26",
-      "date": "2027-02-17",
-      "venueId": "budokan",
-      "sourceIds": [
-        "budokan-sogo-tokyo-official"
-      ],
-      "fields": {
-        "title": {
-          "approvalHash": "53774d4bd0c89f3bb556f30cf8b85d80a384bfa5076e7dbb94a97a9f16735514",
-          "availabilityStatus": "published",
-          "confidence": 0.98
-        },
-        "artist": {
-          "approvalHash": "7054d963a2be4b9efad0d4a7c2787b12efb3c3c44266c0cd554d5da55a96acca",
-          "availabilityStatus": "published",
-          "confidence": 0.98
-        },
-        "venue": {
-          "approvalHash": "44c535fc8144cc4e5896d1416c9cf3424fcf170448ef9719318d770724f77056",
-          "availabilityStatus": "published",
-          "confidence": 0.98
-        },
-        "eventDate": {
-          "approvalHash": "13ceca96f25eb619574bbfab8832b9747f85d0498c3748bbe9ce8cadfe82944e",
-          "availabilityStatus": "published",
-          "confidence": 0.98
-        },
-        "prices": {
-          "approvalHash": "f08c0ec9e6da682ea4f152e764a94170127f3d04545268f6bfdf40dcd7cc1ff8",
-          "availabilityStatus": "published",
-          "confidence": 0.98
-        },
-        "purchaseUrls": {
-          "approvalHash": "a795a76777bea16101aabee464cfdf11af550cfa6402ac290c6c6a8b43bc3f2a",
-          "availabilityStatus": "published",
-          "confidence": 0.98
+          "confidence": 0.96
         }
       },
       "blockedFields": {
         "openTime": "not_found_on_page",
-        "startTime": "not_found_on_page",
         "ticketTypes": "not_found_on_page",
-        "additionalFees": "not_checked",
-        "ticketPhases": "not_checked",
-        "eligibility": "not_found_on_page"
+        "prices": "not_found_on_page",
+        "additionalFees": "not_found_on_page",
+        "ticketPhases": "not_found_on_page",
+        "eligibility": "not_found_on_page",
+        "purchaseUrls": "not_found_on_page"
       }
     },
     {
-      "id": "evt_a109e1e0a8caaafda3f17256",
-      "title": "aiko Live Tour Love Like Pop vol.26",
-      "date": "2027-02-18",
-      "venueId": "budokan",
+      "id": "evt_d963cb02bed475da9eca690c",
+      "title": "Travis Japan Concert Tour 2027 Jewelry Basket",
+      "date": "2027-01-05",
+      "venueId": "yokohama-arena",
       "sourceIds": [
-        "budokan-sogo-tokyo-official"
+        "yokohama-arena-official"
       ],
       "fields": {
         "title": {
-          "approvalHash": "53774d4bd0c89f3bb556f30cf8b85d80a384bfa5076e7dbb94a97a9f16735514",
+          "approvalHash": "31a4c4a163a74897b793df6ed0ddda2edd035481b78bd8b6f25d1f69a3e6bf10",
           "availabilityStatus": "published",
-          "confidence": 0.98
+          "confidence": 0.96
         },
         "artist": {
-          "approvalHash": "7054d963a2be4b9efad0d4a7c2787b12efb3c3c44266c0cd554d5da55a96acca",
+          "approvalHash": "ff8318a9c5a80154d63ed064c130d44feafc76cd1e11fd8202b7dc80b9cd596c",
           "availabilityStatus": "published",
-          "confidence": 0.98
+          "confidence": 0.96
         },
         "venue": {
-          "approvalHash": "44c535fc8144cc4e5896d1416c9cf3424fcf170448ef9719318d770724f77056",
+          "approvalHash": "8307984aa0c0a4aed6d5a803ddf179b612c46a79e4d8c741d2140b2de8aec235",
           "availabilityStatus": "published",
-          "confidence": 0.98
+          "confidence": 0.96
         },
         "eventDate": {
-          "approvalHash": "58e28a6682093b5265737d669a75cee58e161cac5d6a9a8985376c1560eb80f2",
+          "approvalHash": "73fe620f0d264b08d5f03eb821a568568635443bf0f3cb8235ace7630d88e7ca",
           "availabilityStatus": "published",
-          "confidence": 0.98
+          "confidence": 0.96
         },
-        "prices": {
-          "approvalHash": "f08c0ec9e6da682ea4f152e764a94170127f3d04545268f6bfdf40dcd7cc1ff8",
+        "startTime": {
+          "approvalHash": "014f912fb60c2f4bb9c534a55a508700b1e77ddd82bdc25c3c30952889d4e818",
           "availabilityStatus": "published",
-          "confidence": 0.98
-        },
-        "purchaseUrls": {
-          "approvalHash": "a795a76777bea16101aabee464cfdf11af550cfa6402ac290c6c6a8b43bc3f2a",
-          "availabilityStatus": "published",
-          "confidence": 0.98
+          "confidence": 0.96
         }
       },
       "blockedFields": {
         "openTime": "not_found_on_page",
-        "startTime": "not_found_on_page",
         "ticketTypes": "not_found_on_page",
-        "additionalFees": "not_checked",
-        "ticketPhases": "not_checked",
-        "eligibility": "not_found_on_page"
+        "prices": "not_found_on_page",
+        "additionalFees": "not_found_on_page",
+        "ticketPhases": "not_found_on_page",
+        "eligibility": "not_found_on_page",
+        "purchaseUrls": "not_found_on_page"
+      }
+    },
+    {
+      "id": "evt_5d811aa160ccccded44ce02b",
+      "title": "Travis Japan Concert Tour 2027 Jewelry Basket",
+      "date": "2027-01-06",
+      "venueId": "yokohama-arena",
+      "sourceIds": [
+        "yokohama-arena-official"
+      ],
+      "fields": {
+        "title": {
+          "approvalHash": "31a4c4a163a74897b793df6ed0ddda2edd035481b78bd8b6f25d1f69a3e6bf10",
+          "availabilityStatus": "published",
+          "confidence": 0.96
+        },
+        "artist": {
+          "approvalHash": "ff8318a9c5a80154d63ed064c130d44feafc76cd1e11fd8202b7dc80b9cd596c",
+          "availabilityStatus": "published",
+          "confidence": 0.96
+        },
+        "venue": {
+          "approvalHash": "8307984aa0c0a4aed6d5a803ddf179b612c46a79e4d8c741d2140b2de8aec235",
+          "availabilityStatus": "published",
+          "confidence": 0.96
+        },
+        "eventDate": {
+          "approvalHash": "4cad90c867b5d19e602f66a101b170f832a53c82e3431f51f8cab0147e7f3a6e",
+          "availabilityStatus": "published",
+          "confidence": 0.96
+        },
+        "startTime": {
+          "approvalHash": "014f912fb60c2f4bb9c534a55a508700b1e77ddd82bdc25c3c30952889d4e818",
+          "availabilityStatus": "published",
+          "confidence": 0.96
+        }
+      },
+      "blockedFields": {
+        "openTime": "not_found_on_page",
+        "ticketTypes": "not_found_on_page",
+        "prices": "not_found_on_page",
+        "additionalFees": "not_found_on_page",
+        "ticketPhases": "not_found_on_page",
+        "eligibility": "not_found_on_page",
+        "purchaseUrls": "not_found_on_page"
+      }
+    },
+    {
+      "id": "evt_79a9f8b4150fe3fbff9b2dfb",
+      "title": "Travis Japan Concert Tour 2027 Jewelry Basket",
+      "date": "2027-01-07",
+      "venueId": "yokohama-arena",
+      "sourceIds": [
+        "yokohama-arena-official"
+      ],
+      "fields": {
+        "title": {
+          "approvalHash": "31a4c4a163a74897b793df6ed0ddda2edd035481b78bd8b6f25d1f69a3e6bf10",
+          "availabilityStatus": "published",
+          "confidence": 0.96
+        },
+        "artist": {
+          "approvalHash": "ff8318a9c5a80154d63ed064c130d44feafc76cd1e11fd8202b7dc80b9cd596c",
+          "availabilityStatus": "published",
+          "confidence": 0.96
+        },
+        "venue": {
+          "approvalHash": "8307984aa0c0a4aed6d5a803ddf179b612c46a79e4d8c741d2140b2de8aec235",
+          "availabilityStatus": "published",
+          "confidence": 0.96
+        },
+        "eventDate": {
+          "approvalHash": "bec1b6967bd0fecc79cd286067d36d4ff7f926412bcab594643856f1d07b544d",
+          "availabilityStatus": "published",
+          "confidence": 0.96
+        },
+        "startTime": {
+          "approvalHash": "3f930b753be7b2b9b8f126770f6e55a36c0625c2d47ec4180d6102399f548058",
+          "availabilityStatus": "published",
+          "confidence": 0.96
+        }
+      },
+      "blockedFields": {
+        "openTime": "not_found_on_page",
+        "ticketTypes": "not_found_on_page",
+        "prices": "not_found_on_page",
+        "additionalFees": "not_found_on_page",
+        "ticketPhases": "not_found_on_page",
+        "eligibility": "not_found_on_page",
+        "purchaseUrls": "not_found_on_page"
+      }
+    },
+    {
+      "id": "evt_5d9c597c127e7eaa13ace74b",
+      "title": "Travis Japan Concert Tour 2027 Jewelry Basket",
+      "date": "2027-01-07",
+      "venueId": "yokohama-arena",
+      "sourceIds": [
+        "yokohama-arena-official"
+      ],
+      "fields": {
+        "title": {
+          "approvalHash": "31a4c4a163a74897b793df6ed0ddda2edd035481b78bd8b6f25d1f69a3e6bf10",
+          "availabilityStatus": "published",
+          "confidence": 0.96
+        },
+        "artist": {
+          "approvalHash": "ff8318a9c5a80154d63ed064c130d44feafc76cd1e11fd8202b7dc80b9cd596c",
+          "availabilityStatus": "published",
+          "confidence": 0.96
+        },
+        "venue": {
+          "approvalHash": "8307984aa0c0a4aed6d5a803ddf179b612c46a79e4d8c741d2140b2de8aec235",
+          "availabilityStatus": "published",
+          "confidence": 0.96
+        },
+        "eventDate": {
+          "approvalHash": "bec1b6967bd0fecc79cd286067d36d4ff7f926412bcab594643856f1d07b544d",
+          "availabilityStatus": "published",
+          "confidence": 0.96
+        },
+        "startTime": {
+          "approvalHash": "014f912fb60c2f4bb9c534a55a508700b1e77ddd82bdc25c3c30952889d4e818",
+          "availabilityStatus": "published",
+          "confidence": 0.96
+        }
+      },
+      "blockedFields": {
+        "openTime": "not_found_on_page",
+        "ticketTypes": "not_found_on_page",
+        "prices": "not_found_on_page",
+        "additionalFees": "not_found_on_page",
+        "ticketPhases": "not_found_on_page",
+        "eligibility": "not_found_on_page",
+        "purchaseUrls": "not_found_on_page"
+      }
+    },
+    {
+      "id": "evt_85d24e6ef65a7faa43e4d7dc",
+      "title": "2026 BoA the LIVE FINALE",
+      "date": "2027-01-08",
+      "venueId": "garden-theater",
+      "sourceIds": [
+        "tokyo-garden-theater-official"
+      ],
+      "fields": {
+        "purchaseUrls": {
+          "approvalHash": "531e2393748f4284a989d91b07c8f5fc0c47290cbe566bba03846ab920f4779f",
+          "availabilityStatus": "published",
+          "confidence": 0.96
+        }
+      },
+      "blockedFields": {
+        "additionalFees": "not_found_on_page",
+        "ticketPhases": "not_checked"
+      }
+    },
+    {
+      "id": "evt_25a8eb3d08d2634e45689429",
+      "title": "ACEes Arena Tour 2027 “Ⅰ”",
+      "date": "2027-03-25",
+      "venueId": "yokohama-arena",
+      "sourceIds": [
+        "yokohama-arena-official"
+      ],
+      "fields": {
+        "title": {
+          "approvalHash": "6038f3f2bb3be5d619895888d3ce9c25f7aeb79f1b487f91ebf28069f6d42c16",
+          "availabilityStatus": "published",
+          "confidence": 0.96
+        },
+        "artist": {
+          "approvalHash": "bbb438f48756e6ee5e0de34acd6ad0e8e4b76f11b2b7e0bf306f0724fe5cd03c",
+          "availabilityStatus": "published",
+          "confidence": 0.96
+        },
+        "venue": {
+          "approvalHash": "c7cc3ffaf21158c7a79761ff8e3ef6e96fbe70460b7a356c7f228cc492242855",
+          "availabilityStatus": "published",
+          "confidence": 0.96
+        },
+        "eventDate": {
+          "approvalHash": "6b4d31ff37757cdf6a5aa33481347465640ee6f27629c464eb39d1de7045772f",
+          "availabilityStatus": "published",
+          "confidence": 0.96
+        },
+        "startTime": {
+          "approvalHash": "c56e03b05772ff43702d781913d98a5460970a2b4a86e5bf8662e21c05e163e4",
+          "availabilityStatus": "published",
+          "confidence": 0.96
+        }
+      },
+      "blockedFields": {
+        "openTime": "not_found_on_page",
+        "ticketTypes": "not_found_on_page",
+        "prices": "not_found_on_page",
+        "additionalFees": "not_found_on_page",
+        "ticketPhases": "not_found_on_page",
+        "eligibility": "not_found_on_page",
+        "purchaseUrls": "not_found_on_page"
+      }
+    },
+    {
+      "id": "evt_65df729cd7ee48e009ab2ca9",
+      "title": "ACEes Arena Tour 2027 “Ⅰ”",
+      "date": "2027-03-25",
+      "venueId": "yokohama-arena",
+      "sourceIds": [
+        "yokohama-arena-official"
+      ],
+      "fields": {
+        "title": {
+          "approvalHash": "6038f3f2bb3be5d619895888d3ce9c25f7aeb79f1b487f91ebf28069f6d42c16",
+          "availabilityStatus": "published",
+          "confidence": 0.96
+        },
+        "artist": {
+          "approvalHash": "bbb438f48756e6ee5e0de34acd6ad0e8e4b76f11b2b7e0bf306f0724fe5cd03c",
+          "availabilityStatus": "published",
+          "confidence": 0.96
+        },
+        "venue": {
+          "approvalHash": "c7cc3ffaf21158c7a79761ff8e3ef6e96fbe70460b7a356c7f228cc492242855",
+          "availabilityStatus": "published",
+          "confidence": 0.96
+        },
+        "eventDate": {
+          "approvalHash": "6b4d31ff37757cdf6a5aa33481347465640ee6f27629c464eb39d1de7045772f",
+          "availabilityStatus": "published",
+          "confidence": 0.96
+        },
+        "startTime": {
+          "approvalHash": "d630da143bb007362aece815fc7b2eaf617febd72269e9d1120e530404754732",
+          "availabilityStatus": "published",
+          "confidence": 0.96
+        }
+      },
+      "blockedFields": {
+        "openTime": "not_found_on_page",
+        "ticketTypes": "not_found_on_page",
+        "prices": "not_found_on_page",
+        "additionalFees": "not_found_on_page",
+        "ticketPhases": "not_found_on_page",
+        "eligibility": "not_found_on_page",
+        "purchaseUrls": "not_found_on_page"
+      }
+    },
+    {
+      "id": "evt_c3f1c66453882ae39ee11481",
+      "title": "ACEes Arena Tour 2027 “Ⅰ”",
+      "date": "2027-03-26",
+      "venueId": "yokohama-arena",
+      "sourceIds": [
+        "yokohama-arena-official"
+      ],
+      "fields": {
+        "title": {
+          "approvalHash": "6038f3f2bb3be5d619895888d3ce9c25f7aeb79f1b487f91ebf28069f6d42c16",
+          "availabilityStatus": "published",
+          "confidence": 0.96
+        },
+        "artist": {
+          "approvalHash": "bbb438f48756e6ee5e0de34acd6ad0e8e4b76f11b2b7e0bf306f0724fe5cd03c",
+          "availabilityStatus": "published",
+          "confidence": 0.96
+        },
+        "venue": {
+          "approvalHash": "c7cc3ffaf21158c7a79761ff8e3ef6e96fbe70460b7a356c7f228cc492242855",
+          "availabilityStatus": "published",
+          "confidence": 0.96
+        },
+        "eventDate": {
+          "approvalHash": "dcda9f1a0d619db1d9800a5d7127b14e0fe9e477d19b432ec76ad3190f60252d",
+          "availabilityStatus": "published",
+          "confidence": 0.96
+        },
+        "startTime": {
+          "approvalHash": "c56e03b05772ff43702d781913d98a5460970a2b4a86e5bf8662e21c05e163e4",
+          "availabilityStatus": "published",
+          "confidence": 0.96
+        }
+      },
+      "blockedFields": {
+        "openTime": "not_found_on_page",
+        "ticketTypes": "not_found_on_page",
+        "prices": "not_found_on_page",
+        "additionalFees": "not_found_on_page",
+        "ticketPhases": "not_found_on_page",
+        "eligibility": "not_found_on_page",
+        "purchaseUrls": "not_found_on_page"
+      }
+    },
+    {
+      "id": "evt_f7d04a96a64db6617580d6a0",
+      "title": "ACEes Arena Tour 2027 “Ⅰ”",
+      "date": "2027-03-26",
+      "venueId": "yokohama-arena",
+      "sourceIds": [
+        "yokohama-arena-official"
+      ],
+      "fields": {
+        "title": {
+          "approvalHash": "6038f3f2bb3be5d619895888d3ce9c25f7aeb79f1b487f91ebf28069f6d42c16",
+          "availabilityStatus": "published",
+          "confidence": 0.96
+        },
+        "artist": {
+          "approvalHash": "bbb438f48756e6ee5e0de34acd6ad0e8e4b76f11b2b7e0bf306f0724fe5cd03c",
+          "availabilityStatus": "published",
+          "confidence": 0.96
+        },
+        "venue": {
+          "approvalHash": "c7cc3ffaf21158c7a79761ff8e3ef6e96fbe70460b7a356c7f228cc492242855",
+          "availabilityStatus": "published",
+          "confidence": 0.96
+        },
+        "eventDate": {
+          "approvalHash": "dcda9f1a0d619db1d9800a5d7127b14e0fe9e477d19b432ec76ad3190f60252d",
+          "availabilityStatus": "published",
+          "confidence": 0.96
+        },
+        "startTime": {
+          "approvalHash": "d630da143bb007362aece815fc7b2eaf617febd72269e9d1120e530404754732",
+          "availabilityStatus": "published",
+          "confidence": 0.96
+        }
+      },
+      "blockedFields": {
+        "openTime": "not_found_on_page",
+        "ticketTypes": "not_found_on_page",
+        "prices": "not_found_on_page",
+        "additionalFees": "not_found_on_page",
+        "ticketPhases": "not_found_on_page",
+        "eligibility": "not_found_on_page",
+        "purchaseUrls": "not_found_on_page"
+      }
+    },
+    {
+      "id": "evt_c55a68c339ce7f62889335b0",
+      "title": "ACEes Arena Tour 2027 “Ⅰ”",
+      "date": "2027-03-27",
+      "venueId": "yokohama-arena",
+      "sourceIds": [
+        "yokohama-arena-official"
+      ],
+      "fields": {
+        "title": {
+          "approvalHash": "6038f3f2bb3be5d619895888d3ce9c25f7aeb79f1b487f91ebf28069f6d42c16",
+          "availabilityStatus": "published",
+          "confidence": 0.96
+        },
+        "artist": {
+          "approvalHash": "bbb438f48756e6ee5e0de34acd6ad0e8e4b76f11b2b7e0bf306f0724fe5cd03c",
+          "availabilityStatus": "published",
+          "confidence": 0.96
+        },
+        "venue": {
+          "approvalHash": "c7cc3ffaf21158c7a79761ff8e3ef6e96fbe70460b7a356c7f228cc492242855",
+          "availabilityStatus": "published",
+          "confidence": 0.96
+        },
+        "eventDate": {
+          "approvalHash": "b5950b84c0a0653a0ad777f036923974f62f8e8af4b79cafb2033ccda1aeacd9",
+          "availabilityStatus": "published",
+          "confidence": 0.96
+        },
+        "startTime": {
+          "approvalHash": "c56e03b05772ff43702d781913d98a5460970a2b4a86e5bf8662e21c05e163e4",
+          "availabilityStatus": "published",
+          "confidence": 0.96
+        }
+      },
+      "blockedFields": {
+        "openTime": "not_found_on_page",
+        "ticketTypes": "not_found_on_page",
+        "prices": "not_found_on_page",
+        "additionalFees": "not_found_on_page",
+        "ticketPhases": "not_found_on_page",
+        "eligibility": "not_found_on_page",
+        "purchaseUrls": "not_found_on_page"
+      }
+    },
+    {
+      "id": "evt_b66ced17f804535341ec9859",
+      "title": "ACEes Arena Tour 2027 “Ⅰ”",
+      "date": "2027-03-27",
+      "venueId": "yokohama-arena",
+      "sourceIds": [
+        "yokohama-arena-official"
+      ],
+      "fields": {
+        "title": {
+          "approvalHash": "6038f3f2bb3be5d619895888d3ce9c25f7aeb79f1b487f91ebf28069f6d42c16",
+          "availabilityStatus": "published",
+          "confidence": 0.96
+        },
+        "artist": {
+          "approvalHash": "bbb438f48756e6ee5e0de34acd6ad0e8e4b76f11b2b7e0bf306f0724fe5cd03c",
+          "availabilityStatus": "published",
+          "confidence": 0.96
+        },
+        "venue": {
+          "approvalHash": "c7cc3ffaf21158c7a79761ff8e3ef6e96fbe70460b7a356c7f228cc492242855",
+          "availabilityStatus": "published",
+          "confidence": 0.96
+        },
+        "eventDate": {
+          "approvalHash": "b5950b84c0a0653a0ad777f036923974f62f8e8af4b79cafb2033ccda1aeacd9",
+          "availabilityStatus": "published",
+          "confidence": 0.96
+        },
+        "startTime": {
+          "approvalHash": "d630da143bb007362aece815fc7b2eaf617febd72269e9d1120e530404754732",
+          "availabilityStatus": "published",
+          "confidence": 0.96
+        }
+      },
+      "blockedFields": {
+        "openTime": "not_found_on_page",
+        "ticketTypes": "not_found_on_page",
+        "prices": "not_found_on_page",
+        "additionalFees": "not_found_on_page",
+        "ticketPhases": "not_found_on_page",
+        "eligibility": "not_found_on_page",
+        "purchaseUrls": "not_found_on_page"
+      }
+    },
+    {
+      "id": "evt_d0d03b93d9332b0134e31c96",
+      "title": "ACEes Arena Tour 2027 “Ⅰ”",
+      "date": "2027-03-28",
+      "venueId": "yokohama-arena",
+      "sourceIds": [
+        "yokohama-arena-official"
+      ],
+      "fields": {
+        "title": {
+          "approvalHash": "6038f3f2bb3be5d619895888d3ce9c25f7aeb79f1b487f91ebf28069f6d42c16",
+          "availabilityStatus": "published",
+          "confidence": 0.96
+        },
+        "artist": {
+          "approvalHash": "bbb438f48756e6ee5e0de34acd6ad0e8e4b76f11b2b7e0bf306f0724fe5cd03c",
+          "availabilityStatus": "published",
+          "confidence": 0.96
+        },
+        "venue": {
+          "approvalHash": "c7cc3ffaf21158c7a79761ff8e3ef6e96fbe70460b7a356c7f228cc492242855",
+          "availabilityStatus": "published",
+          "confidence": 0.96
+        },
+        "eventDate": {
+          "approvalHash": "1c7eba854755082567f66b5f6464c2618aa7557663d31c83c2e3d549a6b6ddab",
+          "availabilityStatus": "published",
+          "confidence": 0.96
+        },
+        "startTime": {
+          "approvalHash": "c56e03b05772ff43702d781913d98a5460970a2b4a86e5bf8662e21c05e163e4",
+          "availabilityStatus": "published",
+          "confidence": 0.96
+        }
+      },
+      "blockedFields": {
+        "openTime": "not_found_on_page",
+        "ticketTypes": "not_found_on_page",
+        "prices": "not_found_on_page",
+        "additionalFees": "not_found_on_page",
+        "ticketPhases": "not_found_on_page",
+        "eligibility": "not_found_on_page",
+        "purchaseUrls": "not_found_on_page"
+      }
+    },
+    {
+      "id": "evt_e1e5b8f0fff24ed29fcef10a",
+      "title": "ACEes Arena Tour 2027 “Ⅰ”",
+      "date": "2027-03-28",
+      "venueId": "yokohama-arena",
+      "sourceIds": [
+        "yokohama-arena-official"
+      ],
+      "fields": {
+        "title": {
+          "approvalHash": "6038f3f2bb3be5d619895888d3ce9c25f7aeb79f1b487f91ebf28069f6d42c16",
+          "availabilityStatus": "published",
+          "confidence": 0.96
+        },
+        "artist": {
+          "approvalHash": "bbb438f48756e6ee5e0de34acd6ad0e8e4b76f11b2b7e0bf306f0724fe5cd03c",
+          "availabilityStatus": "published",
+          "confidence": 0.96
+        },
+        "venue": {
+          "approvalHash": "c7cc3ffaf21158c7a79761ff8e3ef6e96fbe70460b7a356c7f228cc492242855",
+          "availabilityStatus": "published",
+          "confidence": 0.96
+        },
+        "eventDate": {
+          "approvalHash": "1c7eba854755082567f66b5f6464c2618aa7557663d31c83c2e3d549a6b6ddab",
+          "availabilityStatus": "published",
+          "confidence": 0.96
+        },
+        "startTime": {
+          "approvalHash": "d630da143bb007362aece815fc7b2eaf617febd72269e9d1120e530404754732",
+          "availabilityStatus": "published",
+          "confidence": 0.96
+        }
+      },
+      "blockedFields": {
+        "openTime": "not_found_on_page",
+        "ticketTypes": "not_found_on_page",
+        "prices": "not_found_on_page",
+        "additionalFees": "not_found_on_page",
+        "ticketPhases": "not_found_on_page",
+        "eligibility": "not_found_on_page",
+        "purchaseUrls": "not_found_on_page"
       }
     }
   ],
-  "batchHash": "54b14e9b03f13570ab89efddc5c458be069feec39c4d7fc19f0030f3f60d11ae"
+  "batchHash": "ad47bff487369b3e597fea18401e49f6fbdaa247ad445844ed10bd695e2b7923"
 }

@@ -368,7 +368,7 @@
     "nameZh": "彩虹乐队",
     "romaji": "L'Arc~en~Ciel",
     "kana": "らるくあんしえる",
-    "aliases": ["ラルク"],
+    "aliases": ["ラルク", "L'Arc-en-Ciel"],
     "genres": ["jrock"],
     "popularity": 86,
     "color": "#c084fc"
@@ -1208,5 +1208,38 @@
     "genres": ["alt_indie", "jrock"],
     "popularity": 49,
     "color": "#880e4f"
+  },
+  {
+    "id": "travis-japan",
+    "nameJa": "Travis Japan",
+    "nameZh": "Travis Japan",
+    "romaji": "Travis Japan",
+    "kana": "とらびすじゃぱん",
+    "aliases": ["トラジャ"],
+    "genres": ["jpop", "idol"],
+    "popularity": 80,
+    "color": "#f59e0b"
+  },
+  {
+    "id": "nexz",
+    "nameJa": "NEXZ",
+    "nameZh": "NEXZ",
+    "romaji": "NEXZ",
+    "kana": "ねくすじ",
+    "aliases": [],
+    "genres": ["jpop", "idol"],
+    "popularity": 70,
+    "color": "#22c55e"
+  },
+  {
+    "id": "bon-jovi",
+    "nameJa": "BON JOVI",
+    "nameZh": "邦乔维",
+    "romaji": "Bon Jovi",
+    "kana": "ぼんじょゔぃ",
+    "aliases": ["ボン・ジョヴィ"],
+    "genres": [],
+    "popularity": 82,
+    "color": "#1d4ed8"
   }
 ]

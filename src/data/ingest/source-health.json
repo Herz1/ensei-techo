@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T09:15:02.140Z",
+  "generatedAt": "2026-12-22T09:52:40.854Z",
   "collectionWindow": {
     "from": "2026-12-22",
     "months": [
@@ -45,27 +45,25 @@
       "id": "yokohama-arena-official",
       "name": "横浜アリーナ公式イベントカレンダー",
       "status": "ok",
-      "recordCount": 65,
+      "recordCount": 48,
       "health": {
-        "state": "degraded",
-        "actionable": true,
-        "reasons": [
-          "partial_parser_failure"
-        ],
+        "state": "healthy",
+        "actionable": false,
+        "reasons": [],
         "expectedZero": false,
         "expectedZeroReason": null,
-        "previousState": "degraded",
-        "previousRecordCount": 65,
+        "previousState": "healthy",
+        "previousRecordCount": 48,
         "comparableWindow": true,
         "recordCountRatio": 1,
-        "consecutiveAnomalies": 4,
+        "consecutiveAnomalies": 0,
         "evidence": {
-          "requestCount": 34,
-          "attemptCount": 34,
-          "fetchSuccesses": 34,
+          "requestCount": 24,
+          "attemptCount": 24,
+          "fetchSuccesses": 24,
           "fetchFailures": 0,
-          "parserSuccesses": 26,
-          "parserFailures": 8,
+          "parserSuccesses": 24,
+          "parserFailures": 0,
           "parserNotRun": 0,
           "parserNotRecorded": 0
         }
@@ -354,29 +352,29 @@
     {
       "id": "sheena-ringo-official",
       "name": "椎名林檎 SR猫柳本線",
-      "status": "failed",
+      "status": "skipped",
       "recordCount": 0,
       "health": {
-        "state": "fetch_failed",
-        "actionable": true,
+        "state": "skipped",
+        "actionable": false,
         "reasons": [
-          "all_fetches_failed"
+          "skipped:目标 collection window 不覆盖煩悩菩提巡演月份"
         ],
         "expectedZero": false,
         "expectedZeroReason": null,
-        "previousState": "fetch_failed",
+        "previousState": "skipped",
         "previousRecordCount": 0,
         "comparableWindow": true,
         "recordCountRatio": null,
-        "consecutiveAnomalies": 4,
+        "consecutiveAnomalies": 0,
         "evidence": {
-          "requestCount": 1,
-          "attemptCount": 1,
+          "requestCount": 0,
+          "attemptCount": 0,
           "fetchSuccesses": 0,
-          "fetchFailures": 1,
+          "fetchFailures": 0,
           "parserSuccesses": 0,
           "parserFailures": 0,
-          "parserNotRun": 1,
+          "parserNotRun": 0,
           "parserNotRecorded": 0
         }
       }
@@ -413,7 +411,7 @@
       "id": "osaka-johall-official",
       "name": "大阪城ホール 公式イベントスケジュール",
       "status": "ok",
-      "recordCount": 31,
+      "recordCount": 29,
       "health": {
         "state": "healthy",
         "actionable": false,
@@ -421,7 +419,7 @@
         "expectedZero": false,
         "expectedZeroReason": null,
         "previousState": "healthy",
-        "previousRecordCount": 31,
+        "previousRecordCount": 29,
         "comparableWindow": true,
         "recordCountRatio": 1,
         "consecutiveAnomalies": 0,
@@ -454,7 +452,7 @@
         "previousRecordCount": 0,
         "comparableWindow": true,
         "recordCountRatio": null,
-        "consecutiveAnomalies": 4,
+        "consecutiveAnomalies": 13,
         "evidence": {
           "requestCount": 4,
           "attemptCount": 4,
@@ -499,27 +497,25 @@
       "id": "tokyo-dome-official",
       "name": "東京ドーム 公式スケジュール",
       "status": "ok",
-      "recordCount": 0,
+      "recordCount": 47,
       "health": {
-        "state": "parser_failed",
-        "actionable": true,
-        "reasons": [
-          "zero_records_and_parser_failed"
-        ],
+        "state": "healthy",
+        "actionable": false,
+        "reasons": [],
         "expectedZero": false,
         "expectedZeroReason": null,
-        "previousState": "parser_failed",
-        "previousRecordCount": 0,
+        "previousState": "healthy",
+        "previousRecordCount": 47,
         "comparableWindow": true,
-        "recordCountRatio": null,
-        "consecutiveAnomalies": 4,
+        "recordCountRatio": 1,
+        "consecutiveAnomalies": 0,
         "evidence": {
-          "requestCount": 1,
-          "attemptCount": 1,
-          "fetchSuccesses": 1,
+          "requestCount": 4,
+          "attemptCount": 4,
+          "fetchSuccesses": 4,
           "fetchFailures": 0,
-          "parserSuccesses": 0,
-          "parserFailures": 1,
+          "parserSuccesses": 4,
+          "parserFailures": 0,
           "parserNotRun": 0,
           "parserNotRecorded": 0
         }
@@ -531,25 +527,23 @@
       "status": "ok",
       "recordCount": 8,
       "health": {
-        "state": "degraded",
-        "actionable": true,
-        "reasons": [
-          "partial_parser_failure"
-        ],
+        "state": "healthy",
+        "actionable": false,
+        "reasons": [],
         "expectedZero": false,
         "expectedZeroReason": null,
-        "previousState": "degraded",
+        "previousState": "healthy",
         "previousRecordCount": 8,
         "comparableWindow": true,
         "recordCountRatio": 1,
-        "consecutiveAnomalies": 4,
+        "consecutiveAnomalies": 0,
         "evidence": {
           "requestCount": 22,
           "attemptCount": 22,
           "fetchSuccesses": 22,
           "fetchFailures": 0,
-          "parserSuccesses": 21,
-          "parserFailures": 1,
+          "parserSuccesses": 22,
+          "parserFailures": 0,
           "parserNotRun": 0,
           "parserNotRecorded": 0
         }
@@ -587,28 +581,26 @@
       "id": "marine-messe-a-official",
       "name": "マリンメッセ福岡A館 公式イベント情報",
       "status": "ok",
-      "recordCount": 0,
+      "recordCount": 18,
       "health": {
-        "state": "fetch_failed",
-        "actionable": true,
-        "reasons": [
-          "zero_records_and_no_successful_fetch"
-        ],
+        "state": "healthy",
+        "actionable": false,
+        "reasons": [],
         "expectedZero": false,
         "expectedZeroReason": null,
-        "previousState": "fetch_failed",
-        "previousRecordCount": 0,
+        "previousState": "healthy",
+        "previousRecordCount": 18,
         "comparableWindow": true,
-        "recordCountRatio": null,
-        "consecutiveAnomalies": 4,
+        "recordCountRatio": 1,
+        "consecutiveAnomalies": 0,
         "evidence": {
-          "requestCount": 4,
-          "attemptCount": 4,
-          "fetchSuccesses": 0,
-          "fetchFailures": 4,
-          "parserSuccesses": 0,
+          "requestCount": 3,
+          "attemptCount": 3,
+          "fetchSuccesses": 3,
+          "fetchFailures": 0,
+          "parserSuccesses": 3,
           "parserFailures": 0,
-          "parserNotRun": 4,
+          "parserNotRun": 0,
           "parserNotRecorded": 0
         }
       }
@@ -701,27 +693,25 @@
       "id": "tokyo-garden-theater-official",
       "name": "東京ガーデンシアター 公式イベント情報",
       "status": "ok",
-      "recordCount": 0,
+      "recordCount": 26,
       "health": {
-        "state": "unexpected_zero",
-        "actionable": true,
-        "reasons": [
-          "successful_source_returned_zero_records"
-        ],
+        "state": "healthy",
+        "actionable": false,
+        "reasons": [],
         "expectedZero": false,
         "expectedZeroReason": null,
-        "previousState": "unexpected_zero",
-        "previousRecordCount": 0,
+        "previousState": "healthy",
+        "previousRecordCount": 26,
         "comparableWindow": true,
-        "recordCountRatio": null,
-        "consecutiveAnomalies": 4,
+        "recordCountRatio": 1,
+        "consecutiveAnomalies": 0,
         "evidence": {
           "requestCount": 31,
           "attemptCount": 31,
           "fetchSuccesses": 31,
           "fetchFailures": 0,
-          "parserSuccesses": 4,
-          "parserFailures": 27,
+          "parserSuccesses": 31,
+          "parserFailures": 0,
           "parserNotRun": 0,
           "parserNotRecorded": 0
         }
@@ -843,27 +833,25 @@
       "id": "anabuki-arena-kagawa-official",
       "name": "あなぶきアリーナ香川 公式イベント情報",
       "status": "ok",
-      "recordCount": 0,
+      "recordCount": 2,
       "health": {
-        "state": "unexpected_zero",
-        "actionable": true,
-        "reasons": [
-          "successful_source_returned_zero_records"
-        ],
+        "state": "healthy",
+        "actionable": false,
+        "reasons": [],
         "expectedZero": false,
         "expectedZeroReason": null,
-        "previousState": "unexpected_zero",
-        "previousRecordCount": 0,
+        "previousState": "healthy",
+        "previousRecordCount": 2,
         "comparableWindow": true,
-        "recordCountRatio": null,
-        "consecutiveAnomalies": 4,
+        "recordCountRatio": 1,
+        "consecutiveAnomalies": 0,
         "evidence": {
           "requestCount": 2,
           "attemptCount": 2,
           "fetchSuccesses": 2,
           "fetchFailures": 0,
-          "parserSuccesses": 1,
-          "parserFailures": 1,
+          "parserSuccesses": 2,
+          "parserFailures": 0,
           "parserNotRun": 0,
           "parserNotRecorded": 0
         }
@@ -875,25 +863,23 @@
       "status": "ok",
       "recordCount": 6,
       "health": {
-        "state": "degraded",
-        "actionable": true,
-        "reasons": [
-          "partial_parser_failure"
-        ],
+        "state": "healthy",
+        "actionable": false,
+        "reasons": [],
         "expectedZero": false,
         "expectedZeroReason": null,
-        "previousState": "degraded",
+        "previousState": "healthy",
         "previousRecordCount": 6,
         "comparableWindow": true,
         "recordCountRatio": 1,
-        "consecutiveAnomalies": 4,
+        "consecutiveAnomalies": 0,
         "evidence": {
-          "requestCount": 4,
-          "attemptCount": 4,
-          "fetchSuccesses": 4,
+          "requestCount": 3,
+          "attemptCount": 3,
+          "fetchSuccesses": 3,
           "fetchFailures": 0,
           "parserSuccesses": 3,
-          "parserFailures": 1,
+          "parserFailures": 0,
           "parserNotRun": 0,
           "parserNotRecorded": 0
         }
@@ -987,26 +973,24 @@
       "id": "mrchildren-tour-2026-official",
       "name": "Mr.Children Tour 2026 公式特設サイト",
       "status": "ok",
-      "recordCount": 0,
+      "recordCount": 2,
       "health": {
-        "state": "unexpected_zero",
-        "actionable": true,
-        "reasons": [
-          "successful_source_returned_zero_records"
-        ],
+        "state": "healthy",
+        "actionable": false,
+        "reasons": [],
         "expectedZero": false,
         "expectedZeroReason": null,
-        "previousState": "unexpected_zero",
-        "previousRecordCount": 0,
+        "previousState": "healthy",
+        "previousRecordCount": 2,
         "comparableWindow": true,
-        "recordCountRatio": null,
-        "consecutiveAnomalies": 4,
+        "recordCountRatio": 1,
+        "consecutiveAnomalies": 0,
         "evidence": {
-          "requestCount": 1,
-          "attemptCount": 1,
-          "fetchSuccesses": 1,
+          "requestCount": 2,
+          "attemptCount": 2,
+          "fetchSuccesses": 2,
           "fetchFailures": 0,
-          "parserSuccesses": 1,
+          "parserSuccesses": 2,
           "parserFailures": 0,
           "parserNotRun": 0,
           "parserNotRecorded": 0
@@ -1045,27 +1029,25 @@
       "id": "aimyon-tour-2027-official",
       "name": "AIMYON TOUR 2027 -cosmic%- 公式",
       "status": "ok",
-      "recordCount": 0,
+      "recordCount": 11,
       "health": {
-        "state": "parser_failed",
-        "actionable": true,
-        "reasons": [
-          "zero_records_and_parser_failed"
-        ],
+        "state": "healthy",
+        "actionable": false,
+        "reasons": [],
         "expectedZero": false,
         "expectedZeroReason": null,
-        "previousState": "parser_failed",
-        "previousRecordCount": 0,
+        "previousState": "healthy",
+        "previousRecordCount": 11,
         "comparableWindow": true,
-        "recordCountRatio": null,
-        "consecutiveAnomalies": 4,
+        "recordCountRatio": 1,
+        "consecutiveAnomalies": 0,
         "evidence": {
           "requestCount": 1,
           "attemptCount": 1,
           "fetchSuccesses": 1,
           "fetchFailures": 0,
-          "parserSuccesses": 0,
-          "parserFailures": 1,
+          "parserSuccesses": 1,
+          "parserFailures": 0,
           "parserNotRun": 0,
           "parserNotRecorded": 0
         }
@@ -1102,29 +1084,29 @@
     {
       "id": "fantastics-sunflower-official",
       "name": "FANTASTICS LIVE TOUR 2026 SUNFLOWER 公式",
-      "status": "failed",
+      "status": "skipped",
       "recordCount": 0,
       "health": {
-        "state": "fetch_failed",
-        "actionable": true,
+        "state": "skipped",
+        "actionable": false,
         "reasons": [
-          "all_fetches_failed"
+          "skipped:目标 collection window 不覆盖 SUNFLOWER 巡演月份"
         ],
         "expectedZero": false,
         "expectedZeroReason": null,
-        "previousState": "fetch_failed",
+        "previousState": "skipped",
         "previousRecordCount": 0,
         "comparableWindow": true,
         "recordCountRatio": null,
-        "consecutiveAnomalies": 4,
+        "consecutiveAnomalies": 0,
         "evidence": {
-          "requestCount": 1,
-          "attemptCount": 1,
+          "requestCount": 0,
+          "attemptCount": 0,
           "fetchSuccesses": 0,
-          "fetchFailures": 1,
+          "fetchFailures": 0,
           "parserSuccesses": 0,
           "parserFailures": 0,
-          "parserNotRun": 1,
+          "parserNotRun": 0,
           "parserNotRecorded": 0
         }
       }

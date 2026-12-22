@@ -1,22 +1,21 @@
 {
-  "generatedAt": "2026-12-22T09:15:02.140Z",
+  "generatedAt": "2026-12-22T09:52:40.854Z",
   "summary": {
     "sourceCount": 51,
     "successfulSources": 38,
-    "failedSources": 2,
-    "skippedSources": 11,
-    "candidateCount": 643,
-    "readyForReview": 130,
-    "approved": 109,
+    "failedSources": 0,
+    "skippedSources": 13,
+    "candidateCount": 717,
+    "readyForReview": 576,
+    "approved": 565,
     "rejected": 0
   },
   "issueCounts": {
-    "partial_artist_resolution": 22,
-    "unknown_artist": 481,
-    "required_field:openTime:not_found_on_page:pending_review": 17,
-    "field_conflict:title": 3,
-    "required_field:title:published:pending_review": 4,
-    "unknown_venue": 10
+    "required_field:title:published:pending_review": 6,
+    "unknown_artist": 119,
+    "required_field:startTime:not_found_on_page:pending_review": 5,
+    "partial_artist_resolution": 21,
+    "unknown_venue": 1
   },
   "matchReviewQueue": [],
   "staleReviewIds": [],
@@ -29,8 +28,8 @@
         "ticketmaster-json"
       ],
       "status": "skipped",
-      "startedAt": "2026-12-22T09:15:02.809Z",
-      "finishedAt": "2026-12-22T09:15:02.818Z",
+      "startedAt": "2026-12-22T09:52:43.137Z",
+      "finishedAt": "2026-12-22T09:52:43.148Z",
       "recordCount": 0,
       "reason": "TICKETMASTER_API_KEY 未设置",
       "health": {
@@ -68,29 +67,27 @@
         "yokohama-arena-detail-html"
       ],
       "status": "ok",
-      "startedAt": "2026-12-22T09:15:02.810Z",
-      "finishedAt": "2026-12-22T09:15:14.784Z",
-      "recordCount": 65,
+      "startedAt": "2026-12-22T09:52:43.137Z",
+      "finishedAt": "2026-12-22T09:52:51.319Z",
+      "recordCount": 48,
       "health": {
-        "state": "degraded",
-        "actionable": true,
-        "reasons": [
-          "partial_parser_failure"
-        ],
+        "state": "healthy",
+        "actionable": false,
+        "reasons": [],
         "expectedZero": false,
         "expectedZeroReason": null,
-        "previousState": "degraded",
-        "previousRecordCount": 65,
+        "previousState": "healthy",
+        "previousRecordCount": 48,
         "comparableWindow": true,
         "recordCountRatio": 1,
-        "consecutiveAnomalies": 4,
+        "consecutiveAnomalies": 0,
         "evidence": {
-          "requestCount": 34,
-          "attemptCount": 34,
-          "fetchSuccesses": 34,
+          "requestCount": 24,
+          "attemptCount": 24,
+          "fetchSuccesses": 24,
           "fetchFailures": 0,
-          "parserSuccesses": 26,
-          "parserFailures": 8,
+          "parserSuccesses": 24,
+          "parserFailures": 0,
           "parserNotRun": 0,
           "parserNotRecorded": 0
         }
@@ -106,8 +103,8 @@
         "zepp-detail-html"
       ],
       "status": "ok",
-      "startedAt": "2026-12-22T09:15:02.810Z",
-      "finishedAt": "2026-12-22T09:15:13.795Z",
+      "startedAt": "2026-12-22T09:52:43.138Z",
+      "finishedAt": "2026-12-22T09:52:53.151Z",
       "recordCount": 31,
       "health": {
         "state": "healthy",
@@ -142,8 +139,8 @@
         "zepp-detail-html"
       ],
       "status": "ok",
-      "startedAt": "2026-12-22T09:15:02.811Z",
-      "finishedAt": "2026-12-22T09:15:20.481Z",
+      "startedAt": "2026-12-22T09:52:43.138Z",
+      "finishedAt": "2026-12-22T09:52:59.469Z",
       "recordCount": 64,
       "health": {
         "state": "healthy",
@@ -178,8 +175,8 @@
         "zepp-detail-html"
       ],
       "status": "ok",
-      "startedAt": "2026-12-22T09:15:02.811Z",
-      "finishedAt": "2026-12-22T09:15:22.394Z",
+      "startedAt": "2026-12-22T09:52:43.139Z",
+      "finishedAt": "2026-12-22T09:53:01.216Z",
       "recordCount": 87,
       "health": {
         "state": "healthy",
@@ -214,8 +211,8 @@
         "zepp-detail-html"
       ],
       "status": "ok",
-      "startedAt": "2026-12-22T09:15:02.811Z",
-      "finishedAt": "2026-12-22T09:15:22.310Z",
+      "startedAt": "2026-12-22T09:52:43.139Z",
+      "finishedAt": "2026-12-22T09:53:01.179Z",
       "recordCount": 78,
       "health": {
         "state": "healthy",
@@ -250,8 +247,8 @@
         "zepp-detail-html"
       ],
       "status": "ok",
-      "startedAt": "2026-12-22T09:15:02.811Z",
-      "finishedAt": "2026-12-22T09:15:20.483Z",
+      "startedAt": "2026-12-22T09:52:43.139Z",
+      "finishedAt": "2026-12-22T09:52:59.267Z",
       "recordCount": 63,
       "health": {
         "state": "healthy",
@@ -286,8 +283,8 @@
         "zepp-detail-html"
       ],
       "status": "ok",
-      "startedAt": "2026-12-22T09:15:02.811Z",
-      "finishedAt": "2026-12-22T09:15:13.793Z",
+      "startedAt": "2026-12-22T09:52:43.139Z",
+      "finishedAt": "2026-12-22T09:52:53.152Z",
       "recordCount": 27,
       "health": {
         "state": "healthy",
@@ -322,8 +319,8 @@
         "zepp-detail-html"
       ],
       "status": "ok",
-      "startedAt": "2026-12-22T09:15:02.811Z",
-      "finishedAt": "2026-12-22T09:15:19.344Z",
+      "startedAt": "2026-12-22T09:52:43.139Z",
+      "finishedAt": "2026-12-22T09:52:58.407Z",
       "recordCount": 57,
       "health": {
         "state": "healthy",
@@ -358,8 +355,8 @@
         "zepp-detail-html"
       ],
       "status": "ok",
-      "startedAt": "2026-12-22T09:15:02.811Z",
-      "finishedAt": "2026-12-22T09:15:20.998Z",
+      "startedAt": "2026-12-22T09:52:43.139Z",
+      "finishedAt": "2026-12-22T09:52:59.844Z",
       "recordCount": 67,
       "health": {
         "state": "healthy",
@@ -394,8 +391,8 @@
         "zepp-detail-html"
       ],
       "status": "ok",
-      "startedAt": "2026-12-22T09:15:02.812Z",
-      "finishedAt": "2026-12-22T09:15:19.503Z",
+      "startedAt": "2026-12-22T09:52:43.139Z",
+      "finishedAt": "2026-12-22T09:52:58.433Z",
       "recordCount": 53,
       "health": {
         "state": "healthy",
@@ -428,8 +425,8 @@
         "kenshi-tour-html"
       ],
       "status": "ok",
-      "startedAt": "2026-12-22T09:15:02.812Z",
-      "finishedAt": "2026-12-22T09:15:03.801Z",
+      "startedAt": "2026-12-22T09:52:43.140Z",
+      "finishedAt": "2026-12-22T09:52:44.072Z",
       "recordCount": 14,
       "health": {
         "state": "healthy",
@@ -458,32 +455,35 @@
       "id": "sheena-ringo-official",
       "name": "椎名林檎 SR猫柳本線",
       "type": "artist_official",
-      "status": "failed",
-      "startedAt": "2026-12-22T09:15:02.812Z",
-      "finishedAt": "2026-12-22T09:15:02.830Z",
+      "parserIds": [
+        "sheena-tour-html"
+      ],
+      "status": "skipped",
+      "startedAt": "2026-12-22T09:52:43.140Z",
+      "finishedAt": "2026-12-22T09:52:43.148Z",
       "recordCount": 0,
-      "error": "HTTP 404",
+      "reason": "目标 collection window 不覆盖煩悩菩提巡演月份",
       "health": {
-        "state": "fetch_failed",
-        "actionable": true,
+        "state": "skipped",
+        "actionable": false,
         "reasons": [
-          "all_fetches_failed"
+          "skipped:目标 collection window 不覆盖煩悩菩提巡演月份"
         ],
         "expectedZero": false,
         "expectedZeroReason": null,
-        "previousState": "fetch_failed",
+        "previousState": "skipped",
         "previousRecordCount": 0,
         "comparableWindow": true,
         "recordCountRatio": null,
-        "consecutiveAnomalies": 4,
+        "consecutiveAnomalies": 0,
         "evidence": {
-          "requestCount": 1,
-          "attemptCount": 1,
+          "requestCount": 0,
+          "attemptCount": 0,
           "fetchSuccesses": 0,
-          "fetchFailures": 1,
+          "fetchFailures": 0,
           "parserSuccesses": 0,
           "parserFailures": 0,
-          "parserNotRun": 1,
+          "parserNotRun": 0,
           "parserNotRecorded": 0
         }
       }
@@ -497,8 +497,8 @@
         "k-arena-detail-html"
       ],
       "status": "ok",
-      "startedAt": "2026-12-22T09:15:02.812Z",
-      "finishedAt": "2026-12-22T09:15:05.091Z",
+      "startedAt": "2026-12-22T09:52:43.140Z",
+      "finishedAt": "2026-12-22T09:52:45.322Z",
       "recordCount": 4,
       "health": {
         "state": "healthy",
@@ -531,9 +531,9 @@
         "osaka-johall-month-html"
       ],
       "status": "ok",
-      "startedAt": "2026-12-22T09:15:02.813Z",
-      "finishedAt": "2026-12-22T09:15:04.746Z",
-      "recordCount": 31,
+      "startedAt": "2026-12-22T09:52:43.140Z",
+      "finishedAt": "2026-12-22T09:52:45.001Z",
+      "recordCount": 29,
       "health": {
         "state": "healthy",
         "actionable": false,
@@ -541,7 +541,7 @@
         "expectedZero": false,
         "expectedZeroReason": null,
         "previousState": "healthy",
-        "previousRecordCount": 31,
+        "previousRecordCount": 29,
         "comparableWindow": true,
         "recordCountRatio": 1,
         "consecutiveAnomalies": 0,
@@ -566,8 +566,8 @@
         "saitama-arena-detail-html"
       ],
       "status": "ok",
-      "startedAt": "2026-12-22T09:15:02.813Z",
-      "finishedAt": "2026-12-22T09:15:04.746Z",
+      "startedAt": "2026-12-22T09:52:43.140Z",
+      "finishedAt": "2026-12-22T09:52:45.002Z",
       "recordCount": 0,
       "health": {
         "state": "unexpected_zero",
@@ -581,7 +581,7 @@
         "previousRecordCount": 0,
         "comparableWindow": true,
         "recordCountRatio": null,
-        "consecutiveAnomalies": 4,
+        "consecutiveAnomalies": 13,
         "evidence": {
           "requestCount": 4,
           "attemptCount": 4,
@@ -603,8 +603,8 @@
         "sogo-budokan-detail-html"
       ],
       "status": "ok",
-      "startedAt": "2026-12-22T09:15:02.813Z",
-      "finishedAt": "2026-12-22T09:15:10.024Z",
+      "startedAt": "2026-12-22T09:52:43.141Z",
+      "finishedAt": "2026-12-22T09:52:49.777Z",
       "recordCount": 20,
       "health": {
         "state": "healthy",
@@ -637,29 +637,27 @@
         "tokyo-dome-schedule-html"
       ],
       "status": "ok",
-      "startedAt": "2026-12-22T09:15:02.813Z",
-      "finishedAt": "2026-12-22T09:15:03.801Z",
-      "recordCount": 0,
+      "startedAt": "2026-12-22T09:52:43.141Z",
+      "finishedAt": "2026-12-22T09:52:45.004Z",
+      "recordCount": 47,
       "health": {
-        "state": "parser_failed",
-        "actionable": true,
-        "reasons": [
-          "zero_records_and_parser_failed"
-        ],
+        "state": "healthy",
+        "actionable": false,
+        "reasons": [],
         "expectedZero": false,
         "expectedZeroReason": null,
-        "previousState": "parser_failed",
-        "previousRecordCount": 0,
+        "previousState": "healthy",
+        "previousRecordCount": 47,
         "comparableWindow": true,
-        "recordCountRatio": null,
-        "consecutiveAnomalies": 4,
+        "recordCountRatio": 1,
+        "consecutiveAnomalies": 0,
         "evidence": {
-          "requestCount": 1,
-          "attemptCount": 1,
-          "fetchSuccesses": 1,
+          "requestCount": 4,
+          "attemptCount": 4,
+          "fetchSuccesses": 4,
           "fetchFailures": 0,
-          "parserSuccesses": 0,
-          "parserFailures": 1,
+          "parserSuccesses": 4,
+          "parserFailures": 0,
           "parserNotRun": 0,
           "parserNotRecorded": 0
         }
@@ -674,29 +672,27 @@
         "ig-arena-detail-html"
       ],
       "status": "ok",
-      "startedAt": "2026-12-22T09:15:02.813Z",
-      "finishedAt": "2026-12-22T09:15:11.099Z",
+      "startedAt": "2026-12-22T09:52:43.141Z",
+      "finishedAt": "2026-12-22T09:52:50.709Z",
       "recordCount": 8,
       "health": {
-        "state": "degraded",
-        "actionable": true,
-        "reasons": [
-          "partial_parser_failure"
-        ],
+        "state": "healthy",
+        "actionable": false,
+        "reasons": [],
         "expectedZero": false,
         "expectedZeroReason": null,
-        "previousState": "degraded",
+        "previousState": "healthy",
         "previousRecordCount": 8,
         "comparableWindow": true,
         "recordCountRatio": 1,
-        "consecutiveAnomalies": 4,
+        "consecutiveAnomalies": 0,
         "evidence": {
           "requestCount": 22,
           "attemptCount": 22,
           "fetchSuccesses": 22,
           "fetchFailures": 0,
-          "parserSuccesses": 21,
-          "parserFailures": 1,
+          "parserSuccesses": 22,
+          "parserFailures": 0,
           "parserNotRun": 0,
           "parserNotRecorded": 0
         }
@@ -710,8 +706,8 @@
         "paypay-dome-year-html"
       ],
       "status": "ok",
-      "startedAt": "2026-12-22T09:15:02.814Z",
-      "finishedAt": "2026-12-22T09:15:04.155Z",
+      "startedAt": "2026-12-22T09:52:43.141Z",
+      "finishedAt": "2026-12-22T09:52:44.429Z",
       "recordCount": 2,
       "health": {
         "state": "healthy",
@@ -741,33 +737,31 @@
       "name": "マリンメッセ福岡A館 公式イベント情報",
       "type": "venue_official",
       "parserIds": [
-        "marine-messe-a-month-html"
+        "marine-messe-a-cms-json"
       ],
       "status": "ok",
-      "startedAt": "2026-12-22T09:15:02.814Z",
-      "finishedAt": "2026-12-22T09:15:04.498Z",
-      "recordCount": 0,
+      "startedAt": "2026-12-22T09:52:43.142Z",
+      "finishedAt": "2026-12-22T09:52:44.754Z",
+      "recordCount": 18,
       "health": {
-        "state": "fetch_failed",
-        "actionable": true,
-        "reasons": [
-          "zero_records_and_no_successful_fetch"
-        ],
+        "state": "healthy",
+        "actionable": false,
+        "reasons": [],
         "expectedZero": false,
         "expectedZeroReason": null,
-        "previousState": "fetch_failed",
-        "previousRecordCount": 0,
+        "previousState": "healthy",
+        "previousRecordCount": 18,
         "comparableWindow": true,
-        "recordCountRatio": null,
-        "consecutiveAnomalies": 4,
+        "recordCountRatio": 1,
+        "consecutiveAnomalies": 0,
         "evidence": {
-          "requestCount": 4,
-          "attemptCount": 4,
-          "fetchSuccesses": 0,
-          "fetchFailures": 4,
-          "parserSuccesses": 0,
+          "requestCount": 3,
+          "attemptCount": 3,
+          "fetchSuccesses": 3,
+          "fetchFailures": 0,
+          "parserSuccesses": 3,
           "parserFailures": 0,
-          "parserNotRun": 4,
+          "parserNotRun": 0,
           "parserNotRecorded": 0
         }
       }
@@ -780,8 +774,8 @@
         "vantelin-dome-event-calendar-html"
       ],
       "status": "ok",
-      "startedAt": "2026-12-22T09:15:02.814Z",
-      "finishedAt": "2026-12-22T09:15:03.803Z",
+      "startedAt": "2026-12-22T09:52:43.142Z",
+      "finishedAt": "2026-12-22T09:52:44.074Z",
       "recordCount": 16,
       "health": {
         "state": "healthy",
@@ -814,8 +808,8 @@
         "kyocera-dome-month-html"
       ],
       "status": "ok",
-      "startedAt": "2026-12-22T09:15:02.814Z",
-      "finishedAt": "2026-12-22T09:15:04.746Z",
+      "startedAt": "2026-12-22T09:52:43.142Z",
+      "finishedAt": "2026-12-22T09:52:45.002Z",
       "recordCount": 37,
       "health": {
         "state": "healthy",
@@ -848,8 +842,8 @@
         "ariake-arena-event-html"
       ],
       "status": "ok",
-      "startedAt": "2026-12-22T09:15:02.814Z",
-      "finishedAt": "2026-12-22T09:15:03.804Z",
+      "startedAt": "2026-12-22T09:52:43.142Z",
+      "finishedAt": "2026-12-22T09:52:44.075Z",
       "recordCount": 7,
       "health": {
         "state": "healthy",
@@ -883,29 +877,27 @@
         "tokyo-garden-theater-detail-html"
       ],
       "status": "ok",
-      "startedAt": "2026-12-22T09:15:02.814Z",
-      "finishedAt": "2026-12-22T09:15:14.054Z",
-      "recordCount": 0,
+      "startedAt": "2026-12-22T09:52:43.142Z",
+      "finishedAt": "2026-12-22T09:52:53.377Z",
+      "recordCount": 26,
       "health": {
-        "state": "unexpected_zero",
-        "actionable": true,
-        "reasons": [
-          "successful_source_returned_zero_records"
-        ],
+        "state": "healthy",
+        "actionable": false,
+        "reasons": [],
         "expectedZero": false,
         "expectedZeroReason": null,
-        "previousState": "unexpected_zero",
-        "previousRecordCount": 0,
+        "previousState": "healthy",
+        "previousRecordCount": 26,
         "comparableWindow": true,
-        "recordCountRatio": null,
-        "consecutiveAnomalies": 4,
+        "recordCountRatio": 1,
+        "consecutiveAnomalies": 0,
         "evidence": {
           "requestCount": 31,
           "attemptCount": 31,
           "fetchSuccesses": 31,
           "fetchFailures": 0,
-          "parserSuccesses": 4,
-          "parserFailures": 27,
+          "parserSuccesses": 31,
+          "parserFailures": 0,
           "parserNotRun": 0,
           "parserNotRecorded": 0
         }
@@ -919,8 +911,8 @@
         "kuroko-kun-hall-concert-html"
       ],
       "status": "ok",
-      "startedAt": "2026-12-22T09:15:02.815Z",
-      "finishedAt": "2026-12-22T09:15:03.805Z",
+      "startedAt": "2026-12-22T09:52:43.143Z",
+      "finishedAt": "2026-12-22T09:52:44.078Z",
       "recordCount": 36,
       "health": {
         "state": "healthy",
@@ -953,8 +945,8 @@
         "premist-dome-event-list-html"
       ],
       "status": "ok",
-      "startedAt": "2026-12-22T09:15:02.815Z",
-      "finishedAt": "2026-12-22T09:15:03.806Z",
+      "startedAt": "2026-12-22T09:52:43.143Z",
+      "finishedAt": "2026-12-22T09:52:44.079Z",
       "recordCount": 12,
       "health": {
         "state": "healthy",
@@ -987,8 +979,8 @@
         "xebio-arena-sendai-program-html"
       ],
       "status": "ok",
-      "startedAt": "2026-12-22T09:15:02.815Z",
-      "finishedAt": "2026-12-22T09:15:03.807Z",
+      "startedAt": "2026-12-22T09:52:43.143Z",
+      "finishedAt": "2026-12-22T09:52:44.079Z",
       "recordCount": 15,
       "health": {
         "state": "healthy",
@@ -1021,8 +1013,8 @@
         "world-memorial-hall-month-html"
       ],
       "status": "ok",
-      "startedAt": "2026-12-22T09:15:02.815Z",
-      "finishedAt": "2026-12-22T09:15:04.746Z",
+      "startedAt": "2026-12-22T09:52:43.144Z",
+      "finishedAt": "2026-12-22T09:52:45.003Z",
       "recordCount": 18,
       "health": {
         "state": "healthy",
@@ -1056,29 +1048,27 @@
         "anabuki-arena-detail-html"
       ],
       "status": "ok",
-      "startedAt": "2026-12-22T09:15:02.815Z",
-      "finishedAt": "2026-12-22T09:15:04.156Z",
-      "recordCount": 0,
+      "startedAt": "2026-12-22T09:52:43.144Z",
+      "finishedAt": "2026-12-22T09:52:44.431Z",
+      "recordCount": 2,
       "health": {
-        "state": "unexpected_zero",
-        "actionable": true,
-        "reasons": [
-          "successful_source_returned_zero_records"
-        ],
+        "state": "healthy",
+        "actionable": false,
+        "reasons": [],
         "expectedZero": false,
         "expectedZeroReason": null,
-        "previousState": "unexpected_zero",
-        "previousRecordCount": 0,
+        "previousState": "healthy",
+        "previousRecordCount": 2,
         "comparableWindow": true,
-        "recordCountRatio": null,
-        "consecutiveAnomalies": 4,
+        "recordCountRatio": 1,
+        "consecutiveAnomalies": 0,
         "evidence": {
           "requestCount": 2,
           "attemptCount": 2,
           "fetchSuccesses": 2,
           "fetchFailures": 0,
-          "parserSuccesses": 1,
-          "parserFailures": 1,
+          "parserSuccesses": 2,
+          "parserFailures": 0,
           "parserNotRun": 0,
           "parserNotRecorded": 0
         }
@@ -1093,29 +1083,27 @@
         "sundome-fukui-detail-html"
       ],
       "status": "ok",
-      "startedAt": "2026-12-22T09:15:02.816Z",
-      "finishedAt": "2026-12-22T09:15:04.759Z",
+      "startedAt": "2026-12-22T09:52:43.144Z",
+      "finishedAt": "2026-12-22T09:52:44.754Z",
       "recordCount": 6,
       "health": {
-        "state": "degraded",
-        "actionable": true,
-        "reasons": [
-          "partial_parser_failure"
-        ],
+        "state": "healthy",
+        "actionable": false,
+        "reasons": [],
         "expectedZero": false,
         "expectedZeroReason": null,
-        "previousState": "degraded",
+        "previousState": "healthy",
         "previousRecordCount": 6,
         "comparableWindow": true,
         "recordCountRatio": 1,
-        "consecutiveAnomalies": 4,
+        "consecutiveAnomalies": 0,
         "evidence": {
-          "requestCount": 4,
-          "attemptCount": 4,
-          "fetchSuccesses": 4,
+          "requestCount": 3,
+          "attemptCount": 3,
+          "fetchSuccesses": 3,
           "fetchFailures": 0,
           "parserSuccesses": 3,
-          "parserFailures": 1,
+          "parserFailures": 0,
           "parserNotRun": 0,
           "parserNotRecorded": 0
         }
@@ -1130,8 +1118,8 @@
         "big-hat-event-detail-html"
       ],
       "status": "ok",
-      "startedAt": "2026-12-22T09:15:02.816Z",
-      "finishedAt": "2026-12-22T09:15:04.495Z",
+      "startedAt": "2026-12-22T09:52:43.144Z",
+      "finishedAt": "2026-12-22T09:52:44.754Z",
       "recordCount": 4,
       "health": {
         "state": "healthy",
@@ -1164,8 +1152,8 @@
         "glay-live-html"
       ],
       "status": "ok",
-      "startedAt": "2026-12-22T09:15:02.816Z",
-      "finishedAt": "2026-12-22T09:15:03.810Z",
+      "startedAt": "2026-12-22T09:52:43.144Z",
+      "finishedAt": "2026-12-22T09:52:44.081Z",
       "recordCount": 16,
       "health": {
         "state": "healthy",
@@ -1198,8 +1186,8 @@
         "super-beaver-arena-tour-html"
       ],
       "status": "ok",
-      "startedAt": "2026-12-22T09:15:02.816Z",
-      "finishedAt": "2026-12-22T09:15:03.812Z",
+      "startedAt": "2026-12-22T09:52:43.145Z",
+      "finishedAt": "2026-12-22T09:52:44.082Z",
       "recordCount": 12,
       "health": {
         "state": "healthy",
@@ -1229,31 +1217,30 @@
       "name": "Mr.Children Tour 2026 公式特設サイト",
       "type": "artist_official",
       "parserIds": [
-        "mrchildren-tour-2026-html"
+        "mrchildren-tour-2026-html",
+        "mrchildren-tour-2026-json"
       ],
       "status": "ok",
-      "startedAt": "2026-12-22T09:15:02.816Z",
-      "finishedAt": "2026-12-22T09:15:03.810Z",
-      "recordCount": 0,
+      "startedAt": "2026-12-22T09:52:43.145Z",
+      "finishedAt": "2026-12-22T09:52:44.432Z",
+      "recordCount": 2,
       "health": {
-        "state": "unexpected_zero",
-        "actionable": true,
-        "reasons": [
-          "successful_source_returned_zero_records"
-        ],
+        "state": "healthy",
+        "actionable": false,
+        "reasons": [],
         "expectedZero": false,
         "expectedZeroReason": null,
-        "previousState": "unexpected_zero",
-        "previousRecordCount": 0,
+        "previousState": "healthy",
+        "previousRecordCount": 2,
         "comparableWindow": true,
-        "recordCountRatio": null,
-        "consecutiveAnomalies": 4,
+        "recordCountRatio": 1,
+        "consecutiveAnomalies": 0,
         "evidence": {
-          "requestCount": 1,
-          "attemptCount": 1,
-          "fetchSuccesses": 1,
+          "requestCount": 2,
+          "attemptCount": 2,
+          "fetchSuccesses": 2,
           "fetchFailures": 0,
-          "parserSuccesses": 1,
+          "parserSuccesses": 2,
           "parserFailures": 0,
           "parserNotRun": 0,
           "parserNotRecorded": 0
@@ -1268,8 +1255,8 @@
         "bump-ratio-clavis-html"
       ],
       "status": "ok",
-      "startedAt": "2026-12-22T09:15:02.816Z",
-      "finishedAt": "2026-12-22T09:15:03.811Z",
+      "startedAt": "2026-12-22T09:52:43.145Z",
+      "finishedAt": "2026-12-22T09:52:44.083Z",
       "recordCount": 11,
       "health": {
         "state": "healthy",
@@ -1302,29 +1289,27 @@
         "aimyon-cosmic-tour-html"
       ],
       "status": "ok",
-      "startedAt": "2026-12-22T09:15:02.817Z",
-      "finishedAt": "2026-12-22T09:15:03.812Z",
-      "recordCount": 0,
+      "startedAt": "2026-12-22T09:52:43.145Z",
+      "finishedAt": "2026-12-22T09:52:44.082Z",
+      "recordCount": 11,
       "health": {
-        "state": "parser_failed",
-        "actionable": true,
-        "reasons": [
-          "zero_records_and_parser_failed"
-        ],
+        "state": "healthy",
+        "actionable": false,
+        "reasons": [],
         "expectedZero": false,
         "expectedZeroReason": null,
-        "previousState": "parser_failed",
-        "previousRecordCount": 0,
+        "previousState": "healthy",
+        "previousRecordCount": 11,
         "comparableWindow": true,
-        "recordCountRatio": null,
-        "consecutiveAnomalies": 4,
+        "recordCountRatio": 1,
+        "consecutiveAnomalies": 0,
         "evidence": {
           "requestCount": 1,
           "attemptCount": 1,
           "fetchSuccesses": 1,
           "fetchFailures": 0,
-          "parserSuccesses": 0,
-          "parserFailures": 1,
+          "parserSuccesses": 1,
+          "parserFailures": 0,
           "parserNotRun": 0,
           "parserNotRecorded": 0
         }
@@ -1338,8 +1323,8 @@
         "generations-parallel-quest-html"
       ],
       "status": "ok",
-      "startedAt": "2026-12-22T09:15:02.817Z",
-      "finishedAt": "2026-12-22T09:15:03.812Z",
+      "startedAt": "2026-12-22T09:52:43.145Z",
+      "finishedAt": "2026-12-22T09:52:44.083Z",
       "recordCount": 5,
       "health": {
         "state": "healthy",
@@ -1368,32 +1353,35 @@
       "id": "fantastics-sunflower-official",
       "name": "FANTASTICS LIVE TOUR 2026 SUNFLOWER 公式",
       "type": "artist_official",
-      "status": "failed",
-      "startedAt": "2026-12-22T09:15:02.817Z",
-      "finishedAt": "2026-12-22T09:15:02.831Z",
+      "parserIds": [
+        "fantastics-sunflower-html"
+      ],
+      "status": "skipped",
+      "startedAt": "2026-12-22T09:52:43.145Z",
+      "finishedAt": "2026-12-22T09:52:43.148Z",
       "recordCount": 0,
-      "error": "HTTP 404",
+      "reason": "目标 collection window 不覆盖 SUNFLOWER 巡演月份",
       "health": {
-        "state": "fetch_failed",
-        "actionable": true,
+        "state": "skipped",
+        "actionable": false,
         "reasons": [
-          "all_fetches_failed"
+          "skipped:目标 collection window 不覆盖 SUNFLOWER 巡演月份"
         ],
         "expectedZero": false,
         "expectedZeroReason": null,
-        "previousState": "fetch_failed",
+        "previousState": "skipped",
         "previousRecordCount": 0,
         "comparableWindow": true,
         "recordCountRatio": null,
-        "consecutiveAnomalies": 4,
+        "consecutiveAnomalies": 0,
         "evidence": {
-          "requestCount": 1,
-          "attemptCount": 1,
+          "requestCount": 0,
+          "attemptCount": 0,
           "fetchSuccesses": 0,
-          "fetchFailures": 1,
+          "fetchFailures": 0,
           "parserSuccesses": 0,
           "parserFailures": 0,
-          "parserNotRun": 1,
+          "parserNotRun": 0,
           "parserNotRecorded": 0
         }
       }
@@ -1406,8 +1394,8 @@
         "ini-city-of-lights-html"
       ],
       "status": "skipped",
-      "startedAt": "2026-12-22T09:15:02.817Z",
-      "finishedAt": "2026-12-22T09:15:03.812Z",
+      "startedAt": "2026-12-22T09:52:43.146Z",
+      "finishedAt": "2026-12-22T09:52:44.083Z",
       "recordCount": 0,
       "reason": "目标 collection window 与官方 tour 月份不重叠: 2026-09, 2026-11",
       "health": {
@@ -1443,8 +1431,8 @@
         "vaundy-horo-japan-html"
       ],
       "status": "skipped",
-      "startedAt": "2026-12-22T09:15:02.817Z",
-      "finishedAt": "2026-12-22T09:15:03.813Z",
+      "startedAt": "2026-12-22T09:52:43.146Z",
+      "finishedAt": "2026-12-22T09:52:44.084Z",
       "recordCount": 0,
       "reason": "目标 collection window 与日本公演月份不重叠: 2026-09, 2026-10",
       "health": {
@@ -1480,8 +1468,8 @@
         "sixtones-mile-stadium-html"
       ],
       "status": "skipped",
-      "startedAt": "2026-12-22T09:15:02.817Z",
-      "finishedAt": "2026-12-22T09:15:03.814Z",
+      "startedAt": "2026-12-22T09:52:43.146Z",
+      "finishedAt": "2026-12-22T09:52:44.084Z",
       "recordCount": 0,
       "reason": "目标 collection window 与 MILE 公演月份不重叠: 2026-09, 2026-11",
       "health": {
@@ -1517,8 +1505,8 @@
         "snowman-all-suite-html"
       ],
       "status": "ok",
-      "startedAt": "2026-12-22T09:15:02.817Z",
-      "finishedAt": "2026-12-22T09:15:03.814Z",
+      "startedAt": "2026-12-22T09:52:43.146Z",
+      "finishedAt": "2026-12-22T09:52:44.084Z",
       "recordCount": 11,
       "health": {
         "state": "healthy",
@@ -1551,8 +1539,8 @@
         "news-kmk-html"
       ],
       "status": "skipped",
-      "startedAt": "2026-12-22T09:15:02.817Z",
-      "finishedAt": "2026-12-22T09:15:03.814Z",
+      "startedAt": "2026-12-22T09:52:43.146Z",
+      "finishedAt": "2026-12-22T09:52:44.084Z",
       "recordCount": 0,
       "reason": "目标 collection window 与 KMK 公演月份不重叠: 2026-08, 2026-09, 2026-10",
       "health": {
@@ -1588,8 +1576,8 @@
         "abcz-way-of-love-html"
       ],
       "status": "skipped",
-      "startedAt": "2026-12-22T09:15:02.818Z",
-      "finishedAt": "2026-12-22T09:15:03.814Z",
+      "startedAt": "2026-12-22T09:52:43.146Z",
+      "finishedAt": "2026-12-22T09:52:44.084Z",
       "recordCount": 0,
       "reason": "目标 collection window 与 A.B.C-Z tour 月份不重叠: 2026-10, 2026-11",
       "health": {
@@ -1625,8 +1613,8 @@
         "naniwa-nd5-html"
       ],
       "status": "skipped",
-      "startedAt": "2026-12-22T09:15:02.818Z",
-      "finishedAt": "2026-12-22T09:15:03.814Z",
+      "startedAt": "2026-12-22T09:52:43.147Z",
+      "finishedAt": "2026-12-22T09:52:44.084Z",
       "recordCount": 0,
       "reason": "目标 collection window 与 なにわ男子 ND5 tour 月份不重叠: 2026-07, 2026-08, 2026-09, 2026-10",
       "health": {
@@ -1662,8 +1650,8 @@
         "takuya-checkpoint-html"
       ],
       "status": "skipped",
-      "startedAt": "2026-12-22T09:15:02.818Z",
-      "finishedAt": "2026-12-22T09:15:03.814Z",
+      "startedAt": "2026-12-22T09:52:43.147Z",
+      "finishedAt": "2026-12-22T09:52:44.084Z",
       "recordCount": 0,
       "reason": "目标 collection window 与 Checkpoint 日本公演月份不重叠: 2026-09, 2026-10, 2026-11",
       "health": {
@@ -1699,8 +1687,8 @@
         "kamiyama-input-output-html"
       ],
       "status": "skipped",
-      "startedAt": "2026-12-22T09:15:02.818Z",
-      "finishedAt": "2026-12-22T09:15:03.814Z",
+      "startedAt": "2026-12-22T09:52:43.147Z",
+      "finishedAt": "2026-12-22T09:52:44.084Z",
       "recordCount": 0,
       "reason": "目标 collection window 与 INPUT⇄OUTPUT tour 月份不重叠: 2026-09, 2026-10",
       "health": {
@@ -1736,8 +1724,8 @@
         "kismyft2-fanis-september-html"
       ],
       "status": "skipped",
-      "startedAt": "2026-12-22T09:15:02.818Z",
-      "finishedAt": "2026-12-22T09:15:03.814Z",
+      "startedAt": "2026-12-22T09:52:43.147Z",
+      "finishedAt": "2026-12-22T09:52:44.084Z",
       "recordCount": 0,
       "reason": "目标 collection window 与 fan IS 9 月最终段不重叠: 2026-09",
       "health": {
@@ -1773,8 +1761,8 @@
         "rock-for-you-html"
       ],
       "status": "skipped",
-      "startedAt": "2026-12-22T09:15:02.818Z",
-      "finishedAt": "2026-12-22T09:15:03.814Z",
+      "startedAt": "2026-12-22T09:52:43.147Z",
+      "finishedAt": "2026-12-22T09:52:44.084Z",
       "recordCount": 0,
       "reason": "目标 collection window 与 ROCK FOR YOU 剩余段不重叠: 2026-09, 2026-10",
       "health": {
@@ -1810,8 +1798,8 @@
         "milk-shakariki-html"
       ],
       "status": "ok",
-      "startedAt": "2026-12-22T09:15:02.818Z",
-      "finishedAt": "2026-12-22T09:15:03.815Z",
+      "startedAt": "2026-12-22T09:52:43.147Z",
+      "finishedAt": "2026-12-22T09:52:44.084Z",
       "recordCount": 10,
       "health": {
         "state": "healthy",
@@ -1848,14 +1836,11 @@
   },
   "sourceHealthSummary": {
     "total": 51,
-    "actionable": 12,
+    "actionable": 1,
     "stateCounts": {
-      "skipped": 11,
-      "degraded": 3,
-      "healthy": 28,
-      "fetch_failed": 3,
-      "unexpected_zero": 4,
-      "parser_failed": 2
+      "skipped": 13,
+      "healthy": 37,
+      "unexpected_zero": 1
     }
   }
 }
