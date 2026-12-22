@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "verifiedAt": "2026-07-30T05:28:09.697Z",
+  "verifiedAt": "2026-12-22T09:14:59.488Z",
   "events": [
     {
       "id": "evt_00ef2fe67e2e4ff40146d4c1",
@@ -116,6 +116,24 @@
       "batchHash": "083be515749b78dc179f939a0283f32ad5cebaec3ec0d4fdd661497db716e454"
     },
     {
+      "id": "evt_024aecb2ba32424f6f609323",
+      "fields": {
+        "title": "73ff707a286051c7476f75abcef8e258f2accd59eba5ed5dfe60096e7cca315f",
+        "artist": "4bf5cbc42a51547a40c4c374cb1354446f92561ac7ed1bc620c5d502bf4381d1",
+        "venue": "840ffa86768a0710aeca2a5687ca6ca622d33c0776b5326b51d2315332582a8e",
+        "eventDate": "870f9b72caffbf97161d279e9c98a24552b0fb2d7a04b0996db3aa99359e1e97",
+        "openTime": "1511fefc275a9669355a74c236b0d52b422f4a5f1ca0b7899d58c69152c0e615",
+        "startTime": "114965218bfbbb1ceae7456be1f53b5e3584dfc35468067823a8db0a4ae86f22",
+        "ticketTypes": "7a973b680836700388b6bb694bc553dc6d374bfca918e5f4b10a5a45f7f092d0",
+        "prices": "98e71a706886b3a9e48a79b21e1fcf55993b6bd74501839e35a1213f1bc22cc7",
+        "additionalFees": "bf7081cfe8c186ede314f319022483f13978ddd9254368a53f65582cb41ef444",
+        "eligibility": "65b6ae2a7e56e241b02852ee5f77f962786225bae98d3008fed95cfabfcd2331"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
       "id": "evt_0272c20ef5381149086b39f2",
       "fields": {
         "title": "4c6d54c2cb9f8ed4119e0163db15029230c30b912614dfc811b5ec2e049695db",
@@ -167,6 +185,23 @@
       "verifiedAt": "2026-07-30T05:28:09.697Z",
       "reviewer": "codex-p1-full-candidate-evidence-audit-2026-07-30",
       "batchHash": "083be515749b78dc179f939a0283f32ad5cebaec3ec0d4fdd661497db716e454"
+    },
+    {
+      "id": "evt_03bd8c4eea48dafb7294e7a5",
+      "fields": {
+        "title": "f73731adb2a0af7f149a3dcfb2c7a17e0a5eba4c5af4a54de6829488aa169855",
+        "artist": "56d096c9fae1ae9ed567a1deff85734a8a6ac04b0f6c0ab3a028676835e72287",
+        "venue": "71ea349a5d5c2d30e2e57d7a7204010080444018e933733059441e47e8b051af",
+        "eventDate": "e51e670d03110bb57faa0fdd5e1068a719a9848744ec6a30421ad9c74d0a7e22",
+        "openTime": "b10dd1c5e210cb610a274d88ee29763506222d6e5fb2de48013d9731e8cf710b",
+        "startTime": "7c70cfbb0049401dd3f0800793cc688ffbdc354a6e8501ef3cc4c124c94a1320",
+        "ticketTypes": "0a83cbb4420af2c99ebfa17f00cb5124847bcea05d2f1f25fd61e47ffbba8b55",
+        "prices": "0268a89e4d2d31c306ffe3c55447f2ff57368bac226dfd1e8ebfdb4c08a4f7d8",
+        "additionalFees": "f6f321387272c156f9dcd8e0cc8a5b389be33c355a8c1b25b581b31783482397"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
     },
     {
       "id": "evt_0471dfaa61d74405294d9f7c",
@@ -263,6 +298,38 @@
       "batchHash": "083be515749b78dc179f939a0283f32ad5cebaec3ec0d4fdd661497db716e454"
     },
     {
+      "id": "evt_060b845b44fdb1b5b08ea785",
+      "fields": {
+        "title": "2f365346e7420e08de48d0798fbe46469d80be3f462c624650066b61dfa169e7",
+        "artist": "b6b0dcdcb3a15326af553cf96f693c96907d8c9e81116be80b8ec8f6b0cc5afd",
+        "venue": "54ac369e3d68e51acdb2b1e5da56121208f316c433f35ef4c080b006232f2edd",
+        "eventDate": "945c45c2a1393cda830f2b321271f3538594bc670d39d993ade054ec4280b17e",
+        "openTime": "1d85eb459ab380a28a2f3b3fa39dd71568ecba9a58041124b780176c43bc9b7b",
+        "startTime": "0da3c14239cd73ae562f4d06588dc9668bc9676a14381bf89c483da14b392131",
+        "ticketTypes": "3a62917dabc31df75fe965dbdc35c340f6dceb49c40c3e53b236f070c9606bc3",
+        "prices": "cd71b20c80fb65f9a769543194bea99f2dcc11967f1ad3493df43849cba8655a",
+        "additionalFees": "8687b7398810acc260264b2257b52fc5c4598938d8556cccd6445036de7b5a7e",
+        "purchaseUrls": "3ae480a864a00ade33729b3a95bfb212e4500434ba37d399cf7ee44e2602f3b1"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
+      "id": "evt_0677cbb915b7f899f1c13cb7",
+      "fields": {
+        "title": "64f77e7d067cda7085fac48c2a0ee2efabcef4b5bf116d0e516910af0685299b",
+        "artist": "62cfabe1d67fb1ae19f1ac97baca6a5430683a44a3202120283b635242a869d4",
+        "venue": "bc32e8254cf280eb6a515356a8b714976dca99e1b0c5dce45a7fef5581e42279",
+        "eventDate": "7cb52063a243f9c748f9c30fdfe93d905500423a3fbb6de43e746e29af60fd1c",
+        "openTime": "d13550f1b04ac84f8dcd4c88bd1c1956aa366cc66163a9cbe04c236ffad23fb2",
+        "startTime": "9d328668832510f84add603091c8501d3a8a52a18bc19edb9bb5221577520970"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
       "id": "evt_072f8f3561e93c72d5c2aebd",
       "fields": {
         "title": "bafab5101446115663e1bd2ac196a562924e9a75fa330e195b96cd4581c6244a",
@@ -303,6 +370,23 @@
       "batchHash": "59f378c5c66e9ad480df9566e86278deb9a9d014025ae12bbe57b6012db9977e"
     },
     {
+      "id": "evt_086fb7ce05f4ef89098ad082",
+      "fields": {
+        "title": "ea5afe291fe8827f8845e893f895d1546bdeb40e35b0cb6aeb6e928800118d13",
+        "artist": "3db36cc24fa530a66d5167c9157e2e874f5b28c3d65a6f69f5838a91b1a16fef",
+        "venue": "fcd448bebbff0b73a4e58b9daf656771e79cefc1cbf1e8029911f2d5795aee14",
+        "eventDate": "73ea50fba9dfc32abdb2478f5a916c38e6d612feba61466562924cddbb1f1540",
+        "openTime": "bc15313306d02cc0f5f8c899acf092a3b31abf9c33cedcc27cae6a5aa1ab466d",
+        "startTime": "d767c4115f81d3e082ce9aa7f86ecb36fdfdb5857aadb3da6aed7016459d5ee9",
+        "ticketTypes": "30152c0acb58cc5222dc102f41e592f03d79f1790a815a79a4d39382cfaf14c5",
+        "prices": "f5ddaca76757b890ec71d42d6b5551fae02732a4b9a12a9383c998d205867eb2",
+        "additionalFees": "79207bab767790a4f5976cb4a26047a3a456fc0bd3693e9c7f2270fbc2ece8ed"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
       "id": "evt_088ceba786ef67aa81c7aeb5",
       "fields": {
         "title": "13861ceef8b1cc923aea0328268f85c1aa479431b7e2b1f7593b677e7df0c7c0",
@@ -335,6 +419,23 @@
       "verifiedAt": "2026-07-30T05:28:09.697Z",
       "reviewer": "codex-p1-full-candidate-evidence-audit-2026-07-30",
       "batchHash": "083be515749b78dc179f939a0283f32ad5cebaec3ec0d4fdd661497db716e454"
+    },
+    {
+      "id": "evt_08f4feccc2ee4804f1cefca4",
+      "fields": {
+        "title": "ee183816bc62ebe91e75d227faf5fbdeea263d18de252c744e74bb88c1f9496f",
+        "artist": "39a1de34cb5e876ee2678383d2859aefbb7faf4cb3b48780a3f7c58fedf659a4",
+        "venue": "56f65a821a31af7d7214319dddc78833bfee939c00954d787b1cf90a23d4882f",
+        "eventDate": "cd2829ddbf6fb3a85885bd0b0ed1a8084d64272785753992fa90fa32c754ce76",
+        "openTime": "5c653fbf4e30316809072dc541962dd7f303b7fc25dd6516f2a8a9671dd46c13",
+        "startTime": "5be27107730ab77077b8f6e732f7b9c583d068c4e07739447265c45f04dbeb39",
+        "ticketTypes": "89b2387818eb31db1d07ad7233655cb41467d38b69d426cd9a1705ba4779d694",
+        "prices": "1c97f40d01fc670b5c835b29773424a52a3fe4c6c9c1ad073d301775704e2985",
+        "additionalFees": "e0208dd10aab62a182094ee947368585fb2a0b7727f6b7a3080bfc1160aaef51"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
     },
     {
       "id": "evt_09318a061eb5c5cd9a14ccde",
@@ -389,6 +490,23 @@
       },
       "reviewer": "codex-p0-raw-evidence-audit-2026-07-30",
       "batchHash": "59f378c5c66e9ad480df9566e86278deb9a9d014025ae12bbe57b6012db9977e"
+    },
+    {
+      "id": "evt_099cab8c1726b318f948d1bc",
+      "fields": {
+        "title": "a8810fd403be817ada66bebbfad34acca0053f90f4791506b405886b1dc91a85",
+        "artist": "a2e8f20e05bfc5856faf81d6d0e426e30ae59e6e26482a70e39413031638c38e",
+        "venue": "7f46ddb533fea9d31bcec3e7d079a37ada96876ac083ab6bfcd58fefcb3af8d0",
+        "eventDate": "7333038a4df934f6f66315e606271c3d1bcf643b1b80592ecca86de039a5d10c",
+        "openTime": "aff1af095e2e783743d15294c57d80de21092baa3c5d6ed8ecdd2467e9893baf",
+        "startTime": "b087d149ea4d5c26cd38e4ce2c6eb0c4955e2ab7191aa57e5cd35e032e36e435",
+        "ticketTypes": "e174cc3fc9537d7758c137ee399574b61e0d68ce99508f17b91592ff8b5e1257",
+        "prices": "b77a1bcfdaea9685ea834c6d9753887b352df710824b213c2ffbef7467a104be",
+        "additionalFees": "37de23dfed26611ce84029af06b0438e068b72321911e03d6f40d8b2850d023e"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
     },
     {
       "id": "evt_0a10062ea80d8f3c59c68149",
@@ -466,6 +584,24 @@
       "batchHash": "083be515749b78dc179f939a0283f32ad5cebaec3ec0d4fdd661497db716e454"
     },
     {
+      "id": "evt_0c35d4ac8b0d67ed4df8fdc8",
+      "fields": {
+        "title": "7da5a4cc35265aeee1779c5cdd469e4d8a0022ac99395e8ea4f9c28e2f3adeee",
+        "artist": "1b47dcaac25927c173f8bff830e65e5892ef454c3d8dc7b8ce438423ab62ba9d",
+        "venue": "b495327dbbf08fac9219d97c036c9be7773b9190fda677ff89c25aa155ceed5e",
+        "eventDate": "6684a23f9e2bab7f1e77268625ee543dedeea9db7c9d419f4e9ae24660b84126",
+        "openTime": "e2f175ae19e1ee009c133594307be1bdffb74f1009009ad97aebb0cbd5284452",
+        "startTime": "c94d407f616ec460d3aa374811338995c474bfcd72515df55b2ec27a0e94a672",
+        "ticketTypes": "d70ffb1c4ed502d30c57dfdf441e9454fd92c148788b21aa13442ea08fc5f5d3",
+        "prices": "560cb98a7cdfa7a96b4071dc430a345049e17466253b5e06ba014608ba6c7857",
+        "additionalFees": "f8ede17d04b2df357940b6f52737d67f21f60a693d7d77b35bea8d93397f8fb4",
+        "eligibility": "af7e83e4d126cb8f413650fcb631a046749ed8c7a5381bcab27f5dacc0132c5b"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
       "id": "evt_0c4583fde89d3bd5abc34390",
       "fields": {
         "title": "a63cee96a10c7fda4999dd3ab2c2f66a36e21cc6f6e6e341e3d6f4bf9502f618",
@@ -519,6 +655,22 @@
       "verifiedAt": "2026-07-30T05:28:09.697Z",
       "reviewer": "codex-p1-full-candidate-evidence-audit-2026-07-30",
       "batchHash": "083be515749b78dc179f939a0283f32ad5cebaec3ec0d4fdd661497db716e454"
+    },
+    {
+      "id": "evt_0e138b7bb6ea17d99ac09b28",
+      "fields": {
+        "title": "19d778457935a5ba809eea0f9f3ad4825009898c0ad0e758a93a8d0417ee02aa",
+        "artist": "cf02782ef69a1b87a70331147916c2b296d5ed5f51f991ce7386bbf76c10708c",
+        "venue": "8681f0c6a011899a3aca6269b03d96aafd81852e877e67c106f8f35a5efb9af8",
+        "eventDate": "553af8dd86f8ff93c60b36569b04f4bbf4c78aadb00ba200f5d2580db727f929",
+        "openTime": "03cd61bea2d8d9c272d174147a56d8e56d374bc79c83152d1197605b51d0fc2e",
+        "startTime": "9eaff50d445db5d907ced16084c591220ca254ae1e907a77303d8500422f24b3",
+        "ticketTypes": "d6ac6403d21f19522dcc9afd2bb08af3dc02bbd96bef660191a55b39157c08ea",
+        "prices": "4a8f70f7d71be9c724293d3ab2af33d9655eb61b2509adcb9bc8d9d1a46fc2a9"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
     },
     {
       "id": "evt_0e90bcbee79b2ae0ea4bb20f",
@@ -585,6 +737,20 @@
       },
       "reviewer": "codex-p0-raw-evidence-audit-2026-07-30",
       "batchHash": "59f378c5c66e9ad480df9566e86278deb9a9d014025ae12bbe57b6012db9977e"
+    },
+    {
+      "id": "evt_0ec807df5cb1055508c5a4c2",
+      "fields": {
+        "title": "1b9c858c38963ffa599c313c74fbc397b54a0baeaf1f4b0833d2b1e6fbc47b1f",
+        "artist": "746cf33603f08a6797e04bb2eb961902b730f3d530b1d68d9ba6859318520b2e",
+        "venue": "aebdc83e06e6e0491c7cb5379327b87f0bc44f37a33617de19d3d94a2f34c451",
+        "eventDate": "d1d7e8807b2786d520799418404380d85a59cc3893209296171838a51a995917",
+        "openTime": "e1b217c5d42623bbfceb5306763571f16e05e761b11665c236b79700062418e4",
+        "startTime": "c9ce509413962503f703207132bb7eb58b9226d744ae5b2e37ba6e21bfcba57a"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
     },
     {
       "id": "evt_0ef377ad13f3fa1887259e57",
@@ -681,6 +847,24 @@
       "batchHash": "083be515749b78dc179f939a0283f32ad5cebaec3ec0d4fdd661497db716e454"
     },
     {
+      "id": "evt_10e56b08a8aa674cd112c2ca",
+      "fields": {
+        "title": "e28207086ae423c9c9e1b58e61a0e76820afa6e3a129e3078c215516db9ceb1a",
+        "artist": "4c93e48d277020cd3b48556dd761fad8980b823e41f98bd9e3e74b1cbf144b5d",
+        "venue": "bf21f53619be165f4da74edbb39f037c8b0e710cd91444a73c4f6546af0bb88b",
+        "eventDate": "119f7693d3c480f2754b17d11ed503011f67d2e37ca84f9371549a6778c55166",
+        "openTime": "783791a1fcd476302ee80966c42f07195f093a7442aa589d57ce4b79a55a28b6",
+        "startTime": "581d31879916ca961c17a81305c961e2b11c7cfe75c73bbf24ed10f760bd5178",
+        "ticketTypes": "891db43cec037bef09047433e36c4d187cc8e3cd89250de117b4f3c3be473b48",
+        "prices": "3d3a76c6b7e3f1573a1e0bbdd4e60c308af608aae94f12e658cac858d73dc241",
+        "additionalFees": "4496458c55b9d1d072038af356356a8e623c7ca989035b7b97cae36866ede497",
+        "purchaseUrls": "afd9852641bf6accefe51cab2ad7ec3b060c087fa7263737903a84179ae33bde"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
       "id": "evt_11be94a26b9a554b63872b42",
       "fields": {
         "title": "5db19364aaff0e3eafacd36f4c9b8b238f9f7893b71db59c8c0a89876f73202a",
@@ -749,6 +933,38 @@
       "verifiedAt": "2026-07-30T05:28:09.697Z",
       "reviewer": "codex-p1-full-candidate-evidence-audit-2026-07-30",
       "batchHash": "083be515749b78dc179f939a0283f32ad5cebaec3ec0d4fdd661497db716e454"
+    },
+    {
+      "id": "evt_137c3e143f19ea0b552fd548",
+      "fields": {
+        "title": "73d1e0872f9e84eaabc1dd91d74746086acc28e5e938b048db4170774a50e13d",
+        "artist": "e5c074848653a7fa8ccda812cee05f10a3667dcbc057bf24a2d7e0174a34b709",
+        "venue": "1c351c577b0a4ef6c8da9c8f7fb0b5bcda5ab4614295785b0ee66ffffa0e8580",
+        "eventDate": "b8f851023fcb5f22e46ed68e86e75707252ccd536291f38869d16c71a442cdeb",
+        "openTime": "8f7ef46c65fcc37818133b3e07c5eaa94ad0db03c57a75cc87014576eab03c0d",
+        "startTime": "b837f850ea4ddd46fb5f9b806a90985a66004398171022305aad7a4053d4cbd2"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
+      "id": "evt_13abea9443b475a1b102f364",
+      "fields": {
+        "title": "6050a9bb3b80ef1cfb1b103d13d2bdf8095b67b9ee8c7cca3e1f08b7c13dfe3d",
+        "artist": "7bb983a4a770817c50ee56b266c04e2924b7fe5a6609da142e35a344bfa17c51",
+        "venue": "2bbddbe46d4789e042a0c381ffcd0bb135eeb238e6a8f9a2c2f8675a994821fa",
+        "eventDate": "561373008faf47cc6a6d0432e6af3d240da1566e7cb24b7d0b548ef674b4567a",
+        "openTime": "0268b1af4f3771213dc422fef799dc6f8faa867ffc82963bb6217de462b8be85",
+        "startTime": "c72603bc39f91ec9fa29bf796de0cb592f8bd0824eb5527754e386e1f895ad25",
+        "ticketTypes": "4d1c3f945e76766bbf7231e3c5e594899a4ed675be09f8c0b5cd2f679ff70add",
+        "prices": "9824aa17369bbfdf1bfd62b30636a3f5d00b8af420c1f75b1690331ffaa47e55",
+        "additionalFees": "60c14086ed3942c1a07440b0c33866c8638e4e87e7e368ced377cd9d0e2f8913",
+        "purchaseUrls": "98c4c5117875ac40807f40f3cecc366c9d2218803d99543ed12fddbc6412988f"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
     },
     {
       "id": "evt_13b68ce333e2e7c111a90adb",
@@ -970,6 +1186,22 @@
       "batchHash": "083be515749b78dc179f939a0283f32ad5cebaec3ec0d4fdd661497db716e454"
     },
     {
+      "id": "evt_1785510da1a12b5d5aa765e6",
+      "fields": {
+        "title": "1680ccbcfeb09be13dae2b06c14873c524b7f8226c056e426de94c3426b30ab8",
+        "artist": "79ed54c5d0bc0e69afa79ce8aba3ebb476c3ce2720b0b49c1403896b62b0100e",
+        "venue": "9ab5e076d645f9a97439297a2a8064df0a0a9e91d2fdfc64d7c0eb30c0c1df51",
+        "eventDate": "91162b8c0b812c7c8698bc0f1f27ccc2222fe4a85ce69f0f0be81591b111d72b",
+        "openTime": "3121db8afa347a2fa9d8f4a1e118255ca7bd91fe7fc219093cb08f9e46d453f3",
+        "startTime": "097d0cc4e796e709b05c5ae0cc00b12c7f2cceefc0d331e1a21f05a3b84555d5",
+        "ticketTypes": "938f1b8e0191c16d543c730ff98cc012a5a9b53383f483b87aea93939eec77ff",
+        "prices": "251c4df3f9e336a4cc1c2f35e8673a25c1875af4bbeb72dda7198fe3e2a06de1"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
       "id": "evt_17b3e06f1821c2343f5ee0ca",
       "fields": {
         "title": "55071a48af4f3fdc55f6aeacd7733a84de75faf2d2cefa431b7e1095b8042690",
@@ -1008,6 +1240,20 @@
       "verifiedAt": "2026-07-30T04:50:22.065Z",
       "reviewer": "codex-p0-raw-evidence-audit-2026-07-30",
       "batchHash": "59f378c5c66e9ad480df9566e86278deb9a9d014025ae12bbe57b6012db9977e"
+    },
+    {
+      "id": "evt_190342696cefce0451a5789c",
+      "fields": {
+        "title": "73d1e0872f9e84eaabc1dd91d74746086acc28e5e938b048db4170774a50e13d",
+        "artist": "e5c074848653a7fa8ccda812cee05f10a3667dcbc057bf24a2d7e0174a34b709",
+        "venue": "bb1ec57a4f55478133402e2656bd372e254926aae44327fa9356d2109d980d77",
+        "eventDate": "848ee0d6349e7e8ba5a77eecb9254b136565e70ec2da9fcb3bdacaaafe983246",
+        "openTime": "9bed3127a98fb2def85199616f0905a8002087365852309d483d8fe8d67f29ab",
+        "startTime": "5950427de5f18e786bc29a94de45bf078762a170aa77fbf4b13e29cbc179ccd1"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
     },
     {
       "id": "evt_19e7d78f9c8bb72b1722fce6",
@@ -1081,6 +1327,18 @@
       "batchHash": "083be515749b78dc179f939a0283f32ad5cebaec3ec0d4fdd661497db716e454"
     },
     {
+      "id": "evt_1c9f7e46bcfc49c8280fcf5b",
+      "fields": {
+        "title": "e5ca3fcdaa7c11ad9a2f267772555d978d74ead34d15899b485105b4260a5fbe",
+        "artist": "9f98c65aa43a126f3e4beb7f1da25163345829c704fa051e6f72a5ff939554b5",
+        "venue": "3ab776ac30bc3541e893ea52bd025dc368a364ec7f0fc202b8f6e2dc5a0cfac3",
+        "eventDate": "22046fe3be6ffaacd833f1472de7ed1e2aaf8027d277f7651af5bc39cda6e4ff"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
       "id": "evt_1d37bb08f54a124f22ebb01c",
       "fields": {
         "title": "1659e673a3a813207b6c081da67c2ed677ce341c0c20d62d276c159c1f59b009",
@@ -1127,6 +1385,25 @@
       "verifiedAt": "2026-07-30T05:28:09.697Z",
       "reviewer": "codex-p1-full-candidate-evidence-audit-2026-07-30",
       "batchHash": "083be515749b78dc179f939a0283f32ad5cebaec3ec0d4fdd661497db716e454"
+    },
+    {
+      "id": "evt_1f0fec2f7fb6339135b9691e",
+      "fields": {
+        "title": "0987599d2682ed797d3be8fa7989b7d4f572c0ad8aade14c69b0a71a8c233646",
+        "artist": "d853c120a3189727015f7ef5fc7c81a95b773894ea19d35846df5d74b1aabdf1",
+        "venue": "65040e3f46742334ad02ca478b5c82c1efe02f0e73087a04de1abb27bde4ba38",
+        "eventDate": "06bcb2ac550ee6ffffc102dd770bc364f21ca06426d367f643540d2fe997e79f",
+        "openTime": "149cf8e1d8ecd9b6a0d73fbc35bf60fbfcca4a834ed0b2590093a3c7cc0ffaa2",
+        "startTime": "8e152a6baa23b143e0b4bf82b02f466032a1f705999ea100ea2abfd7dd2f2138",
+        "ticketTypes": "2e45488987c706089f309bc163bc371c4a077da2251a34677866bb527043584c",
+        "prices": "ede13812516a4994caf33709726bdea956eee5762c357bb3fb4ee84cbd1fd7e2",
+        "additionalFees": "390a7354a0b0a943eb993248c6a6ff5cd10479300bba39a4a05a0cfeb93eebb3",
+        "eligibility": "181099dea6b594dc75c3fa6e019c189d815945575bd49323ae2056b6955a8cd1",
+        "purchaseUrls": "6cb84f67adba785ee4f3c7759b7de13b16c12b6366ad8eb8bc5bb4e8ae8e179c"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
     },
     {
       "id": "evt_1ff1b39fe740adc5773e7257",
@@ -1193,6 +1470,38 @@
       "verifiedAt": "2026-07-30T05:28:09.697Z",
       "reviewer": "codex-p1-full-candidate-evidence-audit-2026-07-30",
       "batchHash": "083be515749b78dc179f939a0283f32ad5cebaec3ec0d4fdd661497db716e454"
+    },
+    {
+      "id": "evt_22914009e96ad4d2d137899c",
+      "fields": {
+        "title": "9e2fbcd9fb15474cc9fe57fe9948b246915c80a63066673fcd23f99b1579f8df",
+        "artist": "88ca678413883f0ea54f99911aff992037e0285c45b03b98d387bd2e75fe4a23",
+        "venue": "aebdc83e06e6e0491c7cb5379327b87f0bc44f37a33617de19d3d94a2f34c451",
+        "eventDate": "ab3bd18fd8b29cb6a15e69d065bd378be705098349d62c2159d26a66036b6603",
+        "openTime": "8c7b90fcbdcc0c5846d9820c87777ab107ef858ef281191b31f96ded6aaeb351",
+        "startTime": "32dd46ea70fe07d7a9a45e1117d7ab6759eede4c7c140560a0d598f4877cea3a"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
+      "id": "evt_22a1e156834219f3592b5990",
+      "fields": {
+        "title": "e57b0d2343ef70f125d81411c47cb57a6753bc3c32941ac586a70c2951580818",
+        "artist": "3534794a9996d12eb3016fe810c3364d4e530d42206e1b8a7d693e16317b45a6",
+        "venue": "1870f3a00eba91868042248694f03fdc128e3e74310e51681fb1776bc5b55f58",
+        "eventDate": "50ca084cb915a849be063b42f70a2bf278157114f0ec9ec8e21389591c696e34",
+        "openTime": "42eceea9b6f95575fd00198b6971f84ddf8844a10a8560f3b3202833e36b0008",
+        "startTime": "a240cc4c74090ac08aa2391d5079233abec5dd967b08a469da794b65442810a4",
+        "ticketTypes": "89bc755906df1bee61af024e126b41d0dae5bf83f6a69adb668d30decffcb324",
+        "prices": "c669f7aa82d61803fd3b6a114c06efc553a3e717a1dbba9463c266760bf98704",
+        "additionalFees": "d51d0e51c244d9ef38343c55ccde1cef97281ad327a4d4581e8fbfcd804121fa",
+        "eligibility": "cd2081b626a8d8b425378b75529337e6189c8af1a0bdc08dffb848794ad26427"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
     },
     {
       "id": "evt_2359d571a3faafb07e25f26b",
@@ -1266,6 +1575,24 @@
       "batchHash": "083be515749b78dc179f939a0283f32ad5cebaec3ec0d4fdd661497db716e454"
     },
     {
+      "id": "evt_254ae0610a2ee5268f995c6d",
+      "fields": {
+        "title": "a903ef638450f3d7c8c6af2f286962d1c9eabf312f91941655aebf246a3ef68c",
+        "artist": "87486635e3ebd93e771c48f2e9f2281c0643977245883c5be587d8bc0eae0f40",
+        "venue": "84b3fd8cda57ae771f8d4781838aab6c353d076dd684fff46eaaa0d1713e3551",
+        "eventDate": "4526954f5c3bdccfdad2bf3c0cdc0eb42f44456bb0236eb91b2ef0fd1134535e",
+        "openTime": "901a85c062098d585248e9e4262c0186904b4da3dfa789bc5d011a6f6f7a5efd",
+        "startTime": "39e7b1c115e1e3345c26aa4456593913d6607a4552605d3b2d74dd6ada9cee56",
+        "ticketTypes": "64c98f86b85a1b06ed265eb3f62cd1f9c75c2e23a6907ed3d7ee8e473832e4ac",
+        "prices": "91b9d024deb3c3fa7bc1d1ec4cedf5ec228472aa189bbd7ff64e50da70f3f2d8",
+        "additionalFees": "0f2e5e2c6fba0d15e3e937df33371a20d2e30421393b9d8338a6da6f8fb5ef86",
+        "eligibility": "a420a419ce4ce50a696db0fa72da64fe04075f4d17ac4c3d06e16569c6a3fd92"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
       "id": "evt_2664c1dcd14c6d0836a37eab",
       "fields": {
         "title": "5b755ea637b0f6e01640c123713ca403218b94749822a016c3d3d7e544e5b6f0",
@@ -1336,6 +1663,23 @@
       "batchHash": "59f378c5c66e9ad480df9566e86278deb9a9d014025ae12bbe57b6012db9977e"
     },
     {
+      "id": "evt_26d7869a7c9e4f76c36a3bd0",
+      "fields": {
+        "title": "3314c90ac2695374c34cb3f6dd08d333a35c7f713dcb3d825b59fade17cac28c",
+        "artist": "a789df95670c9f07289df2a673db5f875786a2d266bff6a12cae8f80a80869b8",
+        "venue": "cbdfce51589c3237eb01f42e83b96f09bb930c0c8f11dec40999b0aa97825007",
+        "eventDate": "4d2b4f0421ada75b52de8977028d2f4283eb2bcf519571bdae64f520fb040f60",
+        "openTime": "6f664c08e9b4d69a304d1388085cf1b52887f3e7efb33a952d594ccc5d8bfe7d",
+        "startTime": "c14db1bebbc9155b54110ddc83bc6e207e78fbcdb09199354f623f0090329cc9",
+        "ticketTypes": "fc98e573d92395976f8dfb8a3b2372e39a1957c2cab564daadf4fc2bfbf2456f",
+        "prices": "8d7457073bd907b8c479b089f0290bdbe0ed43079d51464eb5597c3c405e05a6",
+        "eligibility": "48132edeb0fb735d0e9753f3c8c84d5a23072e1fed9e3d5129b75a0d794ce34b"
+      },
+      "verifiedAt": "2026-12-22T09:14:59.488Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "54b14e9b03f13570ab89efddc5c458be069feec39c4d7fc19f0030f3f60d11ae"
+    },
+    {
       "id": "evt_27d9438a2a387fdb3eef3dce",
       "fields": {
         "title": "b346b4e660574b6443e99618c13fab5f00e0543dee7f5841c617ea655a769a86",
@@ -1354,6 +1698,23 @@
       "verifiedAt": "2026-07-30T04:50:22.065Z",
       "reviewer": "codex-p0-raw-evidence-audit-2026-07-30",
       "batchHash": "59f378c5c66e9ad480df9566e86278deb9a9d014025ae12bbe57b6012db9977e"
+    },
+    {
+      "id": "evt_280c1108baed09799b8bb54d",
+      "fields": {
+        "title": "cbaff0f34a5eae6345cea96429c077a9f1ee9430e66637ce45ad60a38513207e",
+        "artist": "fb11f6d6ae4a6dd80b2928046af9b495f96a983034995fd136b4a49732b8276f",
+        "venue": "18b449c12f01f815320b7a83e01a4d57cee722f7c1a2a14fff3ede71d8c63145",
+        "eventDate": "007675b354d61da783e1b193cd747bd5257340ca4269d904596955840cfc67cb",
+        "openTime": "6e86adfd027cbccccd21a19d556d6dba6e85498baa545874af4aadebe17d9d30",
+        "startTime": "2553c861c129884c3097dbc75e72588226b2520739e3ccc1ee4900d99a5ba909",
+        "ticketTypes": "6f88910dfc68c9962234bf80a568d6903fccbd5222a2cc6df69a2c7b25b18572",
+        "prices": "ae8df70a6cee6fd4d2fd604ba471d4c64e25d8c92fa9514dd77952f2145e1739",
+        "additionalFees": "77be69155e2ce98bf28a06a2a02fc99505fc5b4b2df7736dc56c3662339550a2"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
     },
     {
       "id": "evt_281268178a8790500e687798",
@@ -1408,6 +1769,21 @@
       "verifiedAt": "2026-07-30T05:28:09.697Z",
       "reviewer": "codex-p1-full-candidate-evidence-audit-2026-07-30",
       "batchHash": "083be515749b78dc179f939a0283f32ad5cebaec3ec0d4fdd661497db716e454"
+    },
+    {
+      "id": "evt_2afb1b00eca7cd3a8d5dc111",
+      "fields": {
+        "title": "6b378f8631bbaf920985585dfffd16b5724e398b7bd517494a68798203199874",
+        "artist": "3479b6863ec9a955d27a144c731098945f316e3afd5ed8902fe1c5a674bd3273",
+        "venue": "f816d1674c6b65fcbaaac71c4a7bfaeac61f08a65407c6dc70566daa3ee2d37a",
+        "eventDate": "c803fbb749123a4331b7c0ee3d8e200755a8657cd138076b13460cd1734ea49a",
+        "openTime": "1da9628c8854bdd2369122fa742148240068daff82b68ccc7fd9628420c2efc5",
+        "startTime": "1ee4d9c9d828aaa4ee391c8eadf83365710714a8f7fda78ef73b19d741a218da",
+        "prices": "6ab77b1e35577686f158bdf5a5b8286e8182e521d3de6195cf032bd92703532c"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
     },
     {
       "id": "evt_2b4663ae9ab09bca505016ca",
@@ -1555,6 +1931,20 @@
       "batchHash": "083be515749b78dc179f939a0283f32ad5cebaec3ec0d4fdd661497db716e454"
     },
     {
+      "id": "evt_2e1ae410807bec22c4added7",
+      "fields": {
+        "title": "94f6026edbda99d73e862f00d78581b4d07fcb2786487211dd69e59047d46c8c",
+        "artist": "a60f698b7dd7996979c562ef2fd61f48ac6b0d02e32be3396ca661b70acb8d31",
+        "venue": "aebdc83e06e6e0491c7cb5379327b87f0bc44f37a33617de19d3d94a2f34c451",
+        "eventDate": "71c352a77891bcfc869d8512719f6323ae52867fedd4f22a678628771b8a02f7",
+        "openTime": "ea0bf0bdf28412b8ab42560500c4a1e93ad52494fe8c8985b059704025326a9d",
+        "startTime": "c9ce509413962503f703207132bb7eb58b9226d744ae5b2e37ba6e21bfcba57a"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
       "id": "evt_2ee6a054b67fe6d9a2d207c2",
       "fields": {
         "title": "e20a426f0a015dfbab37dd4090eecf88f3ef7ab1295cda3e27808a51273c133c",
@@ -1644,6 +2034,23 @@
       "batchHash": "59f378c5c66e9ad480df9566e86278deb9a9d014025ae12bbe57b6012db9977e"
     },
     {
+      "id": "evt_31d15c4323e6754e36c335d3",
+      "fields": {
+        "title": "57f93b3a371a39e9c0e2e574dd6c9d7487e3e1014e28f12e464c48ea0f3a4a8f",
+        "artist": "5dded01eb7995d58ce97ed91f2adb0f96c1500664770a0e5db37831453ee7929",
+        "venue": "49d0dd167bdcaedf0b1f5418f1b59c8021ff34244bad728ac1ca9869f6c5d912",
+        "eventDate": "8c665c4ef15ffa2e510129e60da9672343606cdf0fdbbae98e5d38ac87ddfe99",
+        "openTime": "1a3515996449fb84236fc2ccc21c999e384c4f9c0a4787535942ecb7682b7cd1",
+        "startTime": "58eae8d1288bf2c57824cbb38ea74257f0cb4d18a072a081f83436e5859b2a08",
+        "ticketTypes": "c440fe7ec3e27aa211cc8991cdef47a5644256d3df2cb7f91e23385114dfe340",
+        "prices": "c8435f74f4dbdc7d552f9b76730f50577ecdc9075528c8642fbb49101f02bcf7",
+        "additionalFees": "ebe647e343d779114aeabcb9c04593bb1470159a126f880a9b4dfdab6a266ae3"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
       "id": "evt_32abd5566b88c9af549dcc23",
       "fields": {
         "title": "da6f1ea87bdaa4552090276210b6f37c2e8b8c0589465cda12fa85accef737db",
@@ -1697,6 +2104,25 @@
       "batchHash": "59f378c5c66e9ad480df9566e86278deb9a9d014025ae12bbe57b6012db9977e"
     },
     {
+      "id": "evt_337018b8dc853c52d0961c21",
+      "fields": {
+        "title": "773b1a56b7c304212836fc9dc4347c187668a0a4e705998046957c80d5f306db",
+        "artist": "0585b82ae861609e18ac4d176cede3770f8f36faa0423e2a02054982eb590cbc",
+        "venue": "ebdff5f9ce48e0b1bc4dfc638f7ee03258b158bea3b590228569091f9c81cece",
+        "eventDate": "0f8b6e22fb8f7fa75b957519c148a5cd283f7d8e033d99c503b2777fee220cd2",
+        "openTime": "58359bdd028380bdad8eef6b8feeb41a2a1d36ec06c3b490eacaa9f3c71dca4a",
+        "startTime": "6c11ec9d6a3a35ed148362f121514dbc100076cad31ec7b1f9d351b394ab0773",
+        "ticketTypes": "eb1c5398f26434526c6d3585eb5c480e3ce4f88560c12ddbb42b86c3c7a99eae",
+        "prices": "5712ce46845eacab7c51d6769b51e40478bcfb6980331f6eb0b74041419a6d60",
+        "additionalFees": "7c4038601097c1490a70326dc11faf5c30e742f9cc432668243e49037cf577bf",
+        "eligibility": "9841a0558f29db7375b538d9a15ec708cebe4dae544d3506c15f597c2ac35e64",
+        "purchaseUrls": "ed722789412ef21d2e5835e5e2fe63bcc768e76c807705c28664991ccb131610"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
       "id": "evt_33977794a00b706b15ba1e77",
       "fields": {
         "title": "b2faec49e188b43dda66af8c4e78fb2401b8b46fa1afd3e84893392aeae5fe0b",
@@ -1737,6 +2163,20 @@
       "batchHash": "59f378c5c66e9ad480df9566e86278deb9a9d014025ae12bbe57b6012db9977e"
     },
     {
+      "id": "evt_34e74a0ccdb3567dbf1ea721",
+      "fields": {
+        "title": "9e2fbcd9fb15474cc9fe57fe9948b246915c80a63066673fcd23f99b1579f8df",
+        "artist": "88ca678413883f0ea54f99911aff992037e0285c45b03b98d387bd2e75fe4a23",
+        "venue": "aebdc83e06e6e0491c7cb5379327b87f0bc44f37a33617de19d3d94a2f34c451",
+        "eventDate": "b0bcbca3e0b32d99b6b184029132d5949f5aca8e8894b8da88e36d723dd92c47",
+        "openTime": "8c7b90fcbdcc0c5846d9820c87777ab107ef858ef281191b31f96ded6aaeb351",
+        "startTime": "32dd46ea70fe07d7a9a45e1117d7ab6759eede4c7c140560a0d598f4877cea3a"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
       "id": "evt_361bdee91731a531d3658569",
       "fields": {
         "title": "4cccd5e2e4ea43492f9de7254c19031357c0d2d319f9f1947fa59196f994e3a5",
@@ -1772,6 +2212,22 @@
       "verifiedAt": "2026-07-30T04:50:22.065Z",
       "reviewer": "codex-p0-raw-evidence-audit-2026-07-30",
       "batchHash": "59f378c5c66e9ad480df9566e86278deb9a9d014025ae12bbe57b6012db9977e"
+    },
+    {
+      "id": "evt_37a10fb9ecc14bb9721cb318",
+      "fields": {
+        "title": "e0dcbf970c86a5b1392e449184195ba68fa0d75c3f839d746c6ba1eb5e41c9c6",
+        "artist": "7781db2f7696e222bff5a188c6875099c5337a10073ea688b5ece40453ab0fac",
+        "venue": "8681f0c6a011899a3aca6269b03d96aafd81852e877e67c106f8f35a5efb9af8",
+        "eventDate": "be56131143afa7bace5138b3e988a9bd13e8175252a8baef38caa2055c05771f",
+        "openTime": "c33589ed765bfd0887ade51378cb33cb5ba3e90f49185ffe968ce4297cb45c48",
+        "startTime": "c6e5a0006e39d383218ed98db145eb9b100251b7387623dcbb7558a65f6ef7a9",
+        "ticketTypes": "846b31e4ca7607c1f13ed144655fdef74a39285e67d08901fd3d8c70df70f919",
+        "prices": "3f2dae9794f7299c2b5269ab7ef45850bb6dae60e61007187e808225fd02e627"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
     },
     {
       "id": "evt_37ccd6c7ea9e41a589b9afa1",
@@ -1912,6 +2368,36 @@
       "batchHash": "59f378c5c66e9ad480df9566e86278deb9a9d014025ae12bbe57b6012db9977e"
     },
     {
+      "id": "evt_3be2106511dd46977bec211c",
+      "fields": {
+        "title": "73d1e0872f9e84eaabc1dd91d74746086acc28e5e938b048db4170774a50e13d",
+        "artist": "e5c074848653a7fa8ccda812cee05f10a3667dcbc057bf24a2d7e0174a34b709",
+        "venue": "bb1ec57a4f55478133402e2656bd372e254926aae44327fa9356d2109d980d77",
+        "eventDate": "2b100efa61b97ab5f7670c18bcff13c57b9c298ebeb80401020254c5073ebf68",
+        "openTime": "8f7ef46c65fcc37818133b3e07c5eaa94ad0db03c57a75cc87014576eab03c0d",
+        "startTime": "b837f850ea4ddd46fb5f9b806a90985a66004398171022305aad7a4053d4cbd2"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
+      "id": "evt_3c5d299dc8f9df8bad0aace0",
+      "fields": {
+        "title": "ad1bbd12938e97fdf231c93ea94e921e8a818d6835ba9a54f73f1029f784011f",
+        "artist": "4d7918b0f5d9c9b9a9981ff4114e09116d0f5a0377402d12b95126a0272fe68e",
+        "venue": "8b1f3fa3d861a8eb672fd07545442bbb0f614362f7808d342604d724fde5e83c",
+        "eventDate": "cf1d5aa261190cac750c7c57ff8ce06bda25f22e2885a3f3db18d2edb8b16cbb",
+        "openTime": "8bece61998996b24a10076ea6be6ca66afaf4d456df22fb7a916b54f5b2b7f59",
+        "startTime": "e04978f97cf1ce834d51367041c5d150a08d9f3fd331a85751fed3cbe3947f88",
+        "additionalFees": "dceedae34f8d34c428fb2c1f44a3ad3cb5c01eaf0082b23d1a5376436788beb6",
+        "eligibility": "55073807191198a95f94d5d3d4161aff5033cebac00b7ee8ce93c89f88567793"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
       "id": "evt_3d7b98ff3cf81e9b6c561c2b",
       "fields": {
         "title": "da4c735c68d36de7b3abef907213d17c76c6dc347406669575492020e33c0496",
@@ -1971,6 +2457,20 @@
       "batchHash": "59f378c5c66e9ad480df9566e86278deb9a9d014025ae12bbe57b6012db9977e"
     },
     {
+      "id": "evt_3dd2b212c3fcf88ecd5c5d77",
+      "fields": {
+        "title": "a9ace1894a23260cfc148239e24341b1cf80cb59161d35d1818f6fc4affc5473",
+        "artist": "9c02cc9a3a6baa2f6b68493aaff2a227aab7643c9736499ff00dd7914be29970",
+        "venue": "3a9e4e3b75a9218907d447862f3c9e1d66062a3917b93343db6d50bd121bb509",
+        "eventDate": "6f87ae1d574c8e6087c9a88f1fb97f6c415aba90395bb14c862adf3290cd59a2",
+        "openTime": "2fd652816199765022f0b57df9ed4a952933ccf9599a467d5ed2c6dd508d230d",
+        "startTime": "eeacd1091e9e9f7b089a333612e8b0cdb488593281397002cb65161f7ff56505"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
       "id": "evt_3e030fa37d6aa260773840d7",
       "fields": {
         "title": "32183729cc4a92b2325e589e42939715aaa2b8c7083ca3ac4fbcc9e93f7e4850",
@@ -2005,6 +2505,25 @@
       "batchHash": "083be515749b78dc179f939a0283f32ad5cebaec3ec0d4fdd661497db716e454"
     },
     {
+      "id": "evt_3ed05547feaa0d57afe78aa3",
+      "fields": {
+        "title": "0a19f0a287424e7b53b84a043396716a8cf89dc935a6ad4088795062130ddb05",
+        "artist": "d7b4053dbf09ac51c72c2e1561e9ab26e289a863b73fdd44417d0322f6bd0ed6",
+        "venue": "eb8bc80d69589c112cf9b2332260a5d7fe6fe7cd1ecbccff4b34e8b8909aa928",
+        "eventDate": "62cfef276110fc2f10df8371d7d7a87eca2c3a02ca4c86fce926e1619998423f",
+        "openTime": "198f0c33e132d78b9e8baff5f9c73e257fdeac8adfbb3efe4743360363b784d2",
+        "startTime": "240c93a34b3ffed57f0086c5460ee52e6a4801fe9e775b06f8291e8436cbe7f6",
+        "ticketTypes": "f73bd7f9155a82de9aa46df79230c68acc8db34ab38e1df09a3dd87f2d8af8b1",
+        "prices": "559109d0f5edd30990fd91234b3528d2289a69825b54018d74745c945c85cdba",
+        "additionalFees": "d01d191a6cb72c635af87f2e2dfd1ebfedc1b433c5fd0228d25eefa3868ac70a",
+        "eligibility": "c20a01d83f7c41835f215975b05e365d5980ca34ea2016373deddd77b3c6564e",
+        "purchaseUrls": "677c5cb04cbe038869cfdf95bf25d2e086ff227191a15d6f315e139b6e0bab6e"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
       "id": "evt_3f198dc3ae56bc09e15d0541",
       "fields": {
         "title": "97c8aab0d55c3c653660cd5bd7f25e4cefdef4687121c0c12547c5dfb4edd709",
@@ -2037,6 +2556,23 @@
       "verifiedAt": "2026-07-30T05:28:09.697Z",
       "reviewer": "codex-p1-full-candidate-evidence-audit-2026-07-30",
       "batchHash": "083be515749b78dc179f939a0283f32ad5cebaec3ec0d4fdd661497db716e454"
+    },
+    {
+      "id": "evt_3f84a5d31169697016674679",
+      "fields": {
+        "title": "239a3d045aeca2d2e22067957a909789dcd483a4ba32c6ccf63fc00959a5b01e",
+        "artist": "5fce16aaf2d1ed2597185a566a44e0047884c38dbf13ed264f84db897712c579",
+        "venue": "cb2ad8e42d457ef18faf7869811866d544bcc3387ab6eecc162be650edf3b323",
+        "eventDate": "fae48adad6a6195f8f528cb6cf025a15bb77abcbb616869cc6cab415e42b6752",
+        "openTime": "4400abb4fe2a47e3b88f63f92f1e846299d0b2df52d0e47c11806fea780ddfce",
+        "startTime": "44422d6d623758bee53bb451ec9eaef8e2f7b7516e9c6293fc9b05b17edb2db4",
+        "ticketTypes": "166995a8f78c9fcbdf09d2e8a62193aee003bbbde9925084a62176ca696f8bcf",
+        "prices": "238769f540815cbad44ffbb898621acfda3a6f7ccdbd12309c2f96cae069a190",
+        "additionalFees": "3774fd18470a019ff3c328dc12acec3d038afc3fec7ceb3909b010e8fd01f94d"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
     },
     {
       "id": "evt_3fc598838f9b604a7f8b4b6a",
@@ -2191,6 +2727,20 @@
       "batchHash": "59f378c5c66e9ad480df9566e86278deb9a9d014025ae12bbe57b6012db9977e"
     },
     {
+      "id": "evt_421b3c46c3b590419ac5a827",
+      "fields": {
+        "title": "2173b5b57bc8985fca426052b6ab6fd1229239ca929c71e456d2d6f08ef895aa",
+        "artist": "3d86015ced4ad27afc2dccf9686dde7d25d114f3bb7d1282a0b53f3bf90dd33a",
+        "venue": "08766b9f16412dd0f83b563ee691c30cf96598f2608c3efaed152dc9f2f7a6cc",
+        "eventDate": "7f376b5d3a1e67ae397eeb387c4ae417cb1fb7fa6b6d77ac8db9df6658665937",
+        "startTime": "e93ee5d76e952791298aaa26fd2745767d3495e0c18bd0d5098bac1827b60813",
+        "prices": "30e12ff91725f5b0df24ecde41a0a517df59badf217c1d594ec6f7436051b6ff"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
       "id": "evt_4302614c5f231244afefbd8a",
       "fields": {
         "title": "97b8bcd968e55d20a009eefa3a4721bd5344699be8408bf6da005e1dca28f273",
@@ -2338,6 +2888,37 @@
       "verifiedAt": "2026-07-30T05:28:09.697Z",
       "reviewer": "codex-p1-full-candidate-evidence-audit-2026-07-30",
       "batchHash": "083be515749b78dc179f939a0283f32ad5cebaec3ec0d4fdd661497db716e454"
+    },
+    {
+      "id": "evt_45a44e909f2763434879db8f",
+      "fields": {
+        "title": "d5fcedc2a0f9eaa5568ab4d9d1c0290f8f359b868a8b75ac43ca78b43d54efe7",
+        "artist": "71476eaa55d06b8a327b9928f6ac25645211a496166fa7a3466b59e19b570056",
+        "venue": "858720597571b1a7ba6615a9f6f4d125fe66c768441d524123519a5986cb1f1a",
+        "eventDate": "f0954fb2a7c77d8af12cd5c5e9e6167a39eac9578fde8224148ca808f0272eac",
+        "openTime": "7f03d86a56891048c9ebf503f687829c5d4002db8d48c2f219e127bc68f7a4d6",
+        "startTime": "4197c02835d6f591c6a34abeb33f981948f2d2bbe4149935838135d398704f4e",
+        "ticketTypes": "14ca2bd0a435d1f9082ce291e744f2187c1c76167aacb3494ceef1b8301c324c",
+        "prices": "b4d6ae50e737c14e2c6eb988e3308d233ddbcb7096ea01f7240564261d847265",
+        "additionalFees": "3c0438c18f9b25045228dd65c7889c12f016fc3382b16a5952812717e01c4a9c"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
+      "id": "evt_45a44ed2418e507256ddc434",
+      "fields": {
+        "title": "395265f9042a1dd06c5d58fc5676d6e4e025a19db218f3acc9db3c2c87c179de",
+        "artist": "3ebb32f74660a168d63da5599af75bce9ac7d871398b9181e7e4e4346bb27ae0",
+        "venue": "52f5dd1cbb9b0b2fe8d4b2c831b2278cf59202b2f5cbc41dd0baf24fc6614fde",
+        "eventDate": "7364181b3da39289cf9566c26ea47291b6f2cbd04623cd069db10f24e9c7695b",
+        "openTime": "0ca7f9126015e782579c158857ad1080579a657b6dfa502d84527f541dec9c9e",
+        "startTime": "1303cce0a3e4cd09a9b47c349fbc6e1e85771b5c7f56f8a40a2a930f88f4da14"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
     },
     {
       "id": "evt_45f6b7f840c7e67af172fd98",
@@ -2562,6 +3143,24 @@
       "batchHash": "59f378c5c66e9ad480df9566e86278deb9a9d014025ae12bbe57b6012db9977e"
     },
     {
+      "id": "evt_4924bbd55183ab27686bb0c8",
+      "fields": {
+        "title": "fb473b6ec7b2cb492f3ab26ce0a16729553046581734c1af934a8da2554974b3",
+        "artist": "2d5a22203e89589f9e1498939ed0315b1db1469c8ae2fd9e2aa7592085a787ac",
+        "venue": "9e133e42107ac0249e52107aa482597fb23106dcdf2e58ce65ab17004ca64b28",
+        "eventDate": "638eddeb29a63c674d717e8cde4ff10f86a6439e73a5196ea7ff93be2884b511",
+        "openTime": "faeed691d720c0bcb8189e054620f468ec704227dbbbdb15cc51ea8e2c76ee61",
+        "startTime": "0c1dfad6fc48bcf8b01758e16c29fe8c1aee4fe7c900e3580d811f8a6ae78c09",
+        "ticketTypes": "a46c7116b00a8e3c32d84cf64a09ee87c91653f0a4077607fd4c0ba6ac98ae2c",
+        "prices": "266ec772baa66f099a770d9e2b2c349c534f608bcf20178d4e2be733085fd1f4",
+        "additionalFees": "019e2879a08107fc65dc165eed99e878979387b4e081753ea2d3dd551f59fb88",
+        "eligibility": "79d9c9e92a317765a1d556bf8570138ecfcb7d9d4bbcd02f86da77a2c1fde40d"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
       "id": "evt_4930130bfb49b70ebf438b9f",
       "fields": {
         "title": "b81a4550d9a51ca0425cac51e82a3e77def0460063e7a6c1484f3080bddf0f6e",
@@ -2596,6 +3195,23 @@
       "batchHash": "083be515749b78dc179f939a0283f32ad5cebaec3ec0d4fdd661497db716e454"
     },
     {
+      "id": "evt_49adba7f83fc5003cfb00f81",
+      "fields": {
+        "title": "6ce2bc6472152f2331d823dd30c0ec45c6ca462f5c784cadd2776172004cb222",
+        "artist": "2c1f6ddd8e4841120e9af0dd3f3e1767d589730729282e8b21343a434cc2db99",
+        "venue": "4d811d28e85864af5632864ab812f4d485e3c6ca9dd40623877723c7d2bd8e76",
+        "eventDate": "42ae649eea87ee4eed1093cf222caa6fe266b242744b393797eed471567299fd",
+        "openTime": "0cabc89f72d54b601f2e99c25714d9363e72a2b7b2dfa4b15c15991b74536bd3",
+        "startTime": "5e4bc43b6b4de6ca4aa1a811eb6e2c7f006aee23c934536d9d36e3f61cad9d2b",
+        "ticketTypes": "cf640943ec72275e6b80180417420755b72dbe2a0aa716ff1b0f7c2f8fa3a2c0",
+        "prices": "178e4ad9ba473259ba8025b32d4072264d37744ad0b2805b20b32e33a6b00232",
+        "additionalFees": "84e87904d0fcd07702f97358a10c137ff2f9cc18e8f9267cf5770ff5e6f548b9"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
       "id": "evt_49d1e08ce5cc9e478b2ccee4",
       "fields": {
         "title": "c6a3b6987d79bc2c34c6a6ce51a44480e38417ce0729b50f7864ea7a28cb3c93",
@@ -2616,6 +3232,23 @@
       "batchHash": "59f378c5c66e9ad480df9566e86278deb9a9d014025ae12bbe57b6012db9977e"
     },
     {
+      "id": "evt_4a41e2e60b545673a0d6faed",
+      "fields": {
+        "title": "6750bfe22c677a68ea9617cc3e1736d56d5e913bc4a1a35afbf0b91121c1a748",
+        "artist": "cf606eba869c233b5ca40c631e504a88362c926805138bf9b81806104c264e21",
+        "venue": "e862b78685c43f5dacf5c4c657cb42dfd327102ddc38d65ce32913c4dfc09fc1",
+        "eventDate": "e6c77d6a864e8922bdf53ee3c2647a88193fa4dc7c2f404b53807cdaa11e685c",
+        "openTime": "726006cf8a5fe346c8bcef89546a7b42607a36d07f1fa36ba1f822b7155d999d",
+        "startTime": "9f269b441f1dd573b50a9247bcaddd3ceafe3165e21e444ba658facc438d749f",
+        "ticketTypes": "d58d18ad7f4037e372e0bea66eafd7f487792b315b743e5dae6c7e9d9ee9c1ee",
+        "prices": "8004246b548845a82803b6159fc4d28d087336a7cc4facce960d255c3be579a6",
+        "additionalFees": "dce25a8bd2f0ca2c7cd1077d1c20cebb07c5fe065fcca6e90d45f176d1ff0233"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
       "id": "evt_4a62c690fd6c499f0e33be37",
       "fields": {
         "title": "8e7b013720b563161393ba9ec81ae40e4df57c768256a0161a87506fe9385b85",
@@ -2631,6 +3264,23 @@
       "verifiedAt": "2026-07-30T05:28:09.697Z",
       "reviewer": "codex-p1-full-candidate-evidence-audit-2026-07-30",
       "batchHash": "083be515749b78dc179f939a0283f32ad5cebaec3ec0d4fdd661497db716e454"
+    },
+    {
+      "id": "evt_4a982e29840f10e4fcaf821a",
+      "fields": {
+        "title": "239a3d045aeca2d2e22067957a909789dcd483a4ba32c6ccf63fc00959a5b01e",
+        "artist": "5fce16aaf2d1ed2597185a566a44e0047884c38dbf13ed264f84db897712c579",
+        "venue": "cb2ad8e42d457ef18faf7869811866d544bcc3387ab6eecc162be650edf3b323",
+        "eventDate": "fae48adad6a6195f8f528cb6cf025a15bb77abcbb616869cc6cab415e42b6752",
+        "openTime": "fcb0b592f2d2a98761eb304b52a140cfcefdc8ab81e0b9ccf871d154aef4d35b",
+        "startTime": "a8374a7a0e74c0bac2b8cd3444f430c821d8625d8931bfe23efe0a42a245a353",
+        "ticketTypes": "166995a8f78c9fcbdf09d2e8a62193aee003bbbde9925084a62176ca696f8bcf",
+        "prices": "238769f540815cbad44ffbb898621acfda3a6f7ccdbd12309c2f96cae069a190",
+        "additionalFees": "3774fd18470a019ff3c328dc12acec3d038afc3fec7ceb3909b010e8fd01f94d"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
     },
     {
       "id": "evt_4ae554fb93553f5643717d66",
@@ -2666,6 +3316,24 @@
       "verifiedAt": "2026-07-30T05:28:09.697Z",
       "reviewer": "codex-p1-full-candidate-evidence-audit-2026-07-30",
       "batchHash": "083be515749b78dc179f939a0283f32ad5cebaec3ec0d4fdd661497db716e454"
+    },
+    {
+      "id": "evt_4b929f14a759f81dc2267c0b",
+      "fields": {
+        "title": "93dd1e56d4becac8f61150da99fc38d98937e1327fb0df3741f27e3011085946",
+        "artist": "06af4d75deb6ee275c59f4494fc5b21679c5decfe81f161280dbf54b29b2a544",
+        "venue": "0090f23fef12ec6847af51607c1d55233f9c82fc1d4cdacd221cd485275ddb64",
+        "eventDate": "1cc56da0b97962c18e6e982a8dcb5c7f41f8a50ffd2174ea1ff3c64bd51a3870",
+        "openTime": "74f9563457920392e398a7ced3c6d441c8a2d00852d133a7398770d2f367c835",
+        "startTime": "60737ecc60c6dab403442085422162f6334390c9f512b618a42c8b80d561bbe8",
+        "ticketTypes": "787a5e5b36c4308b826825ea8a6d6923092ba499bd1511cffec1e58c5027aac8",
+        "prices": "bf5ae7075a2039019db9afb6f0b12b7c202e6306d6af4879c0b2f0b70350254b",
+        "additionalFees": "4d98c5df97495e06474d3f2febf85cca039569ec4b08ad34ebee0c7103cd2394",
+        "eligibility": "c826ea90aa6a3a4342530a5f90f15330ea22f9a736a55ff9c2cdff1283522df3"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
     },
     {
       "id": "evt_4bc8b47b5f98a2f431b00d66",
@@ -2797,6 +3465,25 @@
       "batchHash": "083be515749b78dc179f939a0283f32ad5cebaec3ec0d4fdd661497db716e454"
     },
     {
+      "id": "evt_4de3e23dd646d621a1c2ccbe",
+      "fields": {
+        "title": "90915ad3105d65550168f1fbb06762bd534bcfddac0e94a9f66bdc8cc2a72c82",
+        "artist": "f2eb2f9c18c3a57275b68cbdbbd33e3e6ae5b5d553f4ec337c9c60e8b78bbc0d",
+        "venue": "a5bab1509e92a845b384c1d45a3aacc0aba6368ba7f43d680795265c6070dea8",
+        "eventDate": "640a60a5c910b58332bde60027231fc7732d5fc661d3fdb6b01af5da69bf16ad",
+        "openTime": "58588fba31205892271a01f37d9c1e5bb05b86693cca7039ee1c9f982a8e50f9",
+        "startTime": "157f8b1495fe193444531976e721ecf9accee26fedb993e393f61d6bf04a17db",
+        "ticketTypes": "df9cd1f51fb3218b7f0101d2710ea4219dbd65203471958997a9313a6632ed78",
+        "prices": "b29a26c0f97a212e1b3aaba7de4be203ec86e2f0845a7f384b292871fbf5afe8",
+        "additionalFees": "f0784514993c0063b866ee8c4ea712ab57edaa467ed6ab76202d2fbb68b3d8af",
+        "eligibility": "4331131041dd3108db3426eaa4ba5c7faaa172b4ada0b2d188175af2b70f3907",
+        "purchaseUrls": "e252a5347fda798874b689352949a6ccc443747232074edccee5767d542a1f3f"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
       "id": "evt_4f256e1da9359416bc22e245",
       "fields": {
         "title": "c8b07f7aa09edb9213e5bd2d4732d4d666fc1b16cc6c26bb4ad25139925ab4b3",
@@ -2809,6 +3496,24 @@
       "verifiedAt": "2026-07-30T05:28:09.697Z",
       "reviewer": "codex-p1-full-candidate-evidence-audit-2026-07-30",
       "batchHash": "083be515749b78dc179f939a0283f32ad5cebaec3ec0d4fdd661497db716e454"
+    },
+    {
+      "id": "evt_4f2784a45d2b752474dfe367",
+      "fields": {
+        "title": "361700db6878f43c63473bf0686a8f773bdcb22ed89f5105b39d66240e189875",
+        "artist": "98ad34b8ca54aff6f66b9e5944b533136c812a64195f55c9368d5b17eaa12762",
+        "venue": "114e72ed9c8ea05bf1d1e13565d5e6c39619d614f8539370667b680986e26c96",
+        "eventDate": "fd78c0db865803d61cdd6ecef21564ec9813fa2c9568324151e9af9b3b2b231f",
+        "openTime": "7d7c05a8301240dcb511ea3ca28695c4997ad6c958f7c4dc3e9299a3bc1347c3",
+        "startTime": "e7c45757b709dc17878b109d3819a43040106cc35493961a447f501583df093d",
+        "ticketTypes": "6416c2b7e6bf1e23f4af33a7ff7a388b309f61066674ed7b93064253b2d2c09a",
+        "prices": "57b46429ca308ee891c9c68e3d79a433d6038f35e527c20cbb5d30993ac89af0",
+        "additionalFees": "852b94c68b55221734cc896d30d39665ea5f16b7a2d3f3e9f1844c28f7c73001",
+        "eligibility": "144c927ff4618f72d604fa956fc73a778fbc9b1f58f7f31d9ed814c985933232"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
     },
     {
       "id": "evt_4f2a5275f701d5fc2d47a5c5",
@@ -3095,6 +3800,23 @@
       "batchHash": "59f378c5c66e9ad480df9566e86278deb9a9d014025ae12bbe57b6012db9977e"
     },
     {
+      "id": "evt_54e2b3240ad0f7513560d227",
+      "fields": {
+        "title": "5148c3dd0513002684ae6b1bd71d5223b412e8952efbc1ed20b7f8a149ac7e8b",
+        "artist": "df51434bcc16b05744fe385e8ce7a659977ee6be7ed92f5a250c794f071cd8c7",
+        "venue": "245fa486ded1abeaed21a77b977945edc4910282e118dad9861f304acb3da251",
+        "eventDate": "b43444b37e4f02531e92aa68263ba9ac184dc3821f9528275876e7c5275514bc",
+        "openTime": "587912e778139c0ed1f724941b220d8f7fe6d62c69e060057e957be46ec524d1",
+        "startTime": "9f6c475ba9162520b3865e1177be7beed1eead592bd20bf8aab415ad5aef6ecd",
+        "ticketTypes": "8dad4006801a177917e251f1e4eb3fbe12ddd07b53d3058bfff684e0585845f0",
+        "prices": "a2b3e021ab2095b1f80eab0716f1b2749fcad800e432ae508f2a5fad242c4967",
+        "eligibility": "1333ccfb12d06c7048532dda4308a61197bb80fc77db42fe0103e19e5071c75b"
+      },
+      "verifiedAt": "2026-12-22T09:14:59.488Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "54b14e9b03f13570ab89efddc5c458be069feec39c4d7fc19f0030f3f60d11ae"
+    },
+    {
       "id": "evt_5535d0346b417022160adb18",
       "fields": {
         "title": "08512c9b100e1ab36864ab75c047420425f8fc8794219bc6ac153bbb46dade89",
@@ -3111,6 +3833,23 @@
       "verifiedAt": "2026-07-30T05:28:09.697Z",
       "reviewer": "codex-p1-full-candidate-evidence-audit-2026-07-30",
       "batchHash": "083be515749b78dc179f939a0283f32ad5cebaec3ec0d4fdd661497db716e454"
+    },
+    {
+      "id": "evt_5635f3ec352314c81239e8b9",
+      "fields": {
+        "title": "881d5807caa01e00ae45dcea55bf997761d8cefb9336937765c431815a854b93",
+        "artist": "805b6c08a0ff374519b79c20935fcdf31bfa021c6a670700775c121ecf0dbb30",
+        "venue": "383d87aa1f4eb43d6904d8a26cdce43554adc66ee494ded0a684235bdd73d7b1",
+        "eventDate": "0fe9752b137efe1fb68e16c1483354cf1206cefbc40be79db38640cb74cab77b",
+        "openTime": "20ff3a08250e05f3dbd92a42b2b895c79fa1511545d5da6707bf248543617ed2",
+        "startTime": "fd5f5b52658da5ea3dabd1778cbbb1ec66ec9d0ab9f764c9a8f66359930be36d",
+        "ticketTypes": "0c60a2e6d93c2f3eaf054d0e71a3daebea2c21939a31084a6ef6d8c063ebd6c2",
+        "prices": "a5a55affa59a22bef08b7ef9699e5ec3fb1d77d1c3223e79b1613bd513211e76",
+        "additionalFees": "0bfb5d807a3c1dd4e2e32eab9f5ad90849e1eb1098c208682f7be7c8b5e0012c"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
     },
     {
       "id": "evt_56bd2ccfb9f748e69fdc3aa3",
@@ -3149,6 +3888,20 @@
       "verifiedAt": "2026-07-30T04:50:22.065Z",
       "reviewer": "codex-p0-raw-evidence-audit-2026-07-30",
       "batchHash": "59f378c5c66e9ad480df9566e86278deb9a9d014025ae12bbe57b6012db9977e"
+    },
+    {
+      "id": "evt_5769674f191cb81dab047ae0",
+      "fields": {
+        "title": "94f6026edbda99d73e862f00d78581b4d07fcb2786487211dd69e59047d46c8c",
+        "artist": "a60f698b7dd7996979c562ef2fd61f48ac6b0d02e32be3396ca661b70acb8d31",
+        "venue": "aebdc83e06e6e0491c7cb5379327b87f0bc44f37a33617de19d3d94a2f34c451",
+        "eventDate": "1cfd15ce7886777929f1d5c0c037e8b6b14319bc214d4daa9a6b0904ec6b2146",
+        "openTime": "ea0bf0bdf28412b8ab42560500c4a1e93ad52494fe8c8985b059704025326a9d",
+        "startTime": "c9ce509413962503f703207132bb7eb58b9226d744ae5b2e37ba6e21bfcba57a"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
     },
     {
       "id": "evt_57a70f01b748e5a85c7dce46",
@@ -3320,6 +4073,23 @@
       "batchHash": "59f378c5c66e9ad480df9566e86278deb9a9d014025ae12bbe57b6012db9977e"
     },
     {
+      "id": "evt_5ad74b28233a3b5c6347db7a",
+      "fields": {
+        "title": "ac791aa540377e96eed177daf10cce26b50a1dc83da7d35c4df1df5d6af138a1",
+        "artist": "8704174471f4f6f48ca02e38def7c8d9d97f017f82a5215778847ad6446e049e",
+        "venue": "09edfb1356d1e759b7574b6b433db8334bfc4810f28ed3e76089e8d5e7661d06",
+        "eventDate": "f9381eff029b4c7ae2823d8cd8837f58a69e877289e6de9072c81f7da35ce370",
+        "openTime": "20f91a0f0f105ca155e0b201146dc1989a82a84b79dba0393692edba3b541952",
+        "startTime": "ae7a0bf70a4a8b5c91e4a931ef36655ee031b2e7cf0f329269b69738b60146d6",
+        "ticketTypes": "92dc865631409d759c76fa71a2565a3fcd0344ce226f2e8fd2eb36d4f3ea8958",
+        "prices": "731f1a3b70fb951f69eed4a4977e4ac3cd0851dfeee667d3f1584647e9f9013c",
+        "additionalFees": "83568525c847261dff4a0b578b56a2e92323010f250af655c33d71e59d3e0240"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
       "id": "evt_5aee07f48a904ea2ed02c0a0",
       "fields": {
         "title": "19e2f1fd09c88cfc6a1bac73941e4a6fdfbb363f7a28017547c91641f5e7513a",
@@ -3422,6 +4192,21 @@
       "verifiedAt": "2026-07-30T05:28:09.697Z",
       "reviewer": "codex-p1-full-candidate-evidence-audit-2026-07-30",
       "batchHash": "083be515749b78dc179f939a0283f32ad5cebaec3ec0d4fdd661497db716e454"
+    },
+    {
+      "id": "evt_5c186abdd122a65f249b0eb3",
+      "fields": {
+        "title": "4152b87d5a61b37b3d64b06cb521e8a7e3b3c086b0668fdf6d1d2f81b327986d",
+        "artist": "8cd04972180388f6d4317f873d1753e3db0ecefe829e068e5e33d3040510c494",
+        "venue": "5720401959e2a42bfcd8a902330dffd3e6f11779d0e5c7a701803187fc363adb",
+        "eventDate": "be73d554984244798e4c55053e11de24cde85d7633d24e110e6f4543a4198983",
+        "startTime": "32c38aaefd4cd80d2397140691421c9fa467f0c7c79f8cc5d10c70f2e4d2f104",
+        "ticketTypes": "84a4e1e304482cde4c55a23adcf710c720395f947fabcc56cf81029103c62f87",
+        "prices": "fc18b0626a414dbf94448ec12e5faccceb141672a15b04886217d678eab86c08"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
     },
     {
       "id": "evt_5d043d23ebd21a648d96d5ba",
@@ -3747,6 +4532,24 @@
       "batchHash": "083be515749b78dc179f939a0283f32ad5cebaec3ec0d4fdd661497db716e454"
     },
     {
+      "id": "evt_63e7b1a6df8c57c469455a00",
+      "fields": {
+        "title": "a734361bc951cd9dd092b616dac09a5a3ac8cc579b699d76b998f8d89bdef143",
+        "artist": "15711757790ead5812cb6af90d4b285feddbb05bc6903c8469cacc10aad1e76b",
+        "venue": "a99d4185d40ce714de172f7d4780083e6f89f7e6ba2013396940e247c240eaa9",
+        "eventDate": "3ca400f92d98e021a2e8ab6a154825a3da7a6818f3b92401586b7072e9f1e3cc",
+        "openTime": "8883ecdd43d7d212e14ee98e4aa29d5faf5399a77f68935f1859df09944c6a57",
+        "startTime": "6b8ffff600c435fab18c902c8355f9c89ba8d99d13985c69e035e6dfd690a89c",
+        "ticketTypes": "68eae236e44dc2f208bbaa012c20ef84eeb9206c47f9d2f877ca62f7181da33d",
+        "prices": "e4e93c3383f73c4f01fdbef10064ce316164282495e90ccfb2f987f640bf2fcf",
+        "additionalFees": "05aebbe4321d3e6a3a2a13137ba151148cc32ad4cff56557baab56641d2e5a71",
+        "eligibility": "d312faf79d5e2abda5231323897d628b8031b9608c8c7889bb38a7fb32704e6e"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
       "id": "evt_6485d3ff31622266c486bef3",
       "fields": {
         "title": "4e00af458a570cad8350027e54a726201c96e91ba0a420e245f3a4376cadd6bc",
@@ -3797,6 +4600,36 @@
       "batchHash": "083be515749b78dc179f939a0283f32ad5cebaec3ec0d4fdd661497db716e454"
     },
     {
+      "id": "evt_669396c4b1abae40f848b252",
+      "fields": {
+        "title": "4e5db8661efd215bb5964908ad372cde514460a0dc4b5296b3014030cdd62872",
+        "artist": "b3505eeb0a9eaec6ce4af31883a501c23f9b1cc55631aeb0b7646e25e7a946e5",
+        "venue": "ddf8ffaee9a8c37f9f4a42363467e7a6114d30d39fd9bd1b51b2fa2b21be0211",
+        "eventDate": "78108c754aede4e3ac19e861779086379131fe4c4780abbb66705ee7680744b8",
+        "openTime": "a788b52f1d2843c82f71b80a32dacad6617723e73c2e6d84d145aaae1740253d",
+        "startTime": "31f604174bef4720a9a5e2d9e35f25fef92e2065ffa2f1b48e7f6367a509df84",
+        "additionalFees": "5587322c22843b3c632dd69a6872aa22efcc2f085bf377c00330517bc9457af7",
+        "eligibility": "56c5c7d844c13ed207bcc19652317e182d4a6f1bf384b718101f056a314cfea9"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
+      "id": "evt_67dce80223f787177af913f1",
+      "fields": {
+        "title": "73d1e0872f9e84eaabc1dd91d74746086acc28e5e938b048db4170774a50e13d",
+        "artist": "e5c074848653a7fa8ccda812cee05f10a3667dcbc057bf24a2d7e0174a34b709",
+        "venue": "1c351c577b0a4ef6c8da9c8f7fb0b5bcda5ab4614295785b0ee66ffffa0e8580",
+        "eventDate": "dfd1a914f67e2158d7ca3c4925e7464552a91eac5a19ba25d21b6d811f426382",
+        "openTime": "9bed3127a98fb2def85199616f0905a8002087365852309d483d8fe8d67f29ab",
+        "startTime": "5950427de5f18e786bc29a94de45bf078762a170aa77fbf4b13e29cbc179ccd1"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
       "id": "evt_67e2df2dc247e9c1a96ccf98",
       "fields": {
         "title": "6db7c5b5d480ef80339ca83d4f5cece9ae7a1b2092c6997b397de739c5cf5619",
@@ -3832,6 +4665,20 @@
       "verifiedAt": "2026-07-30T05:28:09.697Z",
       "reviewer": "codex-p1-full-candidate-evidence-audit-2026-07-30",
       "batchHash": "083be515749b78dc179f939a0283f32ad5cebaec3ec0d4fdd661497db716e454"
+    },
+    {
+      "id": "evt_68d0f9676a3546cd193e9cfd",
+      "fields": {
+        "title": "8d7688f5519e57626152e838d321b9e5c3ea7739895f447eaf20eb815c751502",
+        "artist": "8355904c1b1444e3b48a39c649e5800e62ac7a64497230940ee685fce6214279",
+        "venue": "aebdc83e06e6e0491c7cb5379327b87f0bc44f37a33617de19d3d94a2f34c451",
+        "eventDate": "51deda899eade8d83345dc9c317b10ccbba3be0f0a8902e804a3f49d8e44dab7",
+        "openTime": "8c7b90fcbdcc0c5846d9820c87777ab107ef858ef281191b31f96ded6aaeb351",
+        "startTime": "520a2186e215e679ac9857037db8b08d19097a8a9cf08c0ff038a67ef4e8b899"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
     },
     {
       "id": "evt_69278eac3d61162b1256f978",
@@ -3918,6 +4765,23 @@
       "batchHash": "083be515749b78dc179f939a0283f32ad5cebaec3ec0d4fdd661497db716e454"
     },
     {
+      "id": "evt_6b35edf96eb855a0ff5889e2",
+      "fields": {
+        "title": "8552540599dc127a281ef5274a8f55cb106bada7bd2f1bcfcb55e797e9ed0370",
+        "artist": "851e0af62095db6b35b9f0b2629114ea603e482e0e8cc85233871b08841671c0",
+        "venue": "cf7a4c7ac434da736263df31c735d187b8072597dd9df97a70fb1326babe09a8",
+        "eventDate": "d3a9b082251215105c0ae7d5944e49e550a7a4a8a3dd90852009a732b72b89b9",
+        "openTime": "5454425933a0009a0524ebfb93c54a3cf57dbba6d6c91718efb2e9b69cb02847",
+        "startTime": "3b869e1afc5ae66c994fbe56e5b93663e5553620576915ac5fb56f4c25abaead",
+        "ticketTypes": "c13ebaf5a2412c0e11fdec8ec85a214c2e0ebb001b5d22b3e5f3b4945e96b831",
+        "prices": "2ba9216a54be833901321717df4ac6d8743c7e21ff0e3df91f9769e52f57dcf0",
+        "additionalFees": "89a1cba9a67a06a441438155bdab244f060e8088e2abf52dfa87896304eb6e8b"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
       "id": "evt_6c0249968c49541c2dbb6142",
       "fields": {
         "title": "3e42588d3a368702fe5f84c1ea2d751f02c28c3d332bf648a40d504d9ea1b763",
@@ -3936,6 +4800,40 @@
       "verifiedAt": "2026-07-30T04:50:22.065Z",
       "reviewer": "codex-p0-raw-evidence-audit-2026-07-30",
       "batchHash": "59f378c5c66e9ad480df9566e86278deb9a9d014025ae12bbe57b6012db9977e"
+    },
+    {
+      "id": "evt_6c5279cce04730e0863af5e4",
+      "fields": {
+        "title": "faa6cf2493800fa009b04b1f707b014ece8a590760c1063e47f686d9894d84c3",
+        "artist": "6e3d82874f7d85172d115b1fe7b4b28a76e6475776a89c3038993a0de6035997",
+        "venue": "28db59d00800a827be2a4f467f80556124012ae3c563e255865c21970430bb03",
+        "eventDate": "a5be28c59a3bacf79e9161dd4b2f7ed9b35b816d5b9c7b086a9204b1ef036ecd",
+        "openTime": "2951b8dcb510449cfe11cef07fd5fa2ccf12a45b35e47d470323ca4662eaf14e",
+        "startTime": "ab8cba4db4d1813178102aa1fae42677aa0f9c14bf8b250f7355e70dff3078fb",
+        "ticketTypes": "ea274524dc2e64fb3c9c11a42d2bfdfe27b31c0f360f9eba8e51344e6494d668",
+        "prices": "26ebd63b92e17df163bb694636c70274fded291c6d99a611339458f54f8d915e"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
+      "id": "evt_6ced6a9a9915e09617148963",
+      "fields": {
+        "title": "e93da271a6089b13b262a1c7235a44d2d9cbdf1f9449b4d946043fcc5ca17c57",
+        "artist": "c243a3e7f367d8256f8464f82dabcda7699a3071c58f2b0964c3c44b1a951750",
+        "venue": "af947e9110eea7e5a5fa3d71f3462c483e903b2f041810fa08a07380fad25452",
+        "eventDate": "8e37ba4944e2aae851fa592349c92152100fd647c92ed789e843dc26089d05df",
+        "openTime": "b9b1ac392cb353ca728b7d2e998709cf15ad96c869dd2b28f417f1596b6c6f06",
+        "startTime": "9f42b90f97d34d42d01c3ec286aef64744b11d974b101163df094bfabe992ecc",
+        "ticketTypes": "5b074f04e96e15389033593237ce62c5f9af197d3c61749f04cf11a1224bad13",
+        "prices": "c85ef36f998af4fc1e2a79537901d791dc9b3aad9f3a1ef09d3c8c4717ad4944",
+        "additionalFees": "e1efbd7fae9e8b6908dc2b663ac7a2e6be74060f4e3ef8f7947f4e2b51d0587e",
+        "eligibility": "5a2dfb07439a56e390b3636079bbc03e817d44419228cd60b4e37d1452658e89"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
     },
     {
       "id": "evt_6d1516ec9d98e279f9415557",
@@ -4107,6 +5005,22 @@
       "batchHash": "59f378c5c66e9ad480df9566e86278deb9a9d014025ae12bbe57b6012db9977e"
     },
     {
+      "id": "evt_6fc489031d946e06885fff7e",
+      "fields": {
+        "title": "03ba1d76d667b8b1e64e4bc6292a13865f38d713e5702801dc81b9ac8704425f",
+        "artist": "c194e8ccc3b8650171cd42b798b70fbf9cf5e27772095e041d8a484a2ed6b6cc",
+        "venue": "8681f0c6a011899a3aca6269b03d96aafd81852e877e67c106f8f35a5efb9af8",
+        "eventDate": "1319a500883da35e7234cbbd6a99583103ee94143111d30c1c4c79e6ddbe2e67",
+        "openTime": "c33589ed765bfd0887ade51378cb33cb5ba3e90f49185ffe968ce4297cb45c48",
+        "startTime": "c6e5a0006e39d383218ed98db145eb9b100251b7387623dcbb7558a65f6ef7a9",
+        "ticketTypes": "32fdc91bfb069ec3ca2803835cf4d6814952a8a0f73e63791b0e410a709bf5b6",
+        "prices": "a699cad1a98d58743b36a0b6a65be90c4e9b96b8c755f4bf6ade36a7d5ea887a"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
       "id": "evt_70f84a9def45402fe28abe9a",
       "fields": {
         "title": "b3d6ae13251f0b70c20c99ce02ea98173bd87cb067cf1f86f698feee9538da3a",
@@ -4146,6 +5060,25 @@
       "batchHash": "59f378c5c66e9ad480df9566e86278deb9a9d014025ae12bbe57b6012db9977e"
     },
     {
+      "id": "evt_7128604214a953cd8177a554",
+      "fields": {
+        "title": "6bf780e182e2be32bab83a2b0e80e17161127ce56c0b3690ec4b1871fabbec89",
+        "artist": "8a5ca064d79fe272f35b374e2216e0f1a00986dc045fe87316f7e4e11004408f",
+        "venue": "a690a13f282b1805ff1687e1aee0ee33748d80ca496a318358753ff5e5356cee",
+        "eventDate": "49066fe22c6384632577f9e419d90a02f5a587d9006c39761e159c9c3895b500",
+        "openTime": "4aa63db75bb347bdb437204147acf4eecab9f629c454575489ac527ec0419314",
+        "startTime": "c48ad6715055d86013c04b8d36f25309e001f077970a3542545d2f7990b08096",
+        "ticketTypes": "3547402db47c98c84d4de4f0ad7e33cb3eb10f2696f8a584d248ecb001717b33",
+        "prices": "d6c95216bdf04f8b5eccc1405e899fd7b3be73dbd556bd09c376779b8a0cf336",
+        "additionalFees": "952a8c987900b07945287d7c0f1a5165c7b3605461ece2faca059b0db88ee8c8",
+        "eligibility": "5976cfb0936fda16fbe7cceda0d861f879a47dcc7a1b4e008907a3237acf8909",
+        "purchaseUrls": "800d8c0bd150a1b8eff4456c814829ecfbea7678e2f69292c2d6d8c9d635789b"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
       "id": "evt_716b3e88818497887f5ae2cd",
       "fields": {
         "title": "87ac6d7d6439b42b17423c84d2f4cf476a92e94a6a3b31022b5a076603129371",
@@ -4161,6 +5094,20 @@
       "verifiedAt": "2026-07-30T05:28:09.697Z",
       "reviewer": "codex-p1-full-candidate-evidence-audit-2026-07-30",
       "batchHash": "083be515749b78dc179f939a0283f32ad5cebaec3ec0d4fdd661497db716e454"
+    },
+    {
+      "id": "evt_716f7e63c7b4bcd8801b37be",
+      "fields": {
+        "title": "085bcafb58dfb1ac023abf88560a31c4d0a026b1415dc5b381303eb6064b6a72",
+        "artist": "b6cdc0b7fd382239e6510e35d8fa9eb1ec1e5f8714cbd38b0a91af9141f423b7",
+        "venue": "f5d4468b0451e42c24fdb80a731e85c6d6da8f232798e708c67e4cc9a0d1f815",
+        "eventDate": "50cbca5bf2a382e93f5d38c4a125ca638315c44fa8d3fa7c6ff0d1686662969f",
+        "openTime": "41e37818e08cb9a03f68f92a92dff369c81cd92cdfc248d086b8f1e6fb5c99aa",
+        "startTime": "f5d9a033f1a4d1b8bb22a798c471c05d3743d3c68aa61a1696aa971d0aeb0965"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
     },
     {
       "id": "evt_717bbc7ede23d8978c29d584",
@@ -4215,6 +5162,22 @@
       "verifiedAt": "2026-07-30T05:28:09.697Z",
       "reviewer": "codex-p1-full-candidate-evidence-audit-2026-07-30",
       "batchHash": "083be515749b78dc179f939a0283f32ad5cebaec3ec0d4fdd661497db716e454"
+    },
+    {
+      "id": "evt_722a56b6f4ebb63b4bb5f5d0",
+      "fields": {
+        "title": "447e060bea2a11c9b8e048717fbfba2f0c6b806642ecdb63c05fae6f846d7d19",
+        "artist": "2d59f1aaa208d593b33ba8f540129920b5cf7c90827b5e7363e1adae0002d5ca",
+        "venue": "0ef0185609ed744669959ac77c1d0de3ff20d839eeaf41f9942c2b87617cf705",
+        "eventDate": "1f0b38c7b9a1de28452216d55f95a4e158e6a9d46c53f722725d16dcc908e882",
+        "openTime": "5b30f395610d1bc58c8234c51fdcca250a239ad3034f73682826e5a98256b1dc",
+        "startTime": "5e89566dc19da08aaab6a80028ca0d2e0325d9e8e9ef4c8989bdd97b7ca26b42",
+        "ticketTypes": "3c1c96aa4089e08b3dee9c91c17e7a84a37d722463415187a4279b4fd48c40f1",
+        "prices": "927300fa694edaf4c9d49594908fe73fdfdb4c4580641f7ef973c575646279ee"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
     },
     {
       "id": "evt_72ba530db279ea8aa5d55008",
@@ -4289,6 +5252,23 @@
       "batchHash": "59f378c5c66e9ad480df9566e86278deb9a9d014025ae12bbe57b6012db9977e"
     },
     {
+      "id": "evt_73655b9635e07ca976beb022",
+      "fields": {
+        "title": "7513bf5005b95281ac25425a128dbe0b9d860a12b8c4cfbf8bb96e5ce6ebf5e6",
+        "artist": "dbb41228cb34ee50cc89e8216042d908aa05e04d38b126328dd7b7613c00d41a",
+        "venue": "3cabb2ed8300ab55f57e95591cda8c8e99cbcf5f63760ae236c3f645b6e190c2",
+        "eventDate": "e88650d44396962c913dab2e5200ddeddda16d9a688e048ef8ebb461bc40294f",
+        "openTime": "8df05881e9973c0b28e0178a86c8327388ca99233f5b19667b49c88dd91a3781",
+        "startTime": "93010f5fbef1a1e45250cf6c721ce4c9c0a09855731020949a486790a19a2c6d",
+        "ticketTypes": "547791361c899cfc195e9af5908c219003c4b02f9665051ac512b1a346bd8af8",
+        "prices": "0ca2027cf231dde7ae1a5a33e8efc8b5a1f57b38ab776c33c16d55c33127b291",
+        "additionalFees": "13a2553b286cf02f234ff89c446da091335ccb647649becf29ac1cdabdbc283d"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
       "id": "evt_7391afb5ce7c11a7bfa21d31",
       "fields": {
         "title": "6ce6aa4edfd317248773ec44bf367fb88077053c34baeebbc6642f20fb19f5ef",
@@ -4326,6 +5306,22 @@
       "batchHash": "59f378c5c66e9ad480df9566e86278deb9a9d014025ae12bbe57b6012db9977e"
     },
     {
+      "id": "evt_739fe8aeffc85a0c9b843638",
+      "fields": {
+        "title": "447e060bea2a11c9b8e048717fbfba2f0c6b806642ecdb63c05fae6f846d7d19",
+        "artist": "2d59f1aaa208d593b33ba8f540129920b5cf7c90827b5e7363e1adae0002d5ca",
+        "venue": "810fb13d08b12c03a0eb8853da3ad02e8f665e9d690c0f267873be3dcbfab185",
+        "eventDate": "3bd25aff1d3031c6b9a4e028af9cec7d1d8153c28921eacbe6800a1af9cedc5d",
+        "openTime": "4954e6852fb7e906b8f6cfe9a0bad4fc3fead43a46ae18d2bbf690937a49c4e6",
+        "startTime": "5e89566dc19da08aaab6a80028ca0d2e0325d9e8e9ef4c8989bdd97b7ca26b42",
+        "ticketTypes": "3c1c96aa4089e08b3dee9c91c17e7a84a37d722463415187a4279b4fd48c40f1",
+        "prices": "927300fa694edaf4c9d49594908fe73fdfdb4c4580641f7ef973c575646279ee"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
       "id": "evt_73ddbea9e8118996cb4e3140",
       "fields": {
         "title": "65c60811f71776a1ea930e995ac7fcefa73662add95fdb3da4330f1887c15f19",
@@ -4344,6 +5340,20 @@
       "verifiedAt": "2026-07-30T04:50:22.065Z",
       "reviewer": "codex-p0-raw-evidence-audit-2026-07-30",
       "batchHash": "59f378c5c66e9ad480df9566e86278deb9a9d014025ae12bbe57b6012db9977e"
+    },
+    {
+      "id": "evt_748e6bf7515da7f212aaf961",
+      "fields": {
+        "title": "a59d3b81278e26fc8cabf23707412ec73a1ccd7e9fcbe76179aa7ae34c642c4c",
+        "artist": "746cf33603f08a6797e04bb2eb961902b730f3d530b1d68d9ba6859318520b2e",
+        "venue": "aebdc83e06e6e0491c7cb5379327b87f0bc44f37a33617de19d3d94a2f34c451",
+        "eventDate": "b8ed68a22e4f3311ceb4d44420d4d466f7cedd379f47beb4ac73e13a8c2a5b4f",
+        "openTime": "e1b217c5d42623bbfceb5306763571f16e05e761b11665c236b79700062418e4",
+        "startTime": "c9ce509413962503f703207132bb7eb58b9226d744ae5b2e37ba6e21bfcba57a"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
     },
     {
       "id": "evt_75f2c96ce9c68d6a8303cbce",
@@ -4399,6 +5409,20 @@
       "batchHash": "083be515749b78dc179f939a0283f32ad5cebaec3ec0d4fdd661497db716e454"
     },
     {
+      "id": "evt_7640739749797eed9f8a68a6",
+      "fields": {
+        "title": "4eafab0676e6e4a5cce2a44f5fd27382bf94b9a4775aa7859baa578501510271",
+        "artist": "7428f05e99e529f64e8c89b88cdde1ad323189f0c90a4df993419fa0fa24e770",
+        "venue": "f816d1674c6b65fcbaaac71c4a7bfaeac61f08a65407c6dc70566daa3ee2d37a",
+        "eventDate": "6ea167f01b6e8ebc9b62e96370490d01030ad0bb29aed8cf7757261344661d56",
+        "startTime": "21357a99beded2e3f0bb5cd69e00d1441ce22c96d8ef3bda5d716a0664870104",
+        "prices": "cb6b5602a00ce2256074bcacdae1a87c6fc85d63414fc019a6f6d6bae7ba096b"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
       "id": "evt_76baa565bca71e5195662c3f",
       "fields": {
         "title": "2ab605b5f980640e2270ac963d6ce38ecbe3312fb6c237747f6de1a88682bd15",
@@ -4417,6 +5441,21 @@
       "verifiedAt": "2026-07-30T04:50:22.065Z",
       "reviewer": "codex-p0-raw-evidence-audit-2026-07-30",
       "batchHash": "59f378c5c66e9ad480df9566e86278deb9a9d014025ae12bbe57b6012db9977e"
+    },
+    {
+      "id": "evt_76d9d3f4dfd948a8db80be2d",
+      "fields": {
+        "title": "4152b87d5a61b37b3d64b06cb521e8a7e3b3c086b0668fdf6d1d2f81b327986d",
+        "artist": "8cd04972180388f6d4317f873d1753e3db0ecefe829e068e5e33d3040510c494",
+        "venue": "5720401959e2a42bfcd8a902330dffd3e6f11779d0e5c7a701803187fc363adb",
+        "eventDate": "943f041a74aa5633253c180a7c147fca0ba9e83a9fa4362ed73f81ba66ed08cd",
+        "startTime": "32c38aaefd4cd80d2397140691421c9fa467f0c7c79f8cc5d10c70f2e4d2f104",
+        "ticketTypes": "84a4e1e304482cde4c55a23adcf710c720395f947fabcc56cf81029103c62f87",
+        "prices": "fc18b0626a414dbf94448ec12e5faccceb141672a15b04886217d678eab86c08"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
     },
     {
       "id": "evt_7750a841222fc7f19afa6726",
@@ -4451,6 +5490,25 @@
       "verifiedAt": "2026-07-30T05:28:09.697Z",
       "reviewer": "codex-p1-full-candidate-evidence-audit-2026-07-30",
       "batchHash": "083be515749b78dc179f939a0283f32ad5cebaec3ec0d4fdd661497db716e454"
+    },
+    {
+      "id": "evt_7771d12d9a56873fd7d03598",
+      "fields": {
+        "title": "22adeed7efcab0477af206b6b6fa19980aea050c253b82f30427a57a202c2184",
+        "artist": "3cfedf41ca62747e1827aa6e1291a043cf9b41560c97e2c5b8da2f263bcc41a6",
+        "venue": "0ed578cf6b6fa38f6ff0a8525104a08bac4cde44d17709d843d84effc84af249",
+        "eventDate": "97f0cc2ed4d9b12618489bb855025259f10d2a026e6aaf2fd20f88e7423b24c2",
+        "openTime": "5ac6cd3549c1ce4357f59657759cbbac89d4a8e6b8251e0dafe287ea44b9d90d",
+        "startTime": "018cd35950d2893b0df161dae33b64dbb7c944b0b929a271ed30eccba35eae69",
+        "ticketTypes": "ccc959f11c3f6f5f9848b896a32d61473d8194093ebc5e4c1e61b255f453a52c",
+        "prices": "b556ba255dcb1d2a0eab055293712375a0962e3e331c9505a8e55615db6bbab0",
+        "additionalFees": "022f2803cda125214aa21198f987f98c88b225ac0123ddec0ff7090cf0896027",
+        "eligibility": "9c27634e8cb84058ad933834cfc0e476036618b75064fe7ff489ee6a6579115b",
+        "purchaseUrls": "05b28ad277bdab2d90aecf3bd07124b24878308136ec87279dd3cb7d4cce36c4"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
     },
     {
       "id": "evt_77afb5fca9dfc5667e721fda",
@@ -4812,6 +5870,22 @@
       "batchHash": "59f378c5c66e9ad480df9566e86278deb9a9d014025ae12bbe57b6012db9977e"
     },
     {
+      "id": "evt_7ca2418e0a58672d7538724c",
+      "fields": {
+        "title": "19d778457935a5ba809eea0f9f3ad4825009898c0ad0e758a93a8d0417ee02aa",
+        "artist": "cf02782ef69a1b87a70331147916c2b296d5ed5f51f991ce7386bbf76c10708c",
+        "venue": "8681f0c6a011899a3aca6269b03d96aafd81852e877e67c106f8f35a5efb9af8",
+        "eventDate": "1598f401b182f41e72c096442c6e97cce2609c41abc5b741f56a666a089c9b8a",
+        "openTime": "2257bdd5aff8e5cd63e6ab3d3de2592dddf4cb6fe72954c3368b4bfd947190c4",
+        "startTime": "91ac3cad4c08b9ca2066dfc5125b98ad3a7c789155f2bc29d3e00cb3bf0575c9",
+        "ticketTypes": "d6ac6403d21f19522dcc9afd2bb08af3dc02bbd96bef660191a55b39157c08ea",
+        "prices": "4a8f70f7d71be9c724293d3ab2af33d9655eb61b2509adcb9bc8d9d1a46fc2a9"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
       "id": "evt_7cc2265053c26d59f3a70e31",
       "fields": {
         "title": "8b72f70de657a6195c6e033f936186bd2bc2d7f55d8c97c4cd5b9a03988888b3",
@@ -4909,6 +5983,24 @@
       "batchHash": "083be515749b78dc179f939a0283f32ad5cebaec3ec0d4fdd661497db716e454"
     },
     {
+      "id": "evt_7ef855290c2cec377f7d5ddd",
+      "fields": {
+        "title": "2fc0a265cafeedeb0282b8d38676f2ed9492e7eea897296e69734f05d6c6c805",
+        "artist": "0697c253072f3a909259ea68ff95ecbab5b80f244c61308dec386fa42b251a92",
+        "venue": "1fc50e921c93282a3288754996d630179c9d31f2cceb31fe0b68dad620a56bcd",
+        "eventDate": "a3daf104f03b75558b684337d36b83fb7cb30f01cb9d6a878f0645a3c31970c9",
+        "openTime": "4ea3c9f0c6e36c90d92c272ab50bcd029a3882920589be885ca9ca5aa159fd51",
+        "startTime": "ad7516be34184e430d41a18a30ba398e7aaeae09d4d9431dd9c395f5f9c30ba2",
+        "ticketTypes": "2fb5f66f6b342e0e91c2ffc8a6522927df60e3f672b47d4112c4877a0a3b05d1",
+        "prices": "37714b7f8d9b2e733fe37f5e6057b00477283f8a89f6120caf96ada7caf3c4de",
+        "additionalFees": "7e4c950655bfb1c272d061ec4d95162159edf1de90d9753f11ccdaea8d9a8bee",
+        "purchaseUrls": "06fbe25957f53168882669ce58ee757509a378c789cdc919d165d1d734c47079"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
       "id": "evt_7f5f66aae5d55c9eea097d11",
       "fields": {
         "title": "a7f433ec9220b4d2aee4de17c81c0cab8f910fa5d9fe1ef8847a39afc6a0a7b7",
@@ -4923,6 +6015,21 @@
       "verifiedAt": "2026-07-30T05:28:09.697Z",
       "reviewer": "codex-p1-full-candidate-evidence-audit-2026-07-30",
       "batchHash": "083be515749b78dc179f939a0283f32ad5cebaec3ec0d4fdd661497db716e454"
+    },
+    {
+      "id": "evt_82ee4b064c6e1f1438040bc4",
+      "fields": {
+        "title": "4152b87d5a61b37b3d64b06cb521e8a7e3b3c086b0668fdf6d1d2f81b327986d",
+        "artist": "8cd04972180388f6d4317f873d1753e3db0ecefe829e068e5e33d3040510c494",
+        "venue": "5720401959e2a42bfcd8a902330dffd3e6f11779d0e5c7a701803187fc363adb",
+        "eventDate": "80340551e217d31eac7c42dc95aded7eb6cc2178943a7094431bff44561fd33b",
+        "startTime": "de3b0efafe55bc1b279e57ba6fb520ed228d515fa13826f3238ab510ea3434ca",
+        "ticketTypes": "84a4e1e304482cde4c55a23adcf710c720395f947fabcc56cf81029103c62f87",
+        "prices": "fc18b0626a414dbf94448ec12e5faccceb141672a15b04886217d678eab86c08"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
     },
     {
       "id": "evt_8305240fd1b38fe740c7af32",
@@ -4987,6 +6094,24 @@
       "verifiedAt": "2026-07-30T05:28:09.697Z",
       "reviewer": "codex-p1-full-candidate-evidence-audit-2026-07-30",
       "batchHash": "083be515749b78dc179f939a0283f32ad5cebaec3ec0d4fdd661497db716e454"
+    },
+    {
+      "id": "evt_845f814442a07f9e7b743a8c",
+      "fields": {
+        "title": "fcdbab346ec4cba0796172ac82d6ceb9525adaf4e32958b0e1d2ea119862d2a9",
+        "artist": "dcc0643bc3331bc78643882281c0e7c75eb37ded5e1acb0176824f0276b9d035",
+        "venue": "566d83459a6815bb878dddb3279c09014004a8aa3e4ac9dbdc4742c5aaf12709",
+        "eventDate": "f255b519bc63d66c45a4b597f6a7337c14937f042027e88b23ec67db248338e5",
+        "openTime": "052e9680ceae871ebbd5fdcfa2d963506bea9b11a6953418f7071e35084c6516",
+        "startTime": "618f2a65617cb7dfa503fdf56b8f7a0e4e43ac84b387a8a42662fb326e695c76",
+        "ticketTypes": "d629831dbe3d40493df8d84c3384699e0639f16f95ec196ab9e98166ae48322c",
+        "prices": "0d9b3c37ca56c4a312408be7481bd9a47a60fe40b13398336635cf447662f606",
+        "additionalFees": "2090b476b431f2d8e9c9bfc0ba587d3914f90e5e79107ac62955cb026ad56b0c",
+        "eligibility": "4abc7a01971ccf963838d39365bcdeb0b7b1c799ca476a009f0f16b2e70822be"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
     },
     {
       "id": "evt_8539f10f2c769a599adee93f",
@@ -5143,6 +6268,33 @@
       "batchHash": "083be515749b78dc179f939a0283f32ad5cebaec3ec0d4fdd661497db716e454"
     },
     {
+      "id": "evt_872831f9808750caa873b1c1",
+      "fields": {
+        "title": "09b93570cb92a71c1ba03296759bd408a4229892b2170807cb32f18c48a5f59f",
+        "artist": "4990eed7fc229b3d2ef9bddfe80e0f13ebb342246544e4fb45b07c93c2cc82a4",
+        "venue": "f46f9d82c500c940dbd373c95b55da0c8b19ac2afc97018a47b72cc55cc50624",
+        "eventDate": "3adbd82a4f9c94b84cc1bd237e11b614dd399048898f944a08f50227bfd3ba4b",
+        "startTime": "c4de717dfbf544e6c34e37f1abe98889b2b486062bc36801ac2c385dd2169abd",
+        "ticketTypes": "84a4e1e304482cde4c55a23adcf710c720395f947fabcc56cf81029103c62f87",
+        "prices": "82f84f55aab501afe821adee3839b67528ed68c7b5f297dd15255bf7f7a5ce98"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
+      "id": "evt_87595e1b9ea29d9f879a230e",
+      "fields": {
+        "title": "e5ca3fcdaa7c11ad9a2f267772555d978d74ead34d15899b485105b4260a5fbe",
+        "artist": "9f98c65aa43a126f3e4beb7f1da25163345829c704fa051e6f72a5ff939554b5",
+        "venue": "3ab776ac30bc3541e893ea52bd025dc368a364ec7f0fc202b8f6e2dc5a0cfac3",
+        "eventDate": "82ce3e2659ef3239580cc6355407d54feaf68e0fa7bd607c6faf0abbb59ba42e"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
       "id": "evt_875f61ffdb76cbf4895d0c00",
       "fields": {
         "title": "06eb958a20d8d3084a447b426d4c5e9570bb8ad85da855fb459d9dbf08152914",
@@ -5252,6 +6404,21 @@
       "batchHash": "083be515749b78dc179f939a0283f32ad5cebaec3ec0d4fdd661497db716e454"
     },
     {
+      "id": "evt_8a07690393d4cf8b2ebc5ae0",
+      "fields": {
+        "title": "6b378f8631bbaf920985585dfffd16b5724e398b7bd517494a68798203199874",
+        "artist": "3479b6863ec9a955d27a144c731098945f316e3afd5ed8902fe1c5a674bd3273",
+        "venue": "f816d1674c6b65fcbaaac71c4a7bfaeac61f08a65407c6dc70566daa3ee2d37a",
+        "eventDate": "d2f7b6d7438b42f491716e4027fb4b7046f926a26381c85ca5dfd20c3b3205c4",
+        "openTime": "1da9628c8854bdd2369122fa742148240068daff82b68ccc7fd9628420c2efc5",
+        "startTime": "1ee4d9c9d828aaa4ee391c8eadf83365710714a8f7fda78ef73b19d741a218da",
+        "prices": "6ab77b1e35577686f158bdf5a5b8286e8182e521d3de6195cf032bd92703532c"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
       "id": "evt_8a7e6cdc56355157d13601af",
       "fields": {
         "title": "f723ea752c3ae2fa9930f843c067562400d2045c44a4121d940fa39cedd10b48",
@@ -5272,6 +6439,22 @@
       "batchHash": "59f378c5c66e9ad480df9566e86278deb9a9d014025ae12bbe57b6012db9977e"
     },
     {
+      "id": "evt_8aa7c3e3afc1b3033e6b3bf5",
+      "fields": {
+        "title": "70be47f344f589acbf1d6c27ac4cbeb63fadb6d5e1e0f11d3fc7cdbb0c5b7171",
+        "artist": "5262995d75c9de90e86140388da1677962685a6a1c94085070e5612470dd2b3d",
+        "venue": "d2acdcdf78f225f5fb0ec317cf86c6c5503970b9e9487be8ec7069e357a3d471",
+        "eventDate": "50ec72c9a85c3d6612cdec81175aef9470e2550e9b340c95a1283f1e9c64b966",
+        "openTime": "1e9b57297d86fc46754d298a9d256d03261d68b0bdd777b46a029a1ac3819b9c",
+        "startTime": "a716b75971e0e608a8afcfe53c437114becc78efc6e8b999b7f2e7b53e28c526",
+        "prices": "44ffa597863aabfb6fc67823669bfc19987183e735a844c3cd73e4dcd82d220b",
+        "purchaseUrls": "826240096bbf6de3864c21fc5ae53fa2425fac05f7106f5a5613bd7fd085764e"
+      },
+      "verifiedAt": "2026-12-22T09:14:59.488Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "54b14e9b03f13570ab89efddc5c458be069feec39c4d7fc19f0030f3f60d11ae"
+    },
+    {
       "id": "evt_8b32341da34a6cb7f3f7102b",
       "fields": {
         "title": "3ed8e9b571f466c11bfd907c1431e84a94f92c70a0d2c83e074cb0fb88a6e92d",
@@ -5284,6 +6467,24 @@
       "verifiedAt": "2026-07-30T05:28:09.697Z",
       "reviewer": "codex-p1-full-candidate-evidence-audit-2026-07-30",
       "batchHash": "083be515749b78dc179f939a0283f32ad5cebaec3ec0d4fdd661497db716e454"
+    },
+    {
+      "id": "evt_8b4d1e43b7c1b705147f36b4",
+      "fields": {
+        "title": "3f99adcfb07fbb275d42fa0be01b8192864f889874ff6a9748ad25098134a6b8",
+        "artist": "59d1a578c9de698fa2ded192870a78f627e6a3ff2ce007f8f75b46d3085704a9",
+        "venue": "ad7195511376861cb914aa81f08e93d28af18149bb60f7460655deb4af307748",
+        "eventDate": "f99d5fa52905d64d7e890453020e0574389a0bd1da248ea3a5ea4452131c9677",
+        "openTime": "d7d1bf7c6a75a83432b118bd229406e379747a13f76e9c14814f9acbc9b82af6",
+        "startTime": "18f20f0169c64afa77d71b4c8f4fed5447f4bd5333ed41a74a03fea95b72263b",
+        "ticketTypes": "1087aef7aa968793b5e45c76cf6136b85f66bed8f14edf5c77dd21db22e52c9e",
+        "prices": "82ec245afb47e7e37bb163cf107f424c88e61e3c0492c512832de735cdaad8fb",
+        "additionalFees": "9aed4aafca6b42b524254579beb1003fdedd9b3e90cbc5bd5c2c3b78a7a1d07f",
+        "eligibility": "acb1c4b164387b183eeb31d42a0e4a75c77124e3b0c319e8f7a6f2d9a417b72d"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
     },
     {
       "id": "evt_8b5a54e8fa92c9f0b4b5692a",
@@ -5304,6 +6505,24 @@
       "verifiedAt": "2026-07-30T04:50:22.065Z",
       "reviewer": "codex-p0-raw-evidence-audit-2026-07-30",
       "batchHash": "59f378c5c66e9ad480df9566e86278deb9a9d014025ae12bbe57b6012db9977e"
+    },
+    {
+      "id": "evt_8b85545ea411bb9f11f9acbc",
+      "fields": {
+        "title": "f90edf884058f7a3244c2f0ac5128013dbea25171ada4648679248676eee3a6e",
+        "artist": "8c944fec2224d27daadad02b98a47ed6e0a4575e0048e4559b67ff1373287791",
+        "venue": "c1a2e382f2ac5cb611d6a9d4ca991360a174b9ad0b50bc9a8f3ffe4436daf16a",
+        "eventDate": "43f13a36252ddf7925da7724a2f01a866ae428729da2ed556605234a8db4479f",
+        "openTime": "c0313b08dc5f3be8194bc9c2d1cd44f0a463ae9cc37f143956b61eadc7d1a4da",
+        "startTime": "94b741013248adb83aa87077da5369a13484559d45ec798f2701b0195314e2af",
+        "ticketTypes": "a4e7ed5d103e5a3e7242acba5bc4143361049884c6d03f33d1cd966ff22778ea",
+        "prices": "6f17a70908a8b177c5a26e3cbef125d70b8a192c4b512ebf241ff9d25c3ebe16",
+        "additionalFees": "6d6555ae6780b278a72992c1e5a90b0a962dad67b457933f2c34b3b45ac8368b",
+        "eligibility": "0dd5a3e109b357284f380ce85f36a4151dd32c721713af32eced06ac455dd804"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
     },
     {
       "id": "evt_8c9588e2913235bcb5464d7f",
@@ -5549,6 +6768,22 @@
       "batchHash": "59f378c5c66e9ad480df9566e86278deb9a9d014025ae12bbe57b6012db9977e"
     },
     {
+      "id": "evt_9151a80cefeda22c66a0c677",
+      "fields": {
+        "title": "447e060bea2a11c9b8e048717fbfba2f0c6b806642ecdb63c05fae6f846d7d19",
+        "artist": "2d59f1aaa208d593b33ba8f540129920b5cf7c90827b5e7363e1adae0002d5ca",
+        "venue": "5c7eaa94ab6700e7f9cb2e654911d49561c311074586e8418155234e247e6c84",
+        "eventDate": "f730ddd31156a500c1b3a453ef1874ce96521ece9df9930bf6b6088e528adc27",
+        "openTime": "4954e6852fb7e906b8f6cfe9a0bad4fc3fead43a46ae18d2bbf690937a49c4e6",
+        "startTime": "5e89566dc19da08aaab6a80028ca0d2e0325d9e8e9ef4c8989bdd97b7ca26b42",
+        "ticketTypes": "3c1c96aa4089e08b3dee9c91c17e7a84a37d722463415187a4279b4fd48c40f1",
+        "prices": "927300fa694edaf4c9d49594908fe73fdfdb4c4580641f7ef973c575646279ee"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
       "id": "evt_919203b973b92382cea8d2ec",
       "fields": {
         "title": "54e6643d3ac7f58e4fa0cc91bc57f92ee4e9400e41d9924e84bb4ce176310913",
@@ -5654,6 +6889,20 @@
       "batchHash": "083be515749b78dc179f939a0283f32ad5cebaec3ec0d4fdd661497db716e454"
     },
     {
+      "id": "evt_9439daa107d45bb6780b6cbf",
+      "fields": {
+        "title": "a9ace1894a23260cfc148239e24341b1cf80cb59161d35d1818f6fc4affc5473",
+        "artist": "9c02cc9a3a6baa2f6b68493aaff2a227aab7643c9736499ff00dd7914be29970",
+        "venue": "3a9e4e3b75a9218907d447862f3c9e1d66062a3917b93343db6d50bd121bb509",
+        "eventDate": "cf4abba9c64f95c8abe5080222bae0856e24a40dade73d2e8ca935a4d3e7c311",
+        "openTime": "08e3896ce325bd6dc1a15335d1e275106635d7b36f76e8acc36943c39fb6629f",
+        "startTime": "56f782e466a68fdf55b9b69de0c881e728bd72cd04c0d223c455096be92666fb"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
       "id": "evt_945188d9d5b30fa170557d8f",
       "fields": {
         "title": "e91599977297b55af0f31cb322ef59345043fd539f1f7c7bba821c2c207771c2",
@@ -5752,6 +7001,24 @@
       "batchHash": "59f378c5c66e9ad480df9566e86278deb9a9d014025ae12bbe57b6012db9977e"
     },
     {
+      "id": "evt_952a50289320ac1ecf82a590",
+      "fields": {
+        "title": "c79f6b94624f3ae2523671c07f8cdd4c7c3b7a226bb1ae627c70b3c1a7911c9e",
+        "artist": "4bbc1cc4d77d3d606ffaf90224b259580c9ee05fb27eea5de5a9e890b606f283",
+        "venue": "48f055041253fa093268601dc59a08964d4405dda214c8f1456bd490393da8a1",
+        "eventDate": "b72f2843bf08f1eb1dbf4eebfe1fbd214f04c394a33af1f8fd44c89206893566",
+        "openTime": "233c68b39514fff4ea123b069e6da571d98033ddfa093ab643e2110dd137b24e",
+        "startTime": "5b67f701aeb31e13a176638a808435ae03913ba25a6fa983ab585d41a22bbdf6",
+        "ticketTypes": "f6323afcd74f8460b4583b1ae9914b98f45983f13b4f8a2f11b19cf78088d2ec",
+        "prices": "5e6689c529359cf4d3f511c35f3cd84af220b985ec977d0c381b1b5ebf3e366c",
+        "additionalFees": "4dc5f74504cef710702cba26eb8c93e1fdade7a40f5f188fc6689f7f7da8bf74",
+        "eligibility": "36cd10ed7ae9d2695620c5822454c212105171ad33eb421f24a0a444590fd544"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
       "id": "evt_959aeda2f7b19f4d905a23fe",
       "fields": {
         "title": "e767ee333b61900d2b348e306d33511d35a18fb7602603478018a81102ceb72c",
@@ -5792,6 +7059,23 @@
       "batchHash": "59f378c5c66e9ad480df9566e86278deb9a9d014025ae12bbe57b6012db9977e"
     },
     {
+      "id": "evt_96a4ec348bc240b783d30b5f",
+      "fields": {
+        "title": "135d3b64c70eed61bdbadd3aed278c02249d030db4530b40bcd6425a8f4f6564",
+        "artist": "4b21b80d68d0b8e228f493fb2e0f7ee43432c42186cbebd2eb442b8364c0e4e0",
+        "venue": "1b27abc2beb02bbcb38582321cda7e8554cca836cc05f74ed062eb2d6fdbbe9f",
+        "eventDate": "4e3344edd50d8d9bb50f0c42c505b6a33a8a9ad2c06adba49fe3fe15ecb9917a",
+        "openTime": "87100253f2d09cb2a15c7d7dd6b8b6cc9f1c61701f19cad5734b50db69b98919",
+        "startTime": "d14616802ddc6a97df1d4a31989a6873859e044b672048e3bd6cb29bb38cda17",
+        "ticketTypes": "de192a4fd0ea8e45aae30ef828051f5efe32d93969c39f9712b99e2585d688fc",
+        "prices": "400be1545dcd8e81aaa34feebd135870694d45c343246a272b82038f6806aa9e",
+        "additionalFees": "cd50d161b353e09593816b5ec7b87f192044b14c5b5803514270e6b0b2a5b07d"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
       "id": "evt_96fd12865d857982e589be7e",
       "fields": {
         "title": "581d35473e1a8bd39f3cd349785155cba3c1d8e41ebe14b2dd80dc728fa8b031",
@@ -5810,6 +7094,21 @@
       "verifiedAt": "2026-07-30T04:50:22.065Z",
       "reviewer": "codex-p0-raw-evidence-audit-2026-07-30",
       "batchHash": "59f378c5c66e9ad480df9566e86278deb9a9d014025ae12bbe57b6012db9977e"
+    },
+    {
+      "id": "evt_970b8998a5a9c30b530ff8e5",
+      "fields": {
+        "title": "4152b87d5a61b37b3d64b06cb521e8a7e3b3c086b0668fdf6d1d2f81b327986d",
+        "artist": "8cd04972180388f6d4317f873d1753e3db0ecefe829e068e5e33d3040510c494",
+        "venue": "5720401959e2a42bfcd8a902330dffd3e6f11779d0e5c7a701803187fc363adb",
+        "eventDate": "9f3ae71fbc8089359c70e59e754c772d3782544312f47895b388032fb8d72e16",
+        "startTime": "32c38aaefd4cd80d2397140691421c9fa467f0c7c79f8cc5d10c70f2e4d2f104",
+        "ticketTypes": "84a4e1e304482cde4c55a23adcf710c720395f947fabcc56cf81029103c62f87",
+        "prices": "fc18b0626a414dbf94448ec12e5faccceb141672a15b04886217d678eab86c08"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
     },
     {
       "id": "evt_973f42b4e70d47ef29e0505d",
@@ -5920,6 +7219,24 @@
       "batchHash": "083be515749b78dc179f939a0283f32ad5cebaec3ec0d4fdd661497db716e454"
     },
     {
+      "id": "evt_98e4a2bf8d2965af01a5ba04",
+      "fields": {
+        "title": "671eb8774183b29b2f9e598aefd498f59b15f0012aca3e1607c6a2f700d86281",
+        "artist": "2c838aec6167d5c8473d58a48eb7a465b841238f76c74a6c306f579644fe31c2",
+        "venue": "9f7a6202211c57ab3a6695cb0fc17fec6c65d93f1d92860eadf32bc3548c82bf",
+        "eventDate": "56fee9542fba3afe8257d65f5272a4265cf5cb02fbffadd70a83516641ad87f4",
+        "openTime": "d0105b4adeb3e82a73521b26446ecc08edab226cc14fe58c54922546c27292f5",
+        "startTime": "968bc06c43506916f7ed83442abf1ae8b4a010cea213e9271dc198fdda6b8607",
+        "ticketTypes": "e00a10b99907bde70e39e0e6ec19b2e11b3bdf363fbf5a37b5045fdcf5b1c73d",
+        "prices": "fd4b1df1605ad8d44b090e9d8a29e439bcc929958dbb799cde579570a7c54591",
+        "additionalFees": "a9958e2c360476fa734a8ab4fb4e8a68ff4befea93e5fbaa51257b4612675171",
+        "eligibility": "8db9d243fe95c9c86a1fe2fbce37947f0c26db887a0adf9daf967964a9b6d3d6"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
       "id": "evt_99123040e3be1569a57d4738",
       "fields": {
         "title": "2f3884a379b0a568442fd447c45f3b334c2cbbfb13f51e26fdefcc2d210d0013",
@@ -6008,6 +7325,21 @@
       "batchHash": "083be515749b78dc179f939a0283f32ad5cebaec3ec0d4fdd661497db716e454"
     },
     {
+      "id": "evt_9b1cc9be02e61a0a2079b8d4",
+      "fields": {
+        "title": "09b93570cb92a71c1ba03296759bd408a4229892b2170807cb32f18c48a5f59f",
+        "artist": "4990eed7fc229b3d2ef9bddfe80e0f13ebb342246544e4fb45b07c93c2cc82a4",
+        "venue": "f46f9d82c500c940dbd373c95b55da0c8b19ac2afc97018a47b72cc55cc50624",
+        "eventDate": "5062f7dcb6ad250259a5c786857640b66f86f626720c18be0bbf90529a6904c2",
+        "startTime": "c4de717dfbf544e6c34e37f1abe98889b2b486062bc36801ac2c385dd2169abd",
+        "ticketTypes": "84a4e1e304482cde4c55a23adcf710c720395f947fabcc56cf81029103c62f87",
+        "prices": "82f84f55aab501afe821adee3839b67528ed68c7b5f297dd15255bf7f7a5ce98"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
       "id": "evt_9c72b22d6762d088ea5aeb0d",
       "fields": {
         "title": "a349111050f0f16586eaf161f1e2bbf7afc21aa0c5a7973f72d52f2d8c9cb746",
@@ -6026,6 +7358,20 @@
       "verifiedAt": "2026-07-30T04:50:22.065Z",
       "reviewer": "codex-p0-raw-evidence-audit-2026-07-30",
       "batchHash": "59f378c5c66e9ad480df9566e86278deb9a9d014025ae12bbe57b6012db9977e"
+    },
+    {
+      "id": "evt_9cc63fa8225f02a59b311a21",
+      "fields": {
+        "title": "64f77e7d067cda7085fac48c2a0ee2efabcef4b5bf116d0e516910af0685299b",
+        "artist": "62cfabe1d67fb1ae19f1ac97baca6a5430683a44a3202120283b635242a869d4",
+        "venue": "bc32e8254cf280eb6a515356a8b714976dca99e1b0c5dce45a7fef5581e42279",
+        "eventDate": "9e10faf104b306e15de411396dab9c8c82fd62a8f181b35d52919fd1e6290b6f",
+        "openTime": "aad9d6b8fa9f240e24d026d4622bcb8102cc4131d1e290e86801cf9cf5452b1b",
+        "startTime": "0f4061817a4457577ddbd6c52de3e83dde4db970ff6f859bcad56d28793819d1"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
     },
     {
       "id": "evt_9d2a2804d4a0024d2618efad",
@@ -6245,6 +7591,20 @@
       "batchHash": "59f378c5c66e9ad480df9566e86278deb9a9d014025ae12bbe57b6012db9977e"
     },
     {
+      "id": "evt_a109e1e0a8caaafda3f17256",
+      "fields": {
+        "title": "53774d4bd0c89f3bb556f30cf8b85d80a384bfa5076e7dbb94a97a9f16735514",
+        "artist": "7054d963a2be4b9efad0d4a7c2787b12efb3c3c44266c0cd554d5da55a96acca",
+        "venue": "44c535fc8144cc4e5896d1416c9cf3424fcf170448ef9719318d770724f77056",
+        "eventDate": "58e28a6682093b5265737d669a75cee58e161cac5d6a9a8985376c1560eb80f2",
+        "prices": "f08c0ec9e6da682ea4f152e764a94170127f3d04545268f6bfdf40dcd7cc1ff8",
+        "purchaseUrls": "a795a76777bea16101aabee464cfdf11af550cfa6402ac290c6c6a8b43bc3f2a"
+      },
+      "verifiedAt": "2026-12-22T09:14:59.488Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "54b14e9b03f13570ab89efddc5c458be069feec39c4d7fc19f0030f3f60d11ae"
+    },
+    {
       "id": "evt_a1c9a501814e5e5e6f7e9a9c",
       "fields": {
         "title": "35aa6086b9c41c3efd90fde24e9716ebeafd034e5d0b3d106b46cceef272a934",
@@ -6263,6 +7623,22 @@
       "verifiedAt": "2026-07-30T04:50:22.065Z",
       "reviewer": "codex-p0-raw-evidence-audit-2026-07-30",
       "batchHash": "59f378c5c66e9ad480df9566e86278deb9a9d014025ae12bbe57b6012db9977e"
+    },
+    {
+      "id": "evt_a2df6fa85a549f638b636f64",
+      "fields": {
+        "title": "70be47f344f589acbf1d6c27ac4cbeb63fadb6d5e1e0f11d3fc7cdbb0c5b7171",
+        "artist": "5262995d75c9de90e86140388da1677962685a6a1c94085070e5612470dd2b3d",
+        "venue": "d2acdcdf78f225f5fb0ec317cf86c6c5503970b9e9487be8ec7069e357a3d471",
+        "eventDate": "106e8061f1b0dd8064b55d4c88ecd4b73063f4580ecde84cc5345e136f939a71",
+        "openTime": "c2bfd7f03aa36cea9e59e59e3e9bf2395cd0e01e6b2074498f9179566e82fe2b",
+        "startTime": "8eebc406c38f51752cfa653345fbef253c7a950884de636964259c6b1abf48d2",
+        "prices": "44ffa597863aabfb6fc67823669bfc19987183e735a844c3cd73e4dcd82d220b",
+        "purchaseUrls": "826240096bbf6de3864c21fc5ae53fa2425fac05f7106f5a5613bd7fd085764e"
+      },
+      "verifiedAt": "2026-12-22T09:14:59.488Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "54b14e9b03f13570ab89efddc5c458be069feec39c4d7fc19f0030f3f60d11ae"
     },
     {
       "id": "evt_a331c482f3400fb59c6a14b2",
@@ -6420,6 +7796,23 @@
       "batchHash": "59f378c5c66e9ad480df9566e86278deb9a9d014025ae12bbe57b6012db9977e"
     },
     {
+      "id": "evt_a7a41f47c55c04fb8c2d24e4",
+      "fields": {
+        "title": "ed54fb4eacfa50b1ffc26743e87f7bc6ec6ac27691d1bddab654502bd89252a5",
+        "artist": "1a1a0d8cbe120d2a732b1f29fc93c55bb7dc80144a4b49a19e18d66c21492436",
+        "venue": "307436e01612c87bc92365b6070d197633759b1505062d0d17d97e2b88f80f1e",
+        "eventDate": "ada506888674cc73d162ce17caf582d8bcdb1ba381e551642a0e0738bc366602",
+        "openTime": "6fbcdecf8d1e4da046d7653bed0d6c4791956d87df1e5de690017a1d11e1fc41",
+        "startTime": "85cc57ce13aba753d4b1fe6a904b752c474908ba3e0588307e2eaf0e8faf7be2",
+        "ticketTypes": "4e7474f58fec6ce36d0eab004667e08cc9829158d95283121eaffaf58da70965",
+        "prices": "ba684890684dee9ebd45896959888252c4a4865b35c895377820c1278adfd536",
+        "additionalFees": "20481fda755477bb678d822e632f29ce9251244c812b472b46fc5aeff6ab02b8"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
       "id": "evt_a7cd4f23a61d4c8dc798117f",
       "verifiedAt": "2026-07-30T04:50:22.065Z",
       "fields": {
@@ -6515,6 +7908,20 @@
       "batchHash": "083be515749b78dc179f939a0283f32ad5cebaec3ec0d4fdd661497db716e454"
     },
     {
+      "id": "evt_aa41a399baac3c1a0cc59fa6",
+      "fields": {
+        "title": "9e2fbcd9fb15474cc9fe57fe9948b246915c80a63066673fcd23f99b1579f8df",
+        "artist": "88ca678413883f0ea54f99911aff992037e0285c45b03b98d387bd2e75fe4a23",
+        "venue": "aebdc83e06e6e0491c7cb5379327b87f0bc44f37a33617de19d3d94a2f34c451",
+        "eventDate": "8e8da39365445e0a54aa7ff5600cb398c3c2e0244e99c1ae2d3c2c39133b2d71",
+        "openTime": "8c7b90fcbdcc0c5846d9820c87777ab107ef858ef281191b31f96ded6aaeb351",
+        "startTime": "32dd46ea70fe07d7a9a45e1117d7ab6759eede4c7c140560a0d598f4877cea3a"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
       "id": "evt_aa5c8ae74620659b59f70366",
       "fields": {
         "title": "3bd61140e349f873d24ebab63e48907868d26c3e9328b0cacad2f0df33761c38",
@@ -6585,6 +7992,23 @@
       "batchHash": "083be515749b78dc179f939a0283f32ad5cebaec3ec0d4fdd661497db716e454"
     },
     {
+      "id": "evt_ab9ba9c1ce33441248cd0731",
+      "fields": {
+        "title": "56efe1c548329564b0cea430557a33c2286dce0a49643f36adb27d0d5833ccba",
+        "artist": "b07de8bd2027774efcfa8c92cf7d919f0b40d4679a5724e52fedf933bd272347",
+        "venue": "63c74cb1a3b296114561bc91d470aa494dfa240f2c3b93ba3d8d5242f487f47a",
+        "eventDate": "2526355f757de397f336c95e4c6c99a889a07351f7d31d5e8e4eb43f219c3855",
+        "openTime": "76d1bd8c762b1f2fe74544d607da0621bcfba8a0217716fc68dc648bb74ccdb1",
+        "startTime": "4bdaec3ac779f4edc217ca87b5e7b9af9df22a9eb6ed30536e451342f903793e",
+        "ticketTypes": "05c2347cfce6d93c928ca676aed32dd4c1aa3ce07854e76b3d530d5210fb3dc9",
+        "prices": "b6818646db3b55a326a798537300e098ed07b5eaa4d25168e3b7f57c2882da6f",
+        "additionalFees": "6cce6c6bbbb3bc3097110cdeb9e2b2d9c2358259d1351f127827f036d8ca9044"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
       "id": "evt_abba8c845b06acf5cd40a11e",
       "fields": {
         "title": "b8cf912177d0d741b532590b078aa1c404c4d3ea63e1600f99398c58e4e7f241",
@@ -6619,6 +8043,22 @@
       "batchHash": "083be515749b78dc179f939a0283f32ad5cebaec3ec0d4fdd661497db716e454"
     },
     {
+      "id": "evt_acd705a78ccde1262e023ade",
+      "fields": {
+        "title": "8d1523db9deda9e08e26ffea54a95a4352429de8a24f4d8166729f62c849fb38",
+        "artist": "19bed517a0ac03cf703e51b9176bb96428288a3c8cfa83793f94779561a0cf87",
+        "venue": "a05b427022c1bcec151c7e1729d7063331af98f34eb9053c986014cd1042c385",
+        "eventDate": "75676c0080d635ffb010407bcb7540a0f82035a9dc378b55d0a6ade4beeeac91",
+        "openTime": "046c4f5e95f32dc35d62feb2407e1f808b1fd28363144af56b7328d0a6ca5b0f",
+        "startTime": "77179e935dfdc4592ad75abe8b1a17d3f66008950536f6b6d5f72be49ea28743",
+        "ticketTypes": "1713e35d7c5af6328d2493d179bffed1d4a9d7e8666ad2c3742195f917da27af",
+        "prices": "1e7893dc9595f0d39bc9d904ce6296b6000380ccb6767c34919c442d719d6aa5"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
       "id": "evt_ad5cff9439a32504e9883a2f",
       "fields": {
         "title": "77a6ca08f1f5521e687ce51679a06e7bc75ba63514c670b91862987fe7728626",
@@ -6639,6 +8079,22 @@
       "batchHash": "59f378c5c66e9ad480df9566e86278deb9a9d014025ae12bbe57b6012db9977e"
     },
     {
+      "id": "evt_ad901f4d9426c71f34b387c0",
+      "fields": {
+        "title": "447e060bea2a11c9b8e048717fbfba2f0c6b806642ecdb63c05fae6f846d7d19",
+        "artist": "2d59f1aaa208d593b33ba8f540129920b5cf7c90827b5e7363e1adae0002d5ca",
+        "venue": "bd76a2874117df0942ac5f62ab1fb979269358ff8e622d81ee514f4df956a992",
+        "eventDate": "30afe2b8ca8c10909c5b8ec292ccb1d165a88804ed957d6a8ae46f31167ee50f",
+        "openTime": "4954e6852fb7e906b8f6cfe9a0bad4fc3fead43a46ae18d2bbf690937a49c4e6",
+        "startTime": "5e89566dc19da08aaab6a80028ca0d2e0325d9e8e9ef4c8989bdd97b7ca26b42",
+        "ticketTypes": "3c1c96aa4089e08b3dee9c91c17e7a84a37d722463415187a4279b4fd48c40f1",
+        "prices": "927300fa694edaf4c9d49594908fe73fdfdb4c4580641f7ef973c575646279ee"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
       "id": "evt_ada22f4cfeb9331b532244ab",
       "verifiedAt": "2026-07-30T04:50:22.065Z",
       "fields": {
@@ -6657,6 +8113,21 @@
       },
       "reviewer": "codex-p0-raw-evidence-audit-2026-07-30",
       "batchHash": "59f378c5c66e9ad480df9566e86278deb9a9d014025ae12bbe57b6012db9977e"
+    },
+    {
+      "id": "evt_ae4c02d7c38ae37a29bc5b98",
+      "fields": {
+        "title": "28aed1781c1aaa7c4af6b82950281babcc471864d851fe0366cea8aa702871b9",
+        "artist": "e0f7bbea5359fbbebbf24cb4be3693332a35a547dee96c2a9a193bd03293a977",
+        "venue": "a370a7ef89644f5f0f19dc3e47a077e76a5afdfa6f0ea05b05b1e50cc4933e73",
+        "eventDate": "8d301d1f653724cd811c742e0cd8122fdddfce21a7c25fd51a1654d3620d9613",
+        "openTime": "7ece29ea5437a9a9a1518159cc1ca8dafeef4cc5e7456d81eedecda2d027f329",
+        "startTime": "cb7b224ae78002606a9ba56341a9f8175e943fe11e195256e218fcf482de786a",
+        "additionalFees": "65217bcf5bf9cff3646f0cdb15d24a26ef356b05d293cdb5a70c4306c1abde51"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
     },
     {
       "id": "evt_af57fa433a24ec3fb5c1e04a",
@@ -6837,6 +8308,24 @@
       "batchHash": "59f378c5c66e9ad480df9566e86278deb9a9d014025ae12bbe57b6012db9977e"
     },
     {
+      "id": "evt_b1b7ac512f302990c3aabffc",
+      "fields": {
+        "title": "fb1ca46bd0cce534682832c34b41026f2817599893ff6df85047c5c30abf27c7",
+        "artist": "32085dc92f6e6dc92ed42011b65804d95775ca0aa908782f1605be30a9d932e8",
+        "venue": "2a8690221111c97aa59fd36523187827653b89eadd76f332e2d54efb28eb4cf4",
+        "eventDate": "91977226b3a93105edbd4a5af0904cbd99283847a97aa75b547eacb3d0fed9c0",
+        "openTime": "d7ff5d1b8dfa4a9198b16af8e3ca41e18fac8b20397e03ae605cc2fb07b4ac3c",
+        "startTime": "d51ed9f485d6fc953741957ae13674cc97b192fa3abc5c6ab67564536cb7f5a4",
+        "ticketTypes": "59b8c37b1f1aa0dbdcca22d7d9ce281db7528e9f9da4584a682ded651c170125",
+        "prices": "0a58ef16dd901af100334f7b17ce72c979fd44e236f9b980594b8f7797e5602d",
+        "additionalFees": "ca5a8cb36370fb6185f61bfbf358492afa70c8e01ca507ce0f1269a4378e3ccb",
+        "eligibility": "31ddb96ed7ccbf5e9c9dddda704ed924c4476b196e1da2da60c0ea71ac89ca4c"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
       "id": "evt_b1e4a0728be0c97f721fe886",
       "fields": {
         "title": "32207720b5569d3a57f88d4ed06c9ffb98a3f0a74a3498d47e775794c42c586f",
@@ -6852,6 +8341,23 @@
       "verifiedAt": "2026-07-30T05:28:09.697Z",
       "reviewer": "codex-p1-full-candidate-evidence-audit-2026-07-30",
       "batchHash": "083be515749b78dc179f939a0283f32ad5cebaec3ec0d4fdd661497db716e454"
+    },
+    {
+      "id": "evt_b3618ba518c90107d46fbb75",
+      "fields": {
+        "title": "b5a82247e0628696e7b7f9af5604cf95de937b956780d95fab06b6b8aa77b2b2",
+        "artist": "f68e0416e394cab83a15b9c93971ebaccdf1d3965fc7f0a092e06a8b5d4d3cc0",
+        "venue": "0a7cd2cb7d95fb720426a244810a1a6d953e4afccbd64cc5e669c309a9cf35de",
+        "eventDate": "98b244928ae6a3bf5b1786d6573b36b78f36ded59f3ed136139c2f4ee0086ca0",
+        "openTime": "381da4566c2f8ef2cf02c263c17b4d591e6d9a69b76d8072f7cf0dcfa63edb35",
+        "startTime": "ee31356814b1c224aa1c4a98b18e762da8eebaf21742974d1dc01b9d5e05f87b",
+        "ticketTypes": "ec3eb7543d047f0e49d8bba2d4f567c388af71fb270d8037907f158705404864",
+        "prices": "ce8face4dc29810bc7e27eb2151fb1c88b4bc94fb37d3518249eb5e3fc21cfc1",
+        "additionalFees": "71a69a5edc6b85de8793442072a11b54291a3e1ae45d66816cddfb6a8d42d5b3"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
     },
     {
       "id": "evt_b4243d5a4665792e6b4496c5",
@@ -6904,6 +8410,37 @@
       "verifiedAt": "2026-07-30T05:28:09.697Z",
       "reviewer": "codex-p1-full-candidate-evidence-audit-2026-07-30",
       "batchHash": "083be515749b78dc179f939a0283f32ad5cebaec3ec0d4fdd661497db716e454"
+    },
+    {
+      "id": "evt_b530f1c359f8c263e94c01f8",
+      "fields": {
+        "title": "faa6cf2493800fa009b04b1f707b014ece8a590760c1063e47f686d9894d84c3",
+        "artist": "6e3d82874f7d85172d115b1fe7b4b28a76e6475776a89c3038993a0de6035997",
+        "venue": "28db59d00800a827be2a4f467f80556124012ae3c563e255865c21970430bb03",
+        "eventDate": "6a8de84e5205895d5225aa9d2fd867b5fd73ec07275096c60cb7eaa3bcfe526b",
+        "openTime": "2951b8dcb510449cfe11cef07fd5fa2ccf12a45b35e47d470323ca4662eaf14e",
+        "startTime": "ab8cba4db4d1813178102aa1fae42677aa0f9c14bf8b250f7355e70dff3078fb",
+        "ticketTypes": "ea274524dc2e64fb3c9c11a42d2bfdfe27b31c0f360f9eba8e51344e6494d668",
+        "prices": "26ebd63b92e17df163bb694636c70274fded291c6d99a611339458f54f8d915e"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
+      "id": "evt_b538dbd31dcd623abe908601",
+      "fields": {
+        "title": "c073d5a083a746c9c4f44f48ef38eed073ea73d9451666e6b34adb0fc2a48b0a",
+        "artist": "f50971fccdafa8b32fcac9d52787a270188337c48ee60e590c3fd4049c7de0ed",
+        "venue": "1856e9042990980cdcf92857e294e23b3449edddab7332ddbe2324b2ff76e073",
+        "eventDate": "22bd02985638ee728f43d29156574559a805d440d8ecb3bc34be662fa15ac31e",
+        "ticketTypes": "4a37e668305cec46fb4501eb06587b03bb0a8c8500e90d734f745085d09d5ffd",
+        "prices": "6350ef84792bfb85c4d2be27623d91db482647a64cf669f695e3701400452cc5",
+        "eligibility": "515de7066515b28eec3aa78826f310f667059b9c0e07cfffda997b52b4e66a85"
+      },
+      "verifiedAt": "2026-12-22T09:14:59.488Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "54b14e9b03f13570ab89efddc5c458be069feec39c4d7fc19f0030f3f60d11ae"
     },
     {
       "id": "evt_b558c3678f249683b33dcef5",
@@ -7071,6 +8608,22 @@
       "batchHash": "59f378c5c66e9ad480df9566e86278deb9a9d014025ae12bbe57b6012db9977e"
     },
     {
+      "id": "evt_bb4d694cad3acf1b572168c9",
+      "fields": {
+        "title": "faa6cf2493800fa009b04b1f707b014ece8a590760c1063e47f686d9894d84c3",
+        "artist": "6e3d82874f7d85172d115b1fe7b4b28a76e6475776a89c3038993a0de6035997",
+        "venue": "75f3141b3b217bd2512419adb4a19927b88c9da9f0bee0ecfcdfdee8cb9a782a",
+        "eventDate": "1b7df50529e6d824548fc93ba073c16b13d327882ff79e818403667fe3519dc9",
+        "openTime": "5c03ff362d8df00fe6dc3722e1eb1d83898b1fddfcf25505e5eb83ebafdeea86",
+        "startTime": "e8846dc7e413bc7b3d47c89d99f6f7a90e464607b127c6f3755092bdf8e2e121",
+        "ticketTypes": "ea274524dc2e64fb3c9c11a42d2bfdfe27b31c0f360f9eba8e51344e6494d668",
+        "prices": "26ebd63b92e17df163bb694636c70274fded291c6d99a611339458f54f8d915e"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
       "id": "evt_bc748360e765175e60bcb75f",
       "fields": {
         "title": "314e0951a66c13700796495cd827224bad2c8309180625f785b27e0731d7aba7",
@@ -7085,6 +8638,20 @@
       "verifiedAt": "2026-07-30T05:28:09.697Z",
       "reviewer": "codex-p1-full-candidate-evidence-audit-2026-07-30",
       "batchHash": "083be515749b78dc179f939a0283f32ad5cebaec3ec0d4fdd661497db716e454"
+    },
+    {
+      "id": "evt_bd6e6fa9b39222670482c6b4",
+      "fields": {
+        "title": "2173b5b57bc8985fca426052b6ab6fd1229239ca929c71e456d2d6f08ef895aa",
+        "artist": "3d86015ced4ad27afc2dccf9686dde7d25d114f3bb7d1282a0b53f3bf90dd33a",
+        "venue": "08766b9f16412dd0f83b563ee691c30cf96598f2608c3efaed152dc9f2f7a6cc",
+        "eventDate": "4528ca15fd8ae3228025e79bb07c392bd25f072646b256b1c70bcdaa9ee0df91",
+        "startTime": "d57f0bf97417fdb50e672fcd88579380ae24cbbb6502876a55568955a31342f3",
+        "prices": "30e12ff91725f5b0df24ecde41a0a517df59badf217c1d594ec6f7436051b6ff"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
     },
     {
       "id": "evt_bd76102928a143475715f71e",
@@ -7184,6 +8751,34 @@
       "batchHash": "59f378c5c66e9ad480df9566e86278deb9a9d014025ae12bbe57b6012db9977e"
     },
     {
+      "id": "evt_bf4c7482c35fa03dadc5e588",
+      "fields": {
+        "title": "04b3d60d903fc961ea43198fe6bc994f4cb1d690dbdaea463b290d958734a032",
+        "artist": "2d45e1fbfca9243363c2afe623a82d86d63b9ebfa10c7b5d5b43ca7e09c039a6",
+        "venue": "aebdc83e06e6e0491c7cb5379327b87f0bc44f37a33617de19d3d94a2f34c451",
+        "eventDate": "edd4b8771a1bab2211d85488487c9bc9adb677d8fa06045a426e61dbe2ee4591",
+        "openTime": "8ba0359fe415bdd54d5691bc399d21b7cf9d63842d603aa8679dbeb20e00ce7d",
+        "startTime": "d92427193f56017d780ca95863b8f803dabd37c3f68af553edd73d96fce48687"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
+      "id": "evt_bf5999e62e5b0153ded63efd",
+      "fields": {
+        "title": "8d7688f5519e57626152e838d321b9e5c3ea7739895f447eaf20eb815c751502",
+        "artist": "8355904c1b1444e3b48a39c649e5800e62ac7a64497230940ee685fce6214279",
+        "venue": "aebdc83e06e6e0491c7cb5379327b87f0bc44f37a33617de19d3d94a2f34c451",
+        "eventDate": "38b37fc4bfbdda622e8dcdf2441fa6b6293d5918ee75fd76434ce4e189772bf1",
+        "openTime": "8c7b90fcbdcc0c5846d9820c87777ab107ef858ef281191b31f96ded6aaeb351",
+        "startTime": "520a2186e215e679ac9857037db8b08d19097a8a9cf08c0ff038a67ef4e8b899"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
       "id": "evt_bf81422e81ad33e01cdf2d41",
       "fields": {
         "title": "c60374375ff21772bb28c33370940a47450ad7503922c944ee5849ebf71c6b74",
@@ -7222,6 +8817,24 @@
       "verifiedAt": "2026-07-30T04:50:22.065Z",
       "reviewer": "codex-p0-raw-evidence-audit-2026-07-30",
       "batchHash": "59f378c5c66e9ad480df9566e86278deb9a9d014025ae12bbe57b6012db9977e"
+    },
+    {
+      "id": "evt_c168e5a2d906992c9a5f2269",
+      "fields": {
+        "title": "4e696507c65a1512f2ab3895672d861e3b1cdcc7e1362b3391d3916ed4a3f575",
+        "artist": "8be708644eaf4300d1faf65adb9d119fd0aafc16bac6fd588f71da435311a4c0",
+        "venue": "8945fe06da919f87c3e541c191898cf3d35a052f090f10ba003a5f51b5cba4b9",
+        "eventDate": "aa3345fe90622999b47ea4a29946b82da5fe878c1da678b2b676297cf9a0e142",
+        "openTime": "8a8eaa5594a8dc95fdd0c68e61023089ddf1217dd3837569c0b38348d12efcba",
+        "startTime": "4be11c7da3b90907b12559efd26e6aa42fc0f2774b414cd0bd1022a11c538cc7",
+        "ticketTypes": "7c4cdf4f1073b4a2048ec41f09e5f26ba4a11d5323d7bd9e14d46cff59ef43fc",
+        "prices": "3339e4ff5caf3463850e7615c86cebdfdc8c9a05663b6d1dc11ace7a0a9cce52",
+        "additionalFees": "12bf0feb167145fe4945f285ddbcb44a51bcb5d7a178d6d83a7c194211884e52",
+        "eligibility": "2a637c0941ee1d55b73a51c6d81ca688c06cc12cfe53b1df5ebad7dbd6e674ef"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
     },
     {
       "id": "evt_c1941a84277ff113bb5eda2c",
@@ -7301,6 +8914,23 @@
       "batchHash": "59f378c5c66e9ad480df9566e86278deb9a9d014025ae12bbe57b6012db9977e"
     },
     {
+      "id": "evt_c3748476188b5fab476ed18d",
+      "fields": {
+        "title": "0e6be05d2e22cceac4db2699dd7d2974edab4028f1d7ccf4696ddfb65e9acb98",
+        "artist": "c784ba88d74b343e039b82fb383f4059446157e843629a9e20edbde89e3f4377",
+        "venue": "5c46459f4b5904324f9c0365cb7d5f91f95630185838932cdeac557fdc01be70",
+        "eventDate": "ae951da0c2e0099f072994d372b037979ccb6c715482af85aec95a964d8a6d9e",
+        "openTime": "bbdcb30a3ebc7173db370971e5feb6ac0d95880542da4e9d06929c45d2ae0508",
+        "startTime": "004f3410e5012fd74c9fce3676d09376db306c3b6f105b9df7cd2f2e9c0587f5",
+        "ticketTypes": "f0ae1292d9b024b84f24088b6dcba6f324980ad3e174a748c7c8321b8904ca78",
+        "prices": "2c93f88c2a1ae2120eaa356a2d3f5db35899c7fce110c1791a91ea9a85973818",
+        "additionalFees": "9dab2478fe25802d18ccd351c19943edddfdfd2f13a53c3af6f7116d1439c96b"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
       "id": "evt_c3d34ca08a5b90fd94e5bc27",
       "fields": {
         "title": "ce526dab41c39c24ddfd1bd36a2cd250a6c26b82c578af52f5d84fec6ffda6db",
@@ -7317,6 +8947,25 @@
       "verifiedAt": "2026-07-30T05:28:09.697Z",
       "reviewer": "codex-p1-full-candidate-evidence-audit-2026-07-30",
       "batchHash": "083be515749b78dc179f939a0283f32ad5cebaec3ec0d4fdd661497db716e454"
+    },
+    {
+      "id": "evt_c42269653653aa6dc13b76a6",
+      "fields": {
+        "title": "f54b7cf3d3d733cdd868489c65f43864f37b748416b19cfbb1cd4667dbba0077",
+        "artist": "475b76e5c5ff5c7fee005229429c5464f399aec57d523c012237019df9d5ced7",
+        "venue": "25fdbf47399a3fe487a2ae41d93054e0d12bb30b98d7091b1db5fec86e1e39f9",
+        "eventDate": "a27410062411e34793c2b51812b1da7c5cbbb36086006dc8dbeec2ec2902d971",
+        "openTime": "8b792469ddf6b766e2df2a3225c115dff1c867be5e07d37b844169b13751e902",
+        "startTime": "f5291866ebc5afd968341bc2c4f50d9b0c2104f53f2e2bb5e00c93092f684456",
+        "ticketTypes": "50ef7376a4c412befd5064e72391e557cc04bbe83435944f7cf66b6f7fe360b1",
+        "prices": "461f5c1ce8b2d6baca1b4757f1121b175734d819f2b927235899e6b22e4716e8",
+        "additionalFees": "47501e07ea413d1c27022c97a4ce492c30bd2751a5851641d15730b082f46cb3",
+        "eligibility": "58119d96abd51842df6c104ff27b5292ef7b94445cf644a471d6ce55bb2a06a8",
+        "purchaseUrls": "722359f83e3688b50351c7575e403592bfa7f108fff9abe8dd57ec371c060c23"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
     },
     {
       "id": "evt_c48b64fbc46f4e1f2ceb2ef3",
@@ -7368,6 +9017,35 @@
       "verifiedAt": "2026-07-30T05:28:09.697Z",
       "reviewer": "codex-p1-full-candidate-evidence-audit-2026-07-30",
       "batchHash": "083be515749b78dc179f939a0283f32ad5cebaec3ec0d4fdd661497db716e454"
+    },
+    {
+      "id": "evt_c5dad1a08afb145562456e8a",
+      "fields": {
+        "title": "09b93570cb92a71c1ba03296759bd408a4229892b2170807cb32f18c48a5f59f",
+        "artist": "4990eed7fc229b3d2ef9bddfe80e0f13ebb342246544e4fb45b07c93c2cc82a4",
+        "venue": "f46f9d82c500c940dbd373c95b55da0c8b19ac2afc97018a47b72cc55cc50624",
+        "eventDate": "cfd5513987cc4893291050d5b26613edcc7a9ce86b78e2c09b73053fd319fe68",
+        "startTime": "c4de717dfbf544e6c34e37f1abe98889b2b486062bc36801ac2c385dd2169abd",
+        "ticketTypes": "84a4e1e304482cde4c55a23adcf710c720395f947fabcc56cf81029103c62f87",
+        "prices": "82f84f55aab501afe821adee3839b67528ed68c7b5f297dd15255bf7f7a5ce98"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
+      "id": "evt_c6335da0c7e1d245e4a3fedd",
+      "fields": {
+        "title": "53774d4bd0c89f3bb556f30cf8b85d80a384bfa5076e7dbb94a97a9f16735514",
+        "artist": "7054d963a2be4b9efad0d4a7c2787b12efb3c3c44266c0cd554d5da55a96acca",
+        "venue": "44c535fc8144cc4e5896d1416c9cf3424fcf170448ef9719318d770724f77056",
+        "eventDate": "13ceca96f25eb619574bbfab8832b9747f85d0498c3748bbe9ce8cadfe82944e",
+        "prices": "f08c0ec9e6da682ea4f152e764a94170127f3d04545268f6bfdf40dcd7cc1ff8",
+        "purchaseUrls": "a795a76777bea16101aabee464cfdf11af550cfa6402ac290c6c6a8b43bc3f2a"
+      },
+      "verifiedAt": "2026-12-22T09:14:59.488Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "54b14e9b03f13570ab89efddc5c458be069feec39c4d7fc19f0030f3f60d11ae"
     },
     {
       "id": "evt_c6c523a3b65a777e5e9e8e43",
@@ -7614,6 +9292,23 @@
       "batchHash": "59f378c5c66e9ad480df9566e86278deb9a9d014025ae12bbe57b6012db9977e"
     },
     {
+      "id": "evt_caf82dae450880ccb8811f4a",
+      "fields": {
+        "title": "1dd8f00adda0f9118c8d366dc1276ca8e8422911615a1b1a093be23a3b7a3a5e",
+        "artist": "3a7bb8bc7b79dc9ec73748b78f558658f247a892209831ea48a38c747bcde096",
+        "venue": "b112f0407287cec3a3a563fd485a52805178379d9bb7dbed53d5e0e509e835a4",
+        "eventDate": "72dcbed9f5d824a3254e52714717b161707be93913aab76154806227fb25746c",
+        "openTime": "7c5da7b074037bda05963da4e22b84afffc7343325d1e216e55f0ad131737933",
+        "startTime": "12d49b0b83b41d37a9982e9e888f79841fca4f8cba48ee403dbb98a8211ad438",
+        "ticketTypes": "d8606d89f75f9e7243886fb6f5a5921b7f0282e044bb3a4fd0dd171f3b2caf6b",
+        "prices": "9290def01a2f4c32c30f190122c6cdb093d42aca0e67a65072b409c828e15429",
+        "additionalFees": "61d97e2872838140d1da1545c1ceb3876bcf5ab7d2b380383d36513b02cc5c90"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
       "id": "evt_cb4e6dc8706d12e4c0e1d1df",
       "fields": {
         "title": "9392a123c909b7df2c02f7eb684b7af7b754cdf942498b883ea6528e9da6a692",
@@ -7689,6 +9384,24 @@
       "verifiedAt": "2026-07-30T05:28:09.697Z",
       "reviewer": "codex-p1-full-candidate-evidence-audit-2026-07-30",
       "batchHash": "083be515749b78dc179f939a0283f32ad5cebaec3ec0d4fdd661497db716e454"
+    },
+    {
+      "id": "evt_cddfd799d263a4ad3632d527",
+      "fields": {
+        "title": "c8471afde917f2db2272a83c969f5d2d86e3066d7dd01ef4f5111b6ab4c13bf6",
+        "artist": "cdc086644188e9c38ffae1429a2721cc4e185097574e47f8e02d8e3726edd9e1",
+        "venue": "0d829ee1e35f4b9ff996ad870e380fff3a3ce31d0e7f788eb83ac5620e1e7942",
+        "eventDate": "cb81a7f1cdbad39f11fa8182e992441ed313b860e2cffdcadc14a8563d7db1d0",
+        "openTime": "d597dda16c797372c543a76f373c9c284b05a0f6373549f4266a1bf856e3ac8d",
+        "startTime": "2e62bb1cadf67bcccd05a6f1a5f42fcc81ae992209eb72ebadecc839f4dbd9fe",
+        "ticketTypes": "0db9fd993b7ddbe90655da6f52125c5b2be8561f582c3d8ee56d19464b355dab",
+        "prices": "015bbd8f7013ccd058d4475a2fb9b8e0495d31ecc6c173857127243481d8cae0",
+        "additionalFees": "33314aa6ccbfb4370ca3e3aeab198b3c603f58bf48694fd8a4e1405a9bd54dc4",
+        "eligibility": "2527145336750ef4dd1d9ad93a70a5a21a953e703261905252f4cc0c2d93cefa"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
     },
     {
       "id": "evt_ce34048aa2e19fc9f0402b90",
@@ -8034,6 +9747,22 @@
       "batchHash": "083be515749b78dc179f939a0283f32ad5cebaec3ec0d4fdd661497db716e454"
     },
     {
+      "id": "evt_d95321522ad7f1d523705873",
+      "fields": {
+        "title": "faa6cf2493800fa009b04b1f707b014ece8a590760c1063e47f686d9894d84c3",
+        "artist": "6e3d82874f7d85172d115b1fe7b4b28a76e6475776a89c3038993a0de6035997",
+        "venue": "75f3141b3b217bd2512419adb4a19927b88c9da9f0bee0ecfcdfdee8cb9a782a",
+        "eventDate": "86a0f0c43cbed6f49ccdec2c1720abd4b44040923e496f3db02b664dba1d49db",
+        "openTime": "5c03ff362d8df00fe6dc3722e1eb1d83898b1fddfcf25505e5eb83ebafdeea86",
+        "startTime": "e8846dc7e413bc7b3d47c89d99f6f7a90e464607b127c6f3755092bdf8e2e121",
+        "ticketTypes": "ea274524dc2e64fb3c9c11a42d2bfdfe27b31c0f360f9eba8e51344e6494d668",
+        "prices": "26ebd63b92e17df163bb694636c70274fded291c6d99a611339458f54f8d915e"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
       "id": "evt_d96c340fb6a2039d4a09553c",
       "fields": {
         "title": "3b71f449598998e68a922eee9d79d2d3c4384e7e12ee86f6d6f837bd65519681",
@@ -8103,6 +9832,38 @@
       "verifiedAt": "2026-07-30T05:28:09.697Z",
       "reviewer": "codex-p1-full-candidate-evidence-audit-2026-07-30",
       "batchHash": "083be515749b78dc179f939a0283f32ad5cebaec3ec0d4fdd661497db716e454"
+    },
+    {
+      "id": "evt_db20e6a2a1c51a81db910da2",
+      "fields": {
+        "title": "447e060bea2a11c9b8e048717fbfba2f0c6b806642ecdb63c05fae6f846d7d19",
+        "artist": "2d59f1aaa208d593b33ba8f540129920b5cf7c90827b5e7363e1adae0002d5ca",
+        "venue": "bd76a2874117df0942ac5f62ab1fb979269358ff8e622d81ee514f4df956a992",
+        "eventDate": "027871df5790ed0439bbff52fcb4a4d55cc39ef406885a11f10ad4edd269e7cc",
+        "openTime": "4954e6852fb7e906b8f6cfe9a0bad4fc3fead43a46ae18d2bbf690937a49c4e6",
+        "startTime": "5e89566dc19da08aaab6a80028ca0d2e0325d9e8e9ef4c8989bdd97b7ca26b42",
+        "ticketTypes": "3c1c96aa4089e08b3dee9c91c17e7a84a37d722463415187a4279b4fd48c40f1",
+        "prices": "927300fa694edaf4c9d49594908fe73fdfdb4c4580641f7ef973c575646279ee"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
+      "id": "evt_dc368a70743415a905abbc79",
+      "fields": {
+        "title": "8d1523db9deda9e08e26ffea54a95a4352429de8a24f4d8166729f62c849fb38",
+        "artist": "19bed517a0ac03cf703e51b9176bb96428288a3c8cfa83793f94779561a0cf87",
+        "venue": "a05b427022c1bcec151c7e1729d7063331af98f34eb9053c986014cd1042c385",
+        "eventDate": "e45ede4714cdc7494533fc5e61f9d7803d8e7e98da498de1876f2ff567532cdd",
+        "openTime": "046c4f5e95f32dc35d62feb2407e1f808b1fd28363144af56b7328d0a6ca5b0f",
+        "startTime": "77179e935dfdc4592ad75abe8b1a17d3f66008950536f6b6d5f72be49ea28743",
+        "ticketTypes": "1713e35d7c5af6328d2493d179bffed1d4a9d7e8666ad2c3742195f917da27af",
+        "prices": "1e7893dc9595f0d39bc9d904ce6296b6000380ccb6767c34919c442d719d6aa5"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
     },
     {
       "id": "evt_dc3bc01ec3c6e2e64fb2e7f4",
@@ -8237,6 +9998,38 @@
       "batchHash": "59f378c5c66e9ad480df9566e86278deb9a9d014025ae12bbe57b6012db9977e"
     },
     {
+      "id": "evt_dd9d1e3c01f056652b8f90da",
+      "fields": {
+        "title": "16af95b0409934c88ffe1c4a1b9af333b605e1219430630ee0fb0b5843c3ae8a",
+        "artist": "2face654e57c13d64bb4839b9053664a140fba5bb03ed23614d272b0ce1bf32e",
+        "venue": "326e390c4466f603ad51552301d7d5b37b51dc515136cb0a843101ac521f0773",
+        "eventDate": "a8ea5724a8dfd783afc14c1afe80b4e3f2843ec56176585e78cd487addda3791",
+        "openTime": "233b8978a367aba1aa76ba7d92ebda7ec38782f66c37b3c060f45a44b566dbd5",
+        "startTime": "8f1ccd93731a31eef66ef5a196cfda0c0b3fb922fb62bd0e79513692446cf879",
+        "ticketTypes": "ea274524dc2e64fb3c9c11a42d2bfdfe27b31c0f360f9eba8e51344e6494d668",
+        "prices": "26ebd63b92e17df163bb694636c70274fded291c6d99a611339458f54f8d915e"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
+      "id": "evt_e014c0d02f7c09b9b015f7bd",
+      "fields": {
+        "title": "16af95b0409934c88ffe1c4a1b9af333b605e1219430630ee0fb0b5843c3ae8a",
+        "artist": "2face654e57c13d64bb4839b9053664a140fba5bb03ed23614d272b0ce1bf32e",
+        "venue": "326e390c4466f603ad51552301d7d5b37b51dc515136cb0a843101ac521f0773",
+        "eventDate": "68b928f6232430609f5ba171a5f08906a04fbd542000e13af0f7be8228eb8080",
+        "openTime": "233b8978a367aba1aa76ba7d92ebda7ec38782f66c37b3c060f45a44b566dbd5",
+        "startTime": "8f1ccd93731a31eef66ef5a196cfda0c0b3fb922fb62bd0e79513692446cf879",
+        "ticketTypes": "ea274524dc2e64fb3c9c11a42d2bfdfe27b31c0f360f9eba8e51344e6494d668",
+        "prices": "26ebd63b92e17df163bb694636c70274fded291c6d99a611339458f54f8d915e"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
       "id": "evt_e0b7c05cdc1d6d064df8c398",
       "fields": {
         "title": "b530ed06e2bfa417f6a8cae329e277f737769351bfa15a0ddbd4768a907fb664",
@@ -8277,6 +10070,24 @@
       "batchHash": "59f378c5c66e9ad480df9566e86278deb9a9d014025ae12bbe57b6012db9977e"
     },
     {
+      "id": "evt_e1090110eb51bc6bb0bd0f31",
+      "fields": {
+        "title": "3b708bdd65e5577ff29556261ccea4cc3292fd53a8a9729d442a9b9dcaf54806",
+        "artist": "9fa47c3f67382ba39a22f8f9914088cbc413ad5c810ba77576e404cfe8073117",
+        "venue": "5d31eecc3e46a49b6f70118626bb0bc56223d3336db128d3d6765b9d5eb17315",
+        "eventDate": "a1339c36be9d14b37ca7b2e3b5ec1956541df1db3074cbe37ba37dde25648fcb",
+        "openTime": "d22f9bd4c3e783f0c59b5604b0a32ef656d780cb5d88559fa1c24347791bfe1e",
+        "startTime": "f4da1ab22ddfb2f319914904f4cc0ceeeca58356401b0d402398b9a784034b7c",
+        "ticketTypes": "5c39b606a1f2e81fe66df2b74c0fb6b423987f9e070d555dca6850eda6f3a118",
+        "prices": "6b48d1627d52c9248ca2eeace5fb9e6667393ab7bf12a7a7145fa42272bc8a1f",
+        "additionalFees": "b57dd4801c9d272ce48d989b58bec782967714b9a2b20dbc1eb7c5841254dec2",
+        "eligibility": "1c224fdb7fd93feba19e379c421556e9b1a4959ee94068b4050dc23c3f8116a9"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
       "id": "evt_e12baadef14b5fe782d14abc",
       "fields": {
         "title": "bafab5101446115663e1bd2ac196a562924e9a75fa330e195b96cd4581c6244a",
@@ -8295,6 +10106,23 @@
       "verifiedAt": "2026-07-30T04:50:22.065Z",
       "reviewer": "codex-p0-raw-evidence-audit-2026-07-30",
       "batchHash": "59f378c5c66e9ad480df9566e86278deb9a9d014025ae12bbe57b6012db9977e"
+    },
+    {
+      "id": "evt_e13097b9d1fbbe7f6af7a886",
+      "fields": {
+        "title": "ba5de465a9223b9b1220d74041094c86d25ee4dd3672f1fcbc234d0ab638210f",
+        "artist": "b321abf54ab05bf61da9dcecd8f2ff8a4f907119d42b1a82990852acc9021cdc",
+        "venue": "8ddaf7bc18f87eca0bad02a87f41e678709a65642393a47c5a57a01f7e9aee77",
+        "eventDate": "56b6130978c9b65b8191da6914a37ec8cc10bf611d27b9b3336e8740b0e9de6f",
+        "openTime": "16b56426874abdc5f78d3f79a411a8b0bbdffe929517f49db7a3e2573e6ffe78",
+        "startTime": "52e62bf9252ac7163e87e92a24ed2500cc6ba571db564aa12ed01b301536a010",
+        "ticketTypes": "d4dfe2131c6e0e0aa0ec1ba6e78e959fecdf6bb90ee1d2dc1348a7f759f6f02d",
+        "prices": "3f0327b5898330077fc0a44e97b75371e1500070ebf34c477f7f2860c9f867f2",
+        "additionalFees": "13efd35d45c943eef634d13a2b26cf7b2ab585daed22a140c3889739b956bbe7"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
     },
     {
       "id": "evt_e13c86a0918399beef6a4be1",
@@ -8391,6 +10219,24 @@
       "verifiedAt": "2026-07-30T04:50:22.065Z",
       "reviewer": "codex-p0-raw-evidence-audit-2026-07-30",
       "batchHash": "59f378c5c66e9ad480df9566e86278deb9a9d014025ae12bbe57b6012db9977e"
+    },
+    {
+      "id": "evt_e4778914b44939fc619c2dc3",
+      "fields": {
+        "title": "775ab4f5c1bac8cf4c2199b65a9195eeb7d57d40d6599a446926cbd19eca885b",
+        "artist": "9c93e371943328c04a19419cfd1a0d1c68ae713bc92fe4188bcef57dff8d89ac",
+        "venue": "e1db39d1c2e025f3c39605bef61de713abe838deb13fc3a2ef3ee3e411fb4118",
+        "eventDate": "21f0fd9fec608133bbe98eddb6a6a5a5751add835ebed2c5b596df6ac88d7694",
+        "openTime": "9da895f028ffeefcd6bad8dcf8807998235bfa3bb06d070628dc4cf6c12b6ef8",
+        "startTime": "eef67935e9f0084e22b26947ccd7248d3d228c6ca3e709e97ea2de21938ad540",
+        "ticketTypes": "965646b4f521017ebfbf6884dd4c3e4f3e1f3e30d58a3558c2b689fc92805f50",
+        "prices": "bd849b5c385a1ac83deb21923689d4456ecc017c3780559f4235251fcbf311b0",
+        "additionalFees": "05c5274d2728998d01c7e0564b15e75e631e234e50bfca0da8afd10eaae2b4c8",
+        "eligibility": "d8f6cefe36f4ae7c2d5ee93c069e46f470c6b4a94651e171c854531fdc5bc5bb"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
     },
     {
       "id": "evt_e4836413a04b691982ea0481",
@@ -8549,6 +10395,20 @@
       "batchHash": "59f378c5c66e9ad480df9566e86278deb9a9d014025ae12bbe57b6012db9977e"
     },
     {
+      "id": "evt_e7280e09ceb3b0997aec36f7",
+      "fields": {
+        "title": "395265f9042a1dd06c5d58fc5676d6e4e025a19db218f3acc9db3c2c87c179de",
+        "artist": "3ebb32f74660a168d63da5599af75bce9ac7d871398b9181e7e4e4346bb27ae0",
+        "venue": "52f5dd1cbb9b0b2fe8d4b2c831b2278cf59202b2f5cbc41dd0baf24fc6614fde",
+        "eventDate": "bb80c19a614e827a89b60bf0f5ce7bb5daf9aaa4fcf9bcf1fd9571ba6cfd052e",
+        "openTime": "b4b59c638d3bfdeb3ef51f70ab24a478015ffce911f783674b7bc9c0f35088d0",
+        "startTime": "d1797e40339255ac0a98ffbc335478c2506078112f2912f752d0166264b5b729"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
       "id": "evt_e785dab5a10072a74bcc3f4e",
       "fields": {
         "title": "b43d6ae9c02e1eb656ccad6c3419537c63cda3f84af9cec6c5b64c85bd5e8ced",
@@ -8587,6 +10447,38 @@
       "verifiedAt": "2026-07-30T04:50:22.065Z",
       "reviewer": "codex-p0-raw-evidence-audit-2026-07-30",
       "batchHash": "59f378c5c66e9ad480df9566e86278deb9a9d014025ae12bbe57b6012db9977e"
+    },
+    {
+      "id": "evt_e873ec4d8630d9b517dd6389",
+      "fields": {
+        "title": "b4c84444c9f4324dc2213073a34c8b0913ab938e1607a9c644390e738ec14bec",
+        "artist": "067baeb86fa4221f10d3f19cac36eb9517f305b53174b2b8388a781f00a8f5d7",
+        "venue": "08766b9f16412dd0f83b563ee691c30cf96598f2608c3efaed152dc9f2f7a6cc",
+        "eventDate": "12105a3fc34aa0f163ac1713e748d46d2e31d926edfceb8cad51f4812aefd9eb",
+        "startTime": "756d8cbde01cb11e826c8338755f5a20870bfd339e3276fd4f78a1575fb86847",
+        "prices": "30e12ff91725f5b0df24ecde41a0a517df59badf217c1d594ec6f7436051b6ff"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
+      "id": "evt_e8a4b08b365ec7f4ae40800d",
+      "fields": {
+        "title": "10cffa648181dc4f684c5216d97a927b328cf6bd39097a298a0825db1837c04f",
+        "artist": "6d85e41b0f808e237ec007e386f5b731c05b4e9b0047e1e5d2457668eaad4209",
+        "venue": "bf7c3d5033f5b4e6fecd74c6c5382cc194884d30b51c9f9dc05fdf3b9c164e92",
+        "eventDate": "54763e93cd9511d4495a476f049680da3806057a40ebe4777ce0d7c65e42d357",
+        "openTime": "67da64132073b31bf6747cd54ea276a4b6fab349562daf9311e68667a36a9614",
+        "startTime": "93da273d76856ee2a6ad2ad4b6d52795b68fd7e999dbb2863046a12bd9fd9db3",
+        "ticketTypes": "3157491c091bc95124e024daa9422e298cc2f5923218df37267bd11910210172",
+        "prices": "6bb2ed72b14e249f86ee84b444f63a1aabf2c3542ce6b25a5a8133b10fb7a548",
+        "additionalFees": "03bcf24d72da56d7ebebf112450d72699ebc2ddd44c7c70be8c7fd208cb9c4c5",
+        "eligibility": "723cba609b24e7f8cf5b064d8c4085b138fd4d7b9da5657d29c221b777f64153"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
     },
     {
       "id": "evt_e912cb05373a12af9141c910",
@@ -8641,6 +10533,22 @@
       "batchHash": "083be515749b78dc179f939a0283f32ad5cebaec3ec0d4fdd661497db716e454"
     },
     {
+      "id": "evt_eca7f54a0556f715f83347a7",
+      "fields": {
+        "title": "447e060bea2a11c9b8e048717fbfba2f0c6b806642ecdb63c05fae6f846d7d19",
+        "artist": "2d59f1aaa208d593b33ba8f540129920b5cf7c90827b5e7363e1adae0002d5ca",
+        "venue": "0ef0185609ed744669959ac77c1d0de3ff20d839eeaf41f9942c2b87617cf705",
+        "eventDate": "d90f928a5eff6cb18b1b91899a453ef0f6a2272bd86815453af6300ce3132a4d",
+        "openTime": "eb6e58f9d141b4074e756a3bcc2c26294c06fca7383ebc6f007c53952190770b",
+        "startTime": "79c81459cf84e0734605dffd251a86fa100de8392c151f88f57f7b4b8547e454",
+        "ticketTypes": "3c1c96aa4089e08b3dee9c91c17e7a84a37d722463415187a4279b4fd48c40f1",
+        "prices": "927300fa694edaf4c9d49594908fe73fdfdb4c4580641f7ef973c575646279ee"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
       "id": "evt_ecc4b8c150cd60bda96baf19",
       "fields": {
         "title": "8f5adf777ac3a09dfa5fa9758c863b8a31e205307b50d82631b234303b9b8d34",
@@ -8677,6 +10585,23 @@
       },
       "reviewer": "codex-p0-raw-evidence-audit-2026-07-30",
       "batchHash": "59f378c5c66e9ad480df9566e86278deb9a9d014025ae12bbe57b6012db9977e"
+    },
+    {
+      "id": "evt_ed7a4a91aebba63d6308e4d7",
+      "fields": {
+        "title": "36850fe7b13de2fda6166b2545860fa7a23a09b9a1b179c9fde3bf643b2d9ef2",
+        "artist": "43865e8121e35b6c05d53933ab46fbcc4b77a5207d243169d33ad23a474bfc57",
+        "venue": "79016c1b5ffbaca2d79f4fdf261962552b2ddaa8e0b0b70050f52816e8b4d162",
+        "eventDate": "c280595d8effae22485ed647ef9a3a4145e17bca64af183e58b758adab6d8d16",
+        "openTime": "ab4e9384e04f802b355cfe928b670ad34a6a6c58e3fad317dd36b3fa3be7ed0e",
+        "startTime": "c88c4013b1ed74f7131a5c55278c3956a73e8c67337253bfda44254e02665b6f",
+        "ticketTypes": "ded6155b05d5b5b7d2a0d42e5688478626e7cff8e124476fe0a5190f1301d959",
+        "prices": "816dbd4dfaaaf1ed9e3a6f09303995bd3a5605e9ce88f302c3fa4b8cc894d9bf",
+        "additionalFees": "02452453a970b3d637543f4e1da9cc55b575aef5bb2e86b485413661a78d0b1b"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
     },
     {
       "id": "evt_eddaf3c4bdcc640556d9116d",
@@ -8786,6 +10711,21 @@
       "batchHash": "59f378c5c66e9ad480df9566e86278deb9a9d014025ae12bbe57b6012db9977e"
     },
     {
+      "id": "evt_ef3dddb225a1a68ebce1e13b",
+      "fields": {
+        "title": "09b93570cb92a71c1ba03296759bd408a4229892b2170807cb32f18c48a5f59f",
+        "artist": "4990eed7fc229b3d2ef9bddfe80e0f13ebb342246544e4fb45b07c93c2cc82a4",
+        "venue": "f46f9d82c500c940dbd373c95b55da0c8b19ac2afc97018a47b72cc55cc50624",
+        "eventDate": "0d31b813620295c727c070350627b5e318ce77b0178ad43444d67ec7b5a39184",
+        "startTime": "39475be60ca1c1d61164fd4c722a77106f47ca996f6e9b7659f95384d37c7edd",
+        "ticketTypes": "84a4e1e304482cde4c55a23adcf710c720395f947fabcc56cf81029103c62f87",
+        "prices": "82f84f55aab501afe821adee3839b67528ed68c7b5f297dd15255bf7f7a5ce98"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
       "id": "evt_f0388de1435ae45933801058",
       "fields": {
         "title": "36c5377aadefa6571b454f514041c9d39b19349392af3a5acfc91d2c27f5f7fc",
@@ -8879,6 +10819,36 @@
       "verifiedAt": "2026-07-30T04:50:22.065Z",
       "reviewer": "codex-p0-raw-evidence-audit-2026-07-30",
       "batchHash": "59f378c5c66e9ad480df9566e86278deb9a9d014025ae12bbe57b6012db9977e"
+    },
+    {
+      "id": "evt_f311cc362f493f324b39d8db",
+      "fields": {
+        "title": "eb58e418cc61c24ce8cd5d9aaab16a6c8a8e409341156a73860434b835ba9149",
+        "artist": "cc50a897c755035126d99cbdb7fae39924ef4a0a9ba39d0ceb8a6a68c3d1a1c7",
+        "venue": "aebdc83e06e6e0491c7cb5379327b87f0bc44f37a33617de19d3d94a2f34c451",
+        "eventDate": "35994470e470e502871aa8bd8066529a2f2f1190a09565585f63eec493dee462",
+        "openTime": "8c7b90fcbdcc0c5846d9820c87777ab107ef858ef281191b31f96ded6aaeb351",
+        "startTime": "520a2186e215e679ac9857037db8b08d19097a8a9cf08c0ff038a67ef4e8b899"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
+      "id": "evt_f3468b1d937a3e285cf20b57",
+      "fields": {
+        "title": "447e060bea2a11c9b8e048717fbfba2f0c6b806642ecdb63c05fae6f846d7d19",
+        "artist": "2d59f1aaa208d593b33ba8f540129920b5cf7c90827b5e7363e1adae0002d5ca",
+        "venue": "810fb13d08b12c03a0eb8853da3ad02e8f665e9d690c0f267873be3dcbfab185",
+        "eventDate": "7252e46e5046216be90975b7fc6b4b660743f3c9656af3f2e459c40602953b4b",
+        "openTime": "4954e6852fb7e906b8f6cfe9a0bad4fc3fead43a46ae18d2bbf690937a49c4e6",
+        "startTime": "5e89566dc19da08aaab6a80028ca0d2e0325d9e8e9ef4c8989bdd97b7ca26b42",
+        "ticketTypes": "3c1c96aa4089e08b3dee9c91c17e7a84a37d722463415187a4279b4fd48c40f1",
+        "prices": "927300fa694edaf4c9d49594908fe73fdfdb4c4580641f7ef973c575646279ee"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
     },
     {
       "id": "evt_f38781ccd31f3654fa88c517",
@@ -9011,6 +10981,22 @@
       "verifiedAt": "2026-07-30T04:50:22.065Z",
       "reviewer": "codex-p0-raw-evidence-audit-2026-07-30",
       "batchHash": "59f378c5c66e9ad480df9566e86278deb9a9d014025ae12bbe57b6012db9977e"
+    },
+    {
+      "id": "evt_f73376ffc0131ca670fe6dc8",
+      "fields": {
+        "title": "175bfb1073fd0a870f3bf41348ccaa94d5ae9a7a87b69fed6d75c23c19bcd7d5",
+        "artist": "1f44961e53225f4b8097927bb6aba44dcbe93948ee84651f0ae9d425b2e7960a",
+        "venue": "60fe0f9cc5e52021b184b3b04d54ce19bbfe54958ca1836259d7974a87b465fc",
+        "eventDate": "04d6dcec44a8397b1b1285987d66668220e376191bbdd057107917318cc7f346",
+        "openTime": "47a49138779a7e8b2fef2fe84f24e0c291abdb3fea8bbefc6eaa57e7177a4a8d",
+        "startTime": "aa42e668575c1f664aff7efc9c2b659d9e191f7d905021d151b4308f059b6e6c",
+        "ticketTypes": "4bbc78079d5641cf4288de205d394c1df40732e3fbe26f81505be9136caa7391",
+        "prices": "b24d69f58927a9d8dc217eedb709f0e3e2bf9e426623493eeeacf3700605e48b"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
     },
     {
       "id": "evt_f74b8247223e4b7fb6c061f5",
@@ -9270,6 +11256,56 @@
       "verifiedAt": "2026-07-30T04:50:22.065Z",
       "reviewer": "codex-p0-raw-evidence-audit-2026-07-30",
       "batchHash": "59f378c5c66e9ad480df9566e86278deb9a9d014025ae12bbe57b6012db9977e"
+    },
+    {
+      "id": "evt_fe79426cc177d52d12708640",
+      "fields": {
+        "title": "72ae18525dddc3abad6e203ccd2fd28b60ee398e82a32adf4be711479c78512e",
+        "artist": "2a6eb3815fab2dd2fe85a5872c81b639a6d341badd0401b1f4b3747b711c302b",
+        "venue": "9bbe71a868afd6862ea6463ca26723fbc17e07878809879362fff405e02f385f",
+        "eventDate": "3488af9b5a6649a31706b20a3b0b8a8f0e5e77fa633e7d6eb96e01889a37531d",
+        "openTime": "09735e365284971442478b4b47aac9bf6ffe69086d6bef03b582628e564cc0c8",
+        "startTime": "3819262b7be36858633e0597e92bf800344230f1e221d556ae8528c4e035c431",
+        "ticketTypes": "fb351148981deb5f7b209cabed216b90bbdb8dc032252036f92cb66044b346c8",
+        "prices": "72c0a980d89a325d1772a34117dbfc1fc8a87c45ed142d90d2a9e05466676ba1",
+        "additionalFees": "e8bab2ed0e802f4568d8780aeac5317ccdf24f10441dbdfee4f7e290c8c37909"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
+      "id": "evt_ff09c5b1f4f149b1f5a9dcc0",
+      "fields": {
+        "title": "447e060bea2a11c9b8e048717fbfba2f0c6b806642ecdb63c05fae6f846d7d19",
+        "artist": "2d59f1aaa208d593b33ba8f540129920b5cf7c90827b5e7363e1adae0002d5ca",
+        "venue": "5c7eaa94ab6700e7f9cb2e654911d49561c311074586e8418155234e247e6c84",
+        "eventDate": "18a457feeb581ad7335816651eedccc2d216300d24bf12e5886e31f874fdba0b",
+        "openTime": "4954e6852fb7e906b8f6cfe9a0bad4fc3fead43a46ae18d2bbf690937a49c4e6",
+        "startTime": "5e89566dc19da08aaab6a80028ca0d2e0325d9e8e9ef4c8989bdd97b7ca26b42",
+        "ticketTypes": "3c1c96aa4089e08b3dee9c91c17e7a84a37d722463415187a4279b4fd48c40f1",
+        "prices": "927300fa694edaf4c9d49594908fe73fdfdb4c4580641f7ef973c575646279ee"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
+    },
+    {
+      "id": "evt_ff7248d8f94cd410707a4ed8",
+      "fields": {
+        "title": "f2f5f9fc2d2126f9db07782998ebf60f2d27e71dae6f82f73e4f40b4f128bb8a",
+        "artist": "300baa87ea0bce578126b2f7efa214da1c31875803054cf0f496114b6216244e",
+        "venue": "a9fbea1cb6f8c9e1a242d9d623c547c5fb8d017a3545b5f4acb8fb3e6cb4402f",
+        "eventDate": "243160536c53305f226a04c0261760628e7ad427407b57753a2dd6ad96066961",
+        "openTime": "3b3b24e82b42eaa6b8c96b3de9ee8c26d69ae04efc2d91c63f4982e2922a3578",
+        "startTime": "d0e4f1bca68e172b429c4f53a6bd147032151754e4c2d1acfe3309deb5ad881c",
+        "ticketTypes": "cbf4dedcabbb851f81464e0e1aeec42a0bc9765f3dcf60e5f1406c7bd1788142",
+        "prices": "d302398732e4febadfd2f48a27feea8d788f979e38f57b720389e2ed387db5ad",
+        "additionalFees": "85e210ccfa4b5a1e486ecd25ab0e8474ca7772f8a16296a972bf27cda7ff904a"
+      },
+      "verifiedAt": "2026-12-22T09:12:04.228Z",
+      "reviewer": "claude-review-user-approved-2026-12-22",
+      "batchHash": "b78d1cccce1f78e1aafa3353f406cd69551c1142cd104b24b505bd577fb51253"
     }
   ],
   "rejected": []
