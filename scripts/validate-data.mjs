@@ -100,6 +100,8 @@ const sourceRoles = new Set([
   "venue_detail",
   "artist_official",
   "promoter_official",
+  "promoter_schedule",
+  "promoter_detail",
   "ticket_detail",
   "structured_api",
 ]);

@@ -41,6 +41,7 @@ const html = `
       <p>2026/10/30(金)</p><p>コンサート</p>
       <h3>Snow Man DOME TOUR 2026-2027 ALL SUITE</h3>
       <p>開始時刻 17:00</p>
+      <p>お問い合わせ：<a href="tel:011-000-0000">011-000-0000</a></p>
     </li>
     <li>
       <a href="/schedule/detail/?date=20261114">2026/11/14 YOASOBI ASIA 10-CITY DOME &amp; STADIUM TOUR 2026-2027 “超惑星”</a>
@@ -100,6 +101,10 @@ assert.ok(numberI);
 assert.equal(numberI.openTime, undefined);
 assert.deepEqual(numberI.artistNames, ["Number_i"]);
 assert.equal(numberI.promoterUrl, "https://musicfun.co.jp/");
+
+const snowMan = parsed.records.find((item) => item.title.startsWith("Snow Man"));
+assert.ok(snowMan);
+assert.equal(snowMan.promoterUrl, undefined, "tel: 联系电话不得作为网页来源");
 
 const yoasobi = parsed.records.find((item) => item.title.startsWith("YOASOBI"));
 assert.ok(yoasobi);

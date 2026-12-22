@@ -136,6 +136,8 @@ function classifyExternalLinks($, element, sourceUrl) {
     const url = normalizeUrl($(anchor).attr("href"), sourceUrl);
     if (!url) continue;
     const parsed = new URL(url);
+    // 联系方式可能是 tel: / mailto:，不是可追溯的网页来源。
+    if (!["http:", "https:"].includes(parsed.protocol)) continue;
     if (parsed.hostname === sourceHost) continue;
     const label = cleanText($(anchor).text());
     const contexts = [anchor, ...$(anchor).parents("p,li,div,section,article").toArray()]
