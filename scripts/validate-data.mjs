@@ -13,6 +13,9 @@ const approvedEvents = readJson("ingest/approved.json");
 const candidates = readJson("ingest/candidates.json");
 const rawManifest = readJsonObject("ingest/raw-manifest.json", null);
 const errors = [];
+// 原始响应不进公开仓库；CI 用此参数只放过「文件缺失」，其余校验（含哈希不符）照常报错。
+const allowMissingRaw = process.argv.includes("--allow-missing-raw");
+let missingRawCount = 0;
 
 const eventStatuses = new Set([
   "announced",
@@ -653,7 +656,8 @@ if (!rawManifest) {
         } else {
           const rawUrl = new URL(`ingest/${entry.rawFile}`, dataUrl);
           if (!existsSync(rawUrl)) {
-            addError(`${entryPath}.rawFile`, "原始响应文件不存在");
+            if (allowMissingRaw) missingRawCount += 1;
+            else addError(`${entryPath}.rawFile`, "原始响应文件不存在");
           } else {
             const actualHash = createHash("sha256")
               .update(readFileSync(rawUrl))
@@ -671,6 +675,9 @@ if (!rawManifest) {
   }
 }
 
+if (missingRawCount > 0) {
+  console.warn(`提示：${missingRawCount} 个原始响应文件不在本仓库，未核对哈希。`);
+}
 if (errors.length > 0) {
   console.error(`数据校验失败，共 ${errors.length} 项：`);
   for (const error of errors) console.error(`- ${error}`);
