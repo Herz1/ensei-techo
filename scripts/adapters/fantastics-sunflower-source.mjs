@@ -30,7 +30,7 @@ export function createFantasticsSunflowerSourceAdapter(context) {
     type: "artist_official",
     role: "artist_official",
     parserIds: ["fantastics-sunflower-html"],
-    parserVersion: "2",
+    parserVersion: "3",
     url: "https://www.ldh-liveschedule.jp/sys/tour/40198/",
     fetchedAt: context.generatedAt,
   };
@@ -38,6 +38,10 @@ export function createFantasticsSunflowerSourceAdapter(context) {
   return {
     definition,
     async collect({ fetchText, recordParserResult, getRawEvidence }) {
+      // LDH's artist profile dates the completed SUNFLOWER tour to May–October.
+      if (!context.months.some(({ year, month }) => year === 2026 && month >= 5 && month <= 10)) {
+        return { skipped: true, reason: "目标 collection window 不覆盖 SUNFLOWER 巡演月份", records: [] };
+      }
       const html = await fetchText(definition.url, {
         evidenceRole: "artist_official",
       });

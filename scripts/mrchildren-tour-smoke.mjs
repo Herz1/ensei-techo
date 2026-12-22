@@ -95,4 +95,21 @@ const malformed = parseMrChildrenTour(
 assert.equal(malformed.ok, false);
 assert.deepEqual(malformed.records, []);
 
+const dynamicPage = `<h1>Mr.Children Tour 2026 “Saturday in the park”</h1>
+<ul class="c-scheduleList js-scheduleList--fall"></ul>
+<ol class="c-ticketCards h-dspGrid"><li class="c-ticketCard">
+<p class="c-ticketCard__label">指定席</p> <p class="c-ticketCard__price h-fntInter">¥14,300</p>
+</li></ol>`;
+const december = { months: [{ year: 2026, month: 12 }] };
+const schedule = { spring: [], fall: [
+  { date: "2026.12.2", province: "神奈川", venue: "横浜アリーナ", pre: "開場 17:30 / 開演 18:30" },
+  { date: "2026.12.26", province: "台北", venue: "Taipei Arena", pre: "開場 15:30 / 開演 17:00" },
+] };
+assert.equal(parseMrChildrenTour(dynamicPage, sourceUrl, december).ok, false);
+assert.deepEqual(parseMrChildrenTour(dynamicPage, sourceUrl, { ...december, schedule }).records
+  .map((r) => [r.date, r.openTime, r.startTime, r.pricesJpy]),
+[["2026-12-02", "17:30", "18:30", [14300]]]);
+schedule.fall[0].pre = "17:30 / 18:30";
+assert.equal(parseMrChildrenTour(dynamicPage, sourceUrl, { ...december, schedule }).ok, false);
+
 console.log("Mr.Children Tour 2026 source smoke: ok");

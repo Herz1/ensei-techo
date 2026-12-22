@@ -108,4 +108,17 @@ const malformed = parseIgArenaDetail(
 );
 assert.equal(malformed.ok, false);
 
+const marchPage = String.raw`<div>Coming soon ...</div>
+<script>self.__next_f.push([1,"{\"initialMonthKey\":\"2027-03\",\"initialEvents\":[],\"maxMonthKey\":\"2028-01\"}"])</script>`;
+const marchQuery = { year: 2027, month: 3 };
+assert.deepEqual(parseIgArenaScheduleIndex(marchPage, scheduleUrl, marchQuery), { ok: true, events: [] });
+assert.equal(parseIgArenaScheduleIndex(marchPage.replace("2027-03", "2027-02"), scheduleUrl, marchQuery).ok, false);
+assert.equal(parseIgArenaScheduleIndex("<div>Coming soon ...</div>", scheduleUrl, marchQuery).ok, false);
+const homecoming = parseIgArenaDetail(`<h1>HIRAIDAI presents HOMECOMING 2027</h1>
+<div>アーティスト</div><div>平井 大</div><div>日時</div>
+<p>2027年1月9日（土）</p><p>OPEN / START：15:00 / 16:00</p>
+<p>2027年1月10日（日）</p><p>OPEN / START：14:00 / 15:00</p><div>公式サイト</div>`, scheduleUrl);
+assert.deepEqual(homecoming.shows.map((r) => [r.date, r.openTime, r.startTime]),
+  [["2027-01-09", "15:00", "16:00"], ["2027-01-10", "14:00", "15:00"]]);
+
 console.log("IG Arena source smoke passed");

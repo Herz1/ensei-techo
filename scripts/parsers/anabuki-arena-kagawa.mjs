@@ -122,7 +122,7 @@ function performancesFrom(bodyText) {
       const openTimes = opensByDate.get(item.date) ?? [];
       performances.push({
         date: item.date,
-        openTime: openTimes[index] ?? (openTimes.length === 1 && item.times.length === 1 ? openTimes[0] : undefined),
+        openTime: openTimes.length === item.times.length ? openTimes[index] : undefined,
         startTime: item.times[index],
       });
     }
@@ -213,7 +213,7 @@ export function parseAnabukiArenaDetail(
 ) {
   const $ = cheerio.load(html);
   const bodyText = cleanText($("body").text());
-  if (!bodyText.includes("あなぶきアリーナ香川") || !bodyText.includes("メインアリーナ")) {
+  if (!cleanText($("title, body").text()).includes("あなぶきアリーナ香川") || !bodyText.includes("メインアリーナ")) {
     return {
       ok: false,
       reason: "あなぶきアリーナ香川详情页缺少场馆/メインアリーナ标识",

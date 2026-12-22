@@ -14,7 +14,7 @@ export function createSundomeFukuiSourceAdapter(context) {
     type: "venue_official",
     role: "venue_schedule",
     parserIds: ["sundome-fukui-event-index-html", "sundome-fukui-detail-html"],
-    parserVersion: "1",
+    parserVersion: "2",
     url: "https://sundome.sankan.jp/eventinfo/",
     fetchedAt: context.generatedAt,
   };
@@ -25,7 +25,7 @@ export function createSundomeFukuiSourceAdapter(context) {
       const indexHtml = await fetchText(definition.url, {
         evidenceRole: "venue_schedule",
       });
-      const discovered = parseSundomeFukuiScheduleLinks(indexHtml, definition.url);
+      const discovered = parseSundomeFukuiScheduleLinks(indexHtml, definition.url, context.months);
       const indexRaw = getRawEvidence(definition.url);
       await recordParserResult({
         url: definition.url,

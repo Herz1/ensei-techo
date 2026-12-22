@@ -11,14 +11,16 @@ const MONTH_NAMES = [
   "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
 ];
 const DETAIL_PATH = /\/tokyo_garden_theater\/schedule\/\d+\/?$/u;
-const PERFORMANCE = /(20\d{2})\s*\/\s*(\d{1,2})\s*\/\s*(\d{1,2})\s*[（(][^）)]*[）)]\s*〖?開場〗?\s*(\d{1,2}:\d{2})\s*〖?開演〗?\s*(\d{1,2}:\d{2})/gu;
+const PERFORMANCE = /(20\d{2})\s*\/\s*(\d{1,2})\s*\/\s*(\d{1,2})\s*[（(][^）)]*[）)]\s*[〖【]?開場[〗】]?\s*(\d{1,2}:\d{2})\s*[〖【]?開演[〗】]?\s*(\d{1,2}:\d{2})/gu;
 const EVENT_SIGNAL = /(?:\bLIVE\b|\bTOUR\b|\bCONCERT\b|\bFES(?:TIVAL)?\b|\bFANMEETING\b|\bPARTY\b|ライブ|コンサート|ツアー|フェス|パーティー|公演|祭)/iu;
 const GENERIC_IDENTITY = /^(?:EVENT|イベント詳細|コンサート・ショー|OPEN\s*\/\s*START|INFORMATION|お問い合わせ|チケット購入|イベントカレンダー\(一覧\))$/iu;
 const LEAF_SELECTORS = "h1,h2,h3,h4,h5,h6,p,li,dd,dt,strong,b,span";
 
 function normalizeUrl(value, base) {
   try {
-    return new URL(value, base).href;
+    const url = new URL(value, base);
+    // 页面里的 mailto: / tel: 不是官方页面链接。
+    return /^https?:$/u.test(url.protocol) ? url.href : undefined;
   } catch {
     return undefined;
   }
@@ -156,7 +158,7 @@ function parsePerformances(text) {
   const records = [];
   for (const match of text.matchAll(PERFORMANCE)) {
     const date = toIsoDate(match[1], match[2], match[3]);
-    if (!date) continue;
+    if (!date || !normalizeTime(match[4]) || !normalizeTime(match[5])) continue;
     records.push({
       date,
       openTime: normalizeTime(match[4]),
@@ -167,12 +169,25 @@ function parsePerformances(text) {
 }
 
 function ticketTypeLines($) {
-  const values = leafTexts($);
+  const info = $("h3.information").first();
+  const values = info.length
+    ? info.parent().contents().toArray()
+      .filter((node) => node.type === "text" && $(node).prevAll("h3.information").length)
+      .flatMap((node) => {
+        // Keep the displayed total, excluding tax breakdowns and seat footnotes.
+        const line = cleanText(node.data)
+          .replace(/^(?:[・■]|\d+\.|料金：\s*)|※.*$/gu, "")
+          .replace(/（(?:チケット代|全席指定：)[^）]+＋税）$/u, "（税込）")
+          .replace("（税込/指定席）", "（税込）")
+          .trim();
+        return line.split(/\s+(?=[A-Z]席\s*[¥￥])/u);
+      })
+    : leafTexts($);
   const results = [];
   for (const value of values) {
-    if (/^[※*・]/u.test(value)) continue;
-    const match = value.match(/^(.{1,70}?)[\s　]*[¥￥]\s*([0-9][0-9,]*)\s*(?:円)?(?:[（(]税込[)）])?$/u) ??
-      value.match(/^(.{1,70}?)[\s　]+([0-9][0-9,]*)\s*円(?:[（(]税込[)）])?$/u);
+    if (/^[※*・]|[<>]|[¥￥].*[¥￥]/u.test(value)) continue;
+    const match = value.match(/^(.{1,70}?)[\s　]*[¥￥]\s*([0-9][0-9,]*)\s*(?:円)?(?:[（(\[]税込[)）\]])?$/u) ??
+      value.match(/^(.{1,70}?)[\s　：:]+([0-9][0-9,]*)\s*円(?:[（(\[]税込[)）\]])?$/u);
     if (!match) continue;
     const name = cleanText(match[1]).replace(/[：:\s]+$/u, "");
     const priceJpy = Number(match[2].replaceAll(",", ""));
@@ -260,7 +275,25 @@ export function parseTokyoGardenTheaterDetail(
     };
   }
 
-  const performances = parsePerformances(bodyText);
+  const program = $(".info").has(".eventTitle");
+  // 团体名后面有时附成员名单，如「EXILE(MATSU、…)」，只取团体名。
+  const heading = cleanText($("h2.title").text()).replace(/\s*[（(][^（()）]*、[^（()）]*[）)]$/u, "");
+  const eventTitle = cleanText(program.find(".eventTitle").text());
+  if (program.length && (!eventTitle || program.length !== 1)) {
+    return { ok: false, reason: "東京ガーデンシアター未找到唯一的公演标题", records: [] };
+  }
+  if (program.length && (
+    cleanText(program.find(".tag").text()) !== "コンサート・ショー" ||
+    /お笑い|セミナー|講演会|展示会|バースデーイベント|スポーツ|プロレス/iu.test(eventTitle) ||
+    !/(?:live\b|\btour\b|concert|album|ツアー|コンサート|音楽|ライブ|演奏|歌唱|フェス)/iu.test(eventTitle) &&
+      !knownArtistNames.has(normalizeName(heading))
+  )) return { ok: true, records: [] };
+
+  const performances = program.length
+    ? program.find(".data dl").toArray()
+      .filter((dl) => cleanText($(dl).find("dt").text()) === "OPEN / START")
+      .flatMap((dl) => $(dl).find("dd").toArray().flatMap((dd) => parsePerformances(cleanText($(dd).text()))))
+    : parsePerformances(bodyText);
   if (!performances.length) {
     return {
       ok: false,
@@ -269,7 +302,9 @@ export function parseTokyoGardenTheaterDetail(
     };
   }
 
-  const { title, artistNames } = pickIdentity($, discoveryText, knownArtistNames);
+  const { title, artistNames } = program.length
+    ? { title: eventTitle, artistNames: heading && heading !== eventTitle && heading.length <= 80 ? [heading] : [] }
+    : pickIdentity($, discoveryText, knownArtistNames);
   if (!title) {
     return {
       ok: false,

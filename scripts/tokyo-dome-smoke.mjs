@@ -69,4 +69,20 @@ const malformed = parseTokyoDomeSchedule("<html><body>not a schedule</body></htm
 assert.equal(malformed.ok, false);
 assert.deepEqual(malformed.records, []);
 
+const calendar = `
+<select class="js-selectDate__select"><option value="2026-12" selected>2026年12月</option></select>
+<ul class="m-link-event"><li class="m-link-event__item">
+<span class="m-link-event__dateText">12月1日（火）</span>
+<div class="m-link-event__head"><span class="m-badge">コンサート</span>
+<a class="m-link-event__title">ENHYPEN WORLD TOUR 'BLOOD SAGA' IN JAPAN</a>
+<span class="m-link-event__time">開場 16:30／開演 18:30</span></div></li></ul>`;
+const december = parseTokyoDomeSchedule(calendar, sourceUrl);
+assert.deepEqual(december.records.map((r) => [r.date, r.openTime, r.startTime]),
+  [["2026-12-01", "16:30", "18:30"]]);
+assert.equal(parseTokyoDomeSchedule(calendar.replace("コンサート", "スポーツ"), sourceUrl).records.length, 0);
+assert.equal(parseTokyoDomeSchedule(calendar, sourceUrl, { months: [{ year: 2027, month: 1 }] }).ok, false);
+
+assert.equal(parseTokyoDomeSchedule(calendar.replace("12月1日", "12月32日"), sourceUrl).ok, false);
+assert.equal(parseTokyoDomeSchedule(calendar.replace("開演 18:30", "開演 18:30／開演 19:00"), sourceUrl).ok, false);
+
 console.log("Tokyo Dome source smoke: ok");

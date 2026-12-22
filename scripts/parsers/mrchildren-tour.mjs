@@ -30,7 +30,7 @@ function normalizeVenueName(value) {
   const normalized = cleanText(value)
     .normalize("NFKC")
     .replace(AREA_PREFIX, "")
-    .replace(/^マリンメッセ福岡\s+A館$/u, "マリンメッセ福岡A館");
+    .replace(/^マリンメッセ福岡\s+A\s*館$/u, "マリンメッセ福岡A館");
   if (normalized === "北海道立総合体育センター 北海きたえーる") {
     return "北海きたえーる";
   }
@@ -68,7 +68,29 @@ function ticketTypesFor(bodyText, venueName) {
   return results;
 }
 
-export function parseMrChildrenTour(html, sourceUrl, { months = [] } = {}) {
+function scheduleRows(schedule) {
+  if (!Array.isArray(schedule?.spring) || !Array.isArray(schedule?.fall)) return null;
+  const rows = [];
+  for (const item of [...schedule.spring, ...schedule.fall]) {
+    if (item?.isCanceled) continue;
+    // Taipei has its own local times and NTD price list, outside the Japan catalog.
+    if (item?.province === "台北") continue;
+    const parts = cleanText(item?.date).match(/^(2026)\.(\d{1,2})\.(\d{1,2})$/u);
+    const times = cleanText(item?.pre).match(/^開場\s*(\d{1,2}:\d{2})\s*[/／]\s*開演\s*(\d{1,2}:\d{2})$/u);
+    const venue = cleanText(item?.venue).replace(/<br\s*\/?>/giu, " ");
+    if (!parts || !toIsoDate(...parts.slice(1)) || !venue ||
+        !times || !normalizeTime(times[1]) || !normalizeTime(times[2])) return null;
+    rows.push({
+      date: toIsoDate(...parts.slice(1)),
+      venueName: normalizeVenueName(venue),
+      openTime: normalizeTime(times[1]),
+      startTime: normalizeTime(times[2]),
+    });
+  }
+  return rows.length ? rows : null;
+}
+
+export function parseMrChildrenTour(html, sourceUrl, { months = [], schedule } = {}) {
   const $ = cheerio.load(html);
   const bodyText = cleanText($("body").text()).normalize("NFKC");
   if (!TITLE_RE.test(bodyText)) {
@@ -85,15 +107,25 @@ export function parseMrChildrenTour(html, sourceUrl, { months = [] } = {}) {
   }
 
   const records = [];
-  for (const match of bodyText.matchAll(SCHEDULE_RE)) {
-    const date = toIsoDate(match[1], match[2], match[3]);
+  const rows = schedule === undefined
+    ? [...bodyText.matchAll(SCHEDULE_RE)].map((match) => ({
+      date: toIsoDate(match[1], match[2], match[3]),
+      venueName: normalizeVenueName(match[4]),
+      openTime: normalizeTime(match[5]),
+      startTime: normalizeTime(match[6]),
+    }))
+    : scheduleRows(schedule);
+  if (!rows || (schedule === undefined && $(".js-scheduleList--fall:empty").length)) {
+    return { ok: false, reason: "Mr.Children 缺少有效的官方日程 JSON", records: [] };
+  }
+  const priceText = $(".c-ticketCards").length
+    ? cleanText($(".c-ticketCards").text()).normalize("NFKC")
+    : bodyText;
+  for (const { date, venueName, openTime, startTime } of rows) {
     if (!date || !allowed.has(date.slice(0, 7))) continue;
-    const venueName = normalizeVenueName(match[4]);
     if (!venueName || CANCELLED.has(`${date}|${venueName}`)) continue;
-    const openTime = normalizeTime(match[5]);
-    const startTime = normalizeTime(match[6]);
     if (!openTime || !startTime) continue;
-    const ticketTypes = ticketTypesFor(bodyText, venueName);
+    const ticketTypes = ticketTypesFor(priceText, venueName);
     records.push({
       title: TITLE,
       artistNames: ["Mr.Children"],
@@ -111,7 +143,8 @@ export function parseMrChildrenTour(html, sourceUrl, { months = [] } = {}) {
     records: records.filter(
       (record, index, all) =>
         all.findIndex((candidate) =>
-          candidate.date === record.date && candidate.venueName === record.venueName,
+          candidate.date === record.date && candidate.venueName === record.venueName &&
+            candidate.startTime === record.startTime,
         ) === index,
     ),
   };

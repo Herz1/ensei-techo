@@ -92,4 +92,19 @@ const malformed = parseAimyonTour2027(
 assert.equal(malformed.ok, false);
 assert.deepEqual(malformed.records, []);
 
+const newSchedule = `<p>AIMYON TOUR 2027<br><span>-</span>cosmic %<span>-</span></p>
+<section id="schedule"><h2><span>SCHEDULE</span><span>2027</span></h2>
+<ul class="scheduleList v2 pc">
+<li class="scheduleHead"><p class="time">OPEN / START</p></li>
+<li><div class="verticalArea">
+<div><p class="day"><span>2.6</span><span>SAT</span></p><p class="time">17:00/18:00</p></div>
+<div><p class="day"><span>2.7</span><span>SUN</span></p><p class="time">16:00/17:00</p></div>
+</div><p class="venue">ぴあアリーナMM</p></li></ul></section>`;
+const feb = { months: [{ year: 2027, month: 2 }] };
+assert.deepEqual(parseAimyonTour2027(newSchedule, sourceUrl, feb).records
+  .map((r) => [r.date, r.openTime, r.startTime]), [
+  ["2027-02-06", "17:00", "18:00"], ["2027-02-07", "16:00", "17:00"],
+]);
+assert.equal(parseAimyonTour2027(newSchedule.replace("ぴあアリーナMM", "未定"), sourceUrl, feb).ok, false);
+
 console.log("AIMYON TOUR 2027 cosmic source smoke: ok");

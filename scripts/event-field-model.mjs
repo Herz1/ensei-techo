@@ -159,6 +159,27 @@ function mergeAdditiveValues(field, groups) {
   return merged;
 }
 
+/** 忽略【】标签、空白、引号和标点，只比较标题里的字。 */
+function titleKey(value) {
+  return String(value ?? "")
+    .normalize("NFKC")
+    .replace(/^(?:【[^】]*】\s*)+/u, "")
+    .replace(/[^\p{L}\p{N}]/gu, "")
+    .toLocaleLowerCase("ja");
+}
+
+/**
+ * 同一场公演在艺人官网和场馆页的标题常只差空格、引号，或场馆只写艺人名。
+ * 一个标题完整包含其余标题时不算冲突，取最完整的写法；其余情况仍按冲突处理。
+ */
+function fullestTitleGroup(groups) {
+  const keyed = groups.map((group) => ({ group, key: titleKey(group[0].value) }));
+  if (keyed.some(({ key }) => !key)) return undefined;
+  const longest = Math.max(...keyed.map(({ key }) => key.length));
+  const fullest = keyed.find(({ key }) => key.length === longest);
+  return keyed.every(({ key }) => fullest.key.startsWith(key)) ? fullest.group : undefined;
+}
+
 export function mergeFieldEvidence(field, evidence) {
   const published = evidence.filter(
     (item) => item.availabilityStatus === "published",
@@ -181,6 +202,27 @@ export function mergeFieldEvidence(field, evidence) {
       approvalHash: createHash("sha256")
         .update(
           `${valueKey(value)}|${published
+            .map((item) => item.evidenceHash)
+            .sort()
+            .join("|")}`,
+        )
+        .digest("hex"),
+      approvalState: "pending_review",
+    };
+  }
+
+  const fullest = field === "title" && distinctPublished.size > 1
+    ? fullestTitleGroup([...distinctPublished.values()])
+    : undefined;
+  if (fullest) {
+    return {
+      value: fullest[0].value,
+      availabilityStatus: "published",
+      confidence: Math.max(...published.map((item) => item.confidence)),
+      evidence,
+      approvalHash: createHash("sha256")
+        .update(
+          `${valueKey(fullest[0].value)}|${published
             .map((item) => item.evidenceHash)
             .sort()
             .join("|")}`,

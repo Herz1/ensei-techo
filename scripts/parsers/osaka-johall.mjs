@@ -146,6 +146,8 @@ export function parseOsakaJoHallSchedule(html, source, { year, month }) {
         pricesJpy,
         eligibility,
         fieldAvailability: {
+          // 页面写了开场但对不上场次时保持 not_checked，不当成「未写」。
+          openTime: openTime ? "published" : openTimes.length ? "not_checked" : "not_found_on_page",
           ticketTypes: ticketTypes.length ? "published" : "not_found_on_page",
           prices: pricesJpy.length ? "published" : "not_found_on_page",
           additionalFees: "not_found_on_page",

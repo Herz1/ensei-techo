@@ -4,6 +4,7 @@ import {
   normalizeAndMerge,
   normalizeJapaneseMatch,
   splitArtistNames,
+  titleLeadArtistName,
 } from "./event-ingest-lib.mjs";
 import {
   createFieldEvidence,
@@ -15,6 +16,7 @@ import {
   parseEventJsonLd,
 } from "./parsers/structured-event.mjs";
 import { parseKenshiYonezuTour } from "./parsers/kenshi-yonezu.mjs";
+import { createOfficialSourceAdapters } from "./adapters/official-sources.mjs";
 import { parseSheenaRingoTour } from "./parsers/sheena-ringo.mjs";
 import { parseTicketmasterEvents } from "./parsers/ticketmaster.mjs";
 import { parseYokohamaArenaEvents } from "./parsers/yokohama-arena.mjs";
@@ -465,6 +467,22 @@ const conflict = mergeFieldEvidence("startTime", [
 assert.equal(conflict.availabilityStatus, "conflicting_sources");
 assert.equal(conflict.conflicts.length, 2);
 
+const titleEvidence = (value, source) => createFieldEvidence({
+  field: "title", value, availabilityStatus: "published", source, confidence: 1,
+});
+for (const [left, right, expected] of [
+  ["AIMYON TOUR 2027 -cosmic%-", "AIMYON TOUR 2027 - cosmic % -", "AIMYON TOUR 2027 -cosmic%-"],
+  ["M!LK", "M!LK ARENA TOUR 2026-2027", "M!LK ARENA TOUR 2026-2027"],
+  ["M!LK ARENA TOUR 2026", "M!LK FAN MEETING", undefined],
+]) {
+  const merged = mergeFieldEvidence("title", [
+    titleEvidence(left, evidenceSourceA),
+    titleEvidence(right, evidenceSourceB),
+  ]);
+  assert.equal(merged.value, expected);
+  assert.equal(merged.availabilityStatus, expected ? "published" : "conflicting_sources");
+}
+
 const supplementedLinks = mergeFieldEvidence("purchaseUrls", [
   createFieldEvidence({
     field: "purchaseUrls",
@@ -508,6 +526,62 @@ const parserFailed = mergeFieldEvidence("prices", [
   }),
 ]);
 assert.equal(parserFailed.availabilityStatus, "parser_failed");
+
+const expiredDetail = parseYokohamaArenaDetail(`
+  <section><p class="notFound">申し訳ありませんが、あなたのアクセスしようとしたページは見つかりませんでした。<br>
+  <img src="/common/img/common/404.gif"></p></section>`, venueSource.url);
+assert.equal(expiredDetail.unavailable, true);
+assert.deepEqual(expiredDetail.prices, []);
+assert.equal(parseYokohamaArenaDetail("<p>broken</p>", venueSource.url).ok, false);
+const misia = parseYokohamaArenaDetail(`<table class="event_detail_table"><tr><th>アーティスト</th><td>MISIA</td></tr>
+<tr><th>日程</th><td>2027/02/06 (土) 開場 16:00 開演 17:00 <br></td></tr></table>`, venueSource.url);
+assert.equal(misia.scheduleText, "2027/02/06 (土) 開場 16:00 開演 17:00");
+const yokohamaRows = parseYokohamaArenaEvents([
+  { date1: "2027-02-06", category: "1", artist: "MISIA", ev_open: ["16:00"], ev_start: ["17:00"] },
+  { date1: "2026-12-13", category: "3", title: "式典" },
+  { date1: "2026-12-07", category: "1", artist: "MC TYSON　【公演中止】" },
+], venueSource);
+assert.deepEqual(yokohamaRows.map((r) => [r.date, r.openTime, r.startTime]),
+  [["2027-02-06", "16:00", "17:00"]]);
+
+const sheenaAdapter = (month) => createOfficialSourceAdapters({
+  months: [{ year: 2026, month }], env: {}, generatedAt: artistSource.fetchedAt,
+}).find((adapter) => adapter.definition.id === "sheena-ringo-official");
+const afterFinal = await sheenaAdapter(12).collect({ fetchText: assert.fail });
+assert.equal(afterFinal.skipped, true);
+assert.deepEqual(afterFinal.records, []);
+const maintenance = `<h1>メンテナンスのお知らせ</h1><p>現在、緊急のシステムメンテナンスを実施しております。</p>`;
+assert.deepEqual(parseSheenaRingoTour(maintenance, artistSource), []);
+assert.deepEqual([sheena[0].date, sheena[0].openTime, sheena[0].startTime],
+  ["2026-10-30", "18:00", "19:00"]);
+const finalReport = `<p>10月30日(金)千葉・市川市文化会館を皮切りに11月25日(水)、26日(木)東京国際フォーラム ホールAまで、全国7会場11公演を開催。</p>`;
+const inSeason = await sheenaAdapter(11).collect({
+  fetchText: async () => finalReport, getRawEvidence: () => undefined, recordParserResult: () => {},
+});
+assert.deepEqual(inSeason.records, []);
+assert.ok(!inSeason.skipped);
+
+const datedPrices = parseYokohamaArenaDetail(`<table class="event_detail_table">
+<tr><th>チケット</th><td>前売りチケット料金<br>2027年3月6日（土）指定/立見 ¥13,500<br>
+2027年3月7日（日）指定/立見 ¥12,000<br></td></tr></table>`, venueSource.url);
+assert.deepEqual(datedPrices.prices, []);
+assert.deepEqual(datedPrices.byDate["2027-03-06"].prices, [13500]);
+assert.deepEqual(datedPrices.byDate["2027-03-07"].prices, [12000]);
+
+const titleArtists = [
+  { nameJa: "MISIA", romaji: "MISIA", aliases: [] },
+  { nameJa: "EXILE", romaji: "EXILE", aliases: [] },
+  { nameJa: "あいみょん", romaji: "Aimyon", aliases: [] },
+];
+for (const [title, expected] of [
+  ["AIMYON TOUR 2027 -cosmic%-", "あいみょん"],
+  ["STARTS presents MISIA BIG BAND ORCHESTRA 2027", "MISIA"],
+  ["EXILE presents MISIA LIVE", undefined],
+  ["EXILE PREMIUM HALL TOUR 2027", "EXILE"],
+  ["EXILE TAKAHIRO LIVE TOUR", undefined],
+  ["MISIA × EXILE SPECIAL LIVE", undefined],
+  ["同志社大学入学試験", undefined],
+]) assert.equal(titleLeadArtistName(title, titleArtists), expected, title);
 
 console.log(
   `演出采集 fixture 测试通过：${ticketFixtures.length} 个票务文本场景、字段覆盖断言、JSON-LD/内嵌 JSON、动态接口、详情页、链接过滤、页面结构变化、字段合并、冲突和重复识别正常。`,

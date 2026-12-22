@@ -2,7 +2,7 @@ import {
   makeSourceRecord,
   refreshRecordContentHash,
 } from "../event-ingest-lib.mjs";
-import { parseMarineMesseASchedule } from "../parsers/marine-messe-a.mjs";
+import { marineMessePageUrl, parseMarineMessePage } from "../parsers/marine-messe-a.mjs";
 
 export function createMarineMesseASourceAdapter(context) {
   const definition = {
@@ -10,38 +10,36 @@ export function createMarineMesseASourceAdapter(context) {
     name: "マリンメッセ福岡A館 公式イベント情報",
     type: "venue_official",
     role: "venue_schedule",
-    parserIds: ["marine-messe-a-month-html"],
-    parserVersion: "1",
-    url: "https://www.marinemesse.or.jp/sp/messe/event/",
+    parserIds: ["marine-messe-a-cms-json"],
+    parserVersion: "2",
+    url: "https://www.marinemesse.or.jp/messe/event",
     fetchedAt: context.generatedAt,
   };
 
   return {
     definition,
-    async collect({ fetchText, recordParserResult, getRawEvidence }) {
+    async collect({ fetchJson, recordParserResult, getRawEvidence }) {
       const byEvent = new Map();
 
-      for (const { year, month } of context.months) {
-        const url = `${definition.url}?mm=${Number(month)}&yy=${Number(year)}`;
+      const seen = new Set();
+      for (let offset = 0; ; offset += 10) {
+        const url = marineMessePageUrl(offset);
         try {
-          const html = await fetchText(url, {
-            evidenceRole: "venue_schedule",
-          });
-          const parsed = parseMarineMesseASchedule(html, url, {
-            year,
-            month,
-            allowedMonths: context.months,
-            knownArtistNames: context.knownArtistNames,
-          });
+          const payload = await fetchJson(url, { evidenceRole: "structured_api" });
+          const first = payload?.[0]?.document?.name;
+          const parsed = first && seen.has(first)
+            ? { ok: false, reason: "マリンメッセA館 CMS 分页重复", records: [] }
+            : parseMarineMessePage(payload, context.months);
+          if (first) seen.add(first);
           const raw = getRawEvidence(url);
           await recordParserResult({
             url,
-            parserId: "marine-messe-a-month-html",
+            parserId: "marine-messe-a-cms-json",
             status: parsed.ok ? "success" : "parser_failed",
             error: parsed.ok ? undefined : parsed.reason,
             outputCount: parsed.records.length,
           });
-          if (!parsed.ok) continue;
+          if (!parsed.ok) break;
 
           for (const event of parsed.records) {
             const sourceChain = [
@@ -56,15 +54,6 @@ export function createMarineMesseASourceAdapter(context) {
                 fetchedAt: raw?.fetchedAt,
               },
             ];
-            if (event.officialEventUrl && event.officialEventUrl !== url) {
-              sourceChain.push({
-                role: event.officialEventRole ?? "promoter_official",
-                sourceId: definition.id,
-                url: event.officialEventUrl,
-                fetchStatus: "not_checked",
-              });
-            }
-
             const record = makeSourceRecord(
               {
                 ...definition,
@@ -73,7 +62,7 @@ export function createMarineMesseASourceAdapter(context) {
               },
               {
                 sourceEventId: `${event.date}|${event.startTime ?? "unknown"}|${event.title}`,
-                sourceUrl: url,
+                sourceUrl: definition.url,
                 title: event.title,
                 lineupText: event.title,
                 artistNames: event.artistNames,
@@ -98,14 +87,16 @@ export function createMarineMesseASourceAdapter(context) {
             );
             byEvent.set(record.sourceEventId, refreshRecordContentHash(record));
           }
+          if (payload.length < 10) break;
         } catch (error) {
           await recordParserResult({
             url,
-            parserId: "marine-messe-a-month-html",
+            parserId: "marine-messe-a-cms-json",
             status: "not_run",
             error,
             outputCount: 0,
           });
+          break;
         }
       }
 

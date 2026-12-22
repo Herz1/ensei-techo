@@ -77,4 +77,24 @@ const smallVenueDetail = parseSaitamaArenaDetail(`
 `, "https://www.saitama-arena.co.jp/schedule/small-event/");
 assert.equal(smallVenueDetail.ok, false, "TOIRO をさいたまスーパーアリーナ本体として扱わない");
 
+const gmo = "https://arena.gmo/schedule/2027/05/";
+const gmoList = `<h1>2027年5月のイベント</h1><ul><li>
+<dl class="date"><dt>開催日：</dt><dd>2027/05/29(土) ～ 2027/05/30(日)</dd></dl>
+<h3><a href="https://arena.gmo/schedule/creepy-nuts-oneman-tour-2027/">Creepy Nuts ONEMAN TOUR 2027</a></h3>
+<span>コンサート・ショー</span><dl><dt>会場タイプ</dt> <dd>メインアリーナ</dd></dl></li></ul>`;
+const may = { year: 2027, month: 5 };
+const gmoEvents = parseSaitamaArenaScheduleIndex(gmoList, gmo, may).events;
+assert.equal(gmoEvents.length, 1);
+assert.deepEqual(parseSaitamaArenaScheduleIndex(gmoList.replace("メインアリーナ", "けやきひろば"), gmo, may).events, []);
+const mayShows = parseSaitamaArenaDetail(`<h1>Creepy Nuts ONEMAN TOUR 2027</h1>
+<div class="event-date"><h2>開催日</h2><div>2027/05/29(土) ～ 2027/05/30(日)</div>
+<div>29日(土)開場17:00／開演18:00 30日(日) 開場15:00／開演16:00</div></div>
+<div><h2>開催場所</h2><div>メインアリーナ</div></div>`, gmoEvents[0].url);
+assert.deepEqual(mayShows.artistNames, ["Creepy Nuts"]);
+assert.deepEqual(mayShows.shows.map((r) => [r.date, r.openTime, r.startTime]), [
+  ["2027-05-29", "17:00", "18:00"], ["2027-05-30", "15:00", "16:00"],
+]);
+
+assert.deepEqual(parseSaitamaArenaScheduleIndex(gmoList.replace("コンサート・ショー", "スポーツ"), gmo, may).events, []);
+
 console.log("Saitama arena source smoke passed");

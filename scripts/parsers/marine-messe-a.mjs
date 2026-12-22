@@ -147,6 +147,59 @@ function sourceRoleForUrl(url, sourceUrl) {
   return "artist_official";
 }
 
+// The A-hall page renders a Studio CMS list. Keep the hall filter and
+// verify the venue on every row, since the project also publishes hall B.
+export function marineMessePageUrl(offset) {
+  const query = {
+    uid: "6n_i10S9",
+    project_id: "gjliOqGf6PL86iEKnjya",
+    schema_key: "rMR9xdMj",
+    filters: "zu0OnEpi:ref[equals]sdl2o80Z",
+    orders: "order",
+    offset,
+    limit: 10,
+  };
+  return "https://api.cms.studiodesignapp.com/v2/search?" +
+    new URLSearchParams({ q: Buffer.from(JSON.stringify(query)).toString("base64") });
+}
+
+export function parseMarineMessePage(payload, months) {
+  const failure = { ok: false, reason: "マリンメッセA館 CMS 场馆或场次不明确", records: [] };
+  if (!Array.isArray(payload)) return failure;
+  const records = [];
+  for (const row of payload) {
+    const data = row?.document?.fields?.default?.mapValue?.fields;
+    const venue = data?.zu0OnEpi?.document?.fields?.default?.mapValue?.fields;
+    const category = data?.tZdl9ryM?.mapValue?.fields?.title?.stringValue;
+    if (venue?.slug?.stringValue !== "messe-a" || !category) return failure;
+    if (category !== "コンサート") continue;
+    const title = cleanText(data.title?.stringValue);
+    const schedule = data.RIeOyB9L?.stringValue;
+    if (!title || !schedule) return failure;
+    if (NON_MUSIC.test(title)) continue;
+    for (const line of schedule.split(/<br\s*\/?>/iu).map(cleanText).filter(Boolean)) {
+      const day = line.match(/^(?:(20\d{2})\.)?(\d{1,2})\.(\d{1,2})[(（]([日月火水木金土])(?:[・･]祝)?[)）](.*)$/u);
+      if (!day) return failure;
+      // Month alone is insufficient: the list can include two Decembers.
+      const dates = months.filter(({ year, month }) =>
+        (!day[1] || +day[1] === year) && +day[2] === month,
+      ).map(({ year, month }) => toIsoDate(year, month, day[3]))
+        .filter((date) => date && "日月火水木金土"[new Date(date).getUTCDay()] === day[4]);
+      if (!dates.length) continue;
+      if (dates.length !== 1) return failure;
+      const sessions = day[5].split("※")[0].split(/[／/]/u);
+      for (const session of sessions) {
+        const time = session.trim().match(/^(?:\d+部\s*)?(\d{1,2}:\d{2})[～〜]$/u);
+        const startTime = normalizeTime(time?.[1]);
+        if (session.trim() && !startTime) return failure;
+        const artist = title.match(/^(.+?)\s+(?:(?:ARENA|CONCERT|ONEMAN)\s+TOUR|LIVE\b)/iu)?.[1];
+        records.push({ title, date: dates[0], startTime, artistNames: artist ? [artist] : [] });
+      }
+    }
+  }
+  return { ok: true, records };
+}
+
 export function parseMarineMesseASchedule(
   html,
   sourceUrl,

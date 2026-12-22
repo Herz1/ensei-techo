@@ -187,6 +187,8 @@ function parseTicketTypes(text) {
       .replace(/[：:\s]+$/u, "");
     const priceJpy = Number(match[2].replaceAll(",", ""));
     if (!name || !Number.isInteger(priceJpy) || priceJpy <= 0) continue;
+    // 手续费和升级差价不是能单独购买的票种，混进来会让「最低票价」失真。
+    if (/手数料|アップグレード料金/u.test(name)) continue;
     if (ticketTypes.some((item) => item.name === name && item.priceJpy === priceJpy)) continue;
     ticketTypes.push({
       name,

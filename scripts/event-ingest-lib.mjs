@@ -247,11 +247,20 @@ export function titleLeadArtistName(title, artists) {
       if (normalizeName(name).length < 3 || !text.startsWith(name)) continue;
       const rest = text.slice(name.length);
       if (!/^(?:$|[\s「『"“【(＜<]|の)/u.test(rest)) continue;
-      if (/^\s*(?:presents?\b|[×x&+＆/、,・]|feat|with\b|vs\b|tribute|トリビュート)/u.test(rest)) continue;
+      if (/^\s*(?:presents?\b|[×x&+＆/、,・]|feat|with\b|vs\b|tribute|トリビュート|takahiro|atsushi|akira|shokichi|nesmith|the second|tribe)/u.test(rest)) continue;
       if (!best || name.length > best.length) best = { length: name.length, name: artist.nameJa };
     }
   }
-  return best?.name;
+  if (best) return best.name;
+  // 「赞助商 presents 艺人名 …」：主办方不是艺人时，看 presents 后面的部分。
+  // 主办方本身是库内艺人时可能是合演，不推断。
+  const presented = text.match(/^(.{1,30}?)\s+presents\s+(.+)$/u);
+  if (!presented) return undefined;
+  const host = normalizeName(presented[1]);
+  const hostIsArtist = artists.some((artist) =>
+    [artist.nameJa, artist.romaji, ...(artist.aliases ?? [])].some((name) => normalizeName(name) === host),
+  );
+  return hostIsArtist ? undefined : titleLeadArtistName(presented[2], artists);
 }
 
 function resolveArtistIds(record, artistIndex) {

@@ -14,8 +14,8 @@ export function createSaitamaArenaSourceAdapter(context) {
     type: "venue_official",
     role: "venue_schedule",
     parserIds: ["saitama-arena-index-html", "saitama-arena-detail-html"],
-    parserVersion: "1",
-    url: "https://www.saitama-arena.co.jp/schedule/",
+    parserVersion: "2",
+    url: "https://arena.gmo/schedule/",
     fetchedAt: context.generatedAt,
   };
 

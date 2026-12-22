@@ -102,7 +102,7 @@ function candidateArtistPrefix(title) {
 
 function artistNamesFromTitle(title, knownArtistNames = new Set()) {
   if (FESTIVAL_SIGNAL.test(title)) return [];
-  const prefix = candidateArtistPrefix(title);
+  const prefix = candidateArtistPrefix(title)?.replace(/\s+20\d{2}-20\d{2}$/u, "");
   if (!prefix) return [];
   const normalized = normalizeName(prefix);
   if (!normalized) return [];
@@ -177,9 +177,10 @@ export function parseVantelinDomeSchedule(
   sourceUrl,
   { months = [], knownArtistNames = new Set() } = {},
 ) {
-  const $ = cheerio.load(html);
+  // Response.text() strips a UTF-8 BOM, cached Buffer.toString() keeps it.
+  const $ = cheerio.load(html.replace(/^\uFEFF/u, ""));
   const bodyText = cleanText($("body").text().replace(/\r?\n/gu, " "));
-  if (!bodyText.includes("イベントカレンダー") || !bodyText.includes("バンテリンドーム ナゴヤ")) {
+  if (!bodyText.includes("イベントカレンダー") || !cleanText($("title, body").text()).includes("バンテリンドーム ナゴヤ")) {
     return {
       ok: false,
       reason: "バンテリンドーム ナゴヤ官网页缺少事件日历标识，页面结构可能已变化",

@@ -46,7 +46,7 @@ export function createAimyonTourSourceAdapter(context) {
     type: "artist_official",
     role: "artist_official",
     parserIds: ["aimyon-cosmic-tour-html"],
-    parserVersion: "1",
+    parserVersion: "2",
     url: "https://www.aimyong.net/feature/tour2027",
     fetchedAt: context.generatedAt,
   };

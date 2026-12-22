@@ -37,7 +37,7 @@ function eventCardText($, anchor) {
     ) ?? "";
 }
 
-export function parseSundomeFukuiScheduleLinks(html, sourceUrl) {
+export function parseSundomeFukuiScheduleLinks(html, sourceUrl, months = []) {
   const $ = cheerio.load(html);
   const bodyText = cleanText($("body").text());
   if (!bodyText.includes("イベント情報") || !bodyText.includes("Event Schedule")) {
@@ -60,6 +60,14 @@ export function parseSundomeFukuiScheduleLinks(html, sourceUrl) {
     if (!context) continue;
     if (!context.includes("メインホール") || !context.includes("コンサート")) continue;
     if (NON_MUSIC.test(context)) continue;
+    const period = context.match(/開催期間[：:]\s*(20\d{2})\.(\d{2})\.(\d{2})\([^)]+\)\s*[〜～]\s*(20\d{2})\.(\d{2})\.(\d{2})/u);
+    if (period && months.length) {
+      const from = toIsoDate(period[1], period[2], period[3]);
+      const to = toIsoDate(period[4], period[5], period[6]);
+      if (from && to && from <= to && ![...allowedMonthKeys(months)].some((key) =>
+        from.slice(0, 7) <= key && key <= to.slice(0, 7),
+      )) continue;
+    }
     links.push({
       url,
       discoveryText: context,

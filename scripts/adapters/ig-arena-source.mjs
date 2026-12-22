@@ -18,7 +18,7 @@ export function createIgArenaSourceAdapter(context) {
     type: "venue_official",
     role: "venue_schedule",
     parserIds: ["ig-arena-index-html", "ig-arena-detail-html"],
-    parserVersion: "1",
+    parserVersion: "2",
     url: "https://www.ig-arena.jp/events/",
     fetchedAt: context.generatedAt,
   };

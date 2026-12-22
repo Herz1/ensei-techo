@@ -12,6 +12,9 @@ export function parseYokohamaArenaEvents(payload, source) {
     const title = cleanText(item.title || item.artist);
     const date = item.date1;
     if (!title || !date || /^(?:設営日|撤去日|休館日)$/u.test(title)) continue;
+    if (item.category != null && String(item.category) !== "1") continue;
+    if (/公演中止|開催中止|式典|展示会|スポーツ大会/u.test([title, item.artist].join(" "))) continue;
+    if (!item.artist && !/コンサート|ライブ|ツアー|\b(?:TOUR|CONCERT|FES|LIVE)\b/iu.test(title)) continue;
     const starts = Array.isArray(item.ev_start) && item.ev_start.length
       ? item.ev_start
       : [undefined];
@@ -34,7 +37,7 @@ export function parseYokohamaArenaEvents(payload, source) {
         venueIdHint: "yokohama-arena",
         date,
         endDate: item.date2 !== date ? item.date2 : undefined,
-        openTime: opens[index] || opens[0],
+        openTime: opens.length === starts.length ? opens[index] : undefined,
         startTime,
         ticketUrl,
         fieldAvailability: {
