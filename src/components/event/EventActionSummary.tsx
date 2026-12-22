@@ -10,6 +10,7 @@ import {
   ticketOfferCtaLabel,
   ticketUrlKindLabel,
 } from "@/lib/ticket-offer";
+import { todayJst } from "@/lib/time";
 import OfficialInstant from "@/components/ui/OfficialInstant";
 
 function verifiedDate(value: string): string {
@@ -28,6 +29,9 @@ export default function EventActionSummary({ event }: { event: EventItem }) {
   const freshness = getTicketFreshness({
     lastVerifiedAt: next.offer?.lastVerifiedAt ?? event.verification.checkedAt,
   });
+  // 已结束的演出不会再更新，只写核验日期，不提示过旧。
+  const ended = event.date < todayJst();
+  const warnStale = freshness.isStale && !ended;
   const sourceIdentity = next.offer
     ? `${next.offer.providerLabel} · ${ticketUrlKindLabel(next.offer.urlKind)}`
     : `演出官方来源 · ${event.verification.sources.length} 项`;
@@ -55,10 +59,10 @@ export default function EventActionSummary({ event }: { event: EventItem }) {
             </div>
             <div>
               <p className="font-semibold text-zinc-400">最近核验</p>
-              <p className={`mt-1 inline-flex items-center gap-1 font-bold ${freshness.isStale ? "text-amber-600 dark:text-amber-300" : "text-emerald-600 dark:text-emerald-300"}`}>
-                {freshness.isStale ? <AlertTriangle size={13} /> : <CheckCircle2 size={13} />}
+              <p className={`mt-1 inline-flex items-center gap-1 font-bold ${ended ? "text-zinc-600 dark:text-zinc-300" : warnStale ? "text-amber-600 dark:text-amber-300" : "text-emerald-600 dark:text-emerald-300"}`}>
+                {ended ? null : warnStale ? <AlertTriangle size={13} /> : <CheckCircle2 size={13} />}
                 {freshness.recorded && freshness.verifiedAt ? verifiedDate(freshness.verifiedAt) : "未记录"}
-                {freshness.isStale ? " · 信息可能过旧" : " · 当前核验有效"}
+                {ended ? "" : warnStale ? " · 信息可能过旧" : " · 当前核验有效"}
               </p>
             </div>
           </div>

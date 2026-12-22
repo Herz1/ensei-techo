@@ -13,6 +13,7 @@ import {
 import type { TicketApplication } from "@/lib/store";
 import { useEventPlans } from "@/lib/store";
 import { APPLICATION_STATUS_LABEL } from "@/lib/plan";
+import { todayJst } from "@/lib/time";
 import OfficialInstant from "@/components/ui/OfficialInstant";
 
 const SALE_LABEL: Record<TicketSaleStatus, string> = {
@@ -49,10 +50,12 @@ function formatVerifiedAt(value: string): string {
 
 function OfferDetails({
   offer,
+  ended,
   applications,
   createApplication,
 }: {
   offer: TicketOffer;
+  ended: boolean;
   applications: TicketApplication[];
   createApplication: (status: "preparing" | "applied") => void;
 }) {
@@ -97,12 +100,12 @@ function OfferDetails({
           {ticketOfferCtaLabel(offer)} <ExternalLink size={12} />
         </a>
       </div>
-      <div className={`mt-2 flex flex-wrap items-center gap-1.5 rounded-xl px-2.5 py-2 text-xs ${freshness.isStale ? "bg-amber-50 text-amber-700 dark:bg-amber-500/10 dark:text-amber-300" : "bg-zinc-50 text-zinc-500 dark:bg-zinc-800/60 dark:text-zinc-400"}`}>
+      <div className={`mt-2 flex flex-wrap items-center gap-1.5 rounded-xl px-2.5 py-2 text-xs ${freshness.isStale && !ended ? "bg-amber-50 text-amber-700 dark:bg-amber-500/10 dark:text-amber-300" : "bg-zinc-50 text-zinc-500 dark:bg-zinc-800/60 dark:text-zinc-400"}`}>
         {freshness.recorded && freshness.verifiedAt ? (
           <>
             <Clock size={12} />
             <span>最近核验 {formatVerifiedAt(freshness.verifiedAt)}</span>
-            {freshness.isStale && (
+            {freshness.isStale && !ended && (
               <span className="inline-flex items-center gap-1 font-bold">
                 <AlertTriangle size={12} /> 信息可能过旧
               </span>
@@ -176,6 +179,7 @@ function OfferDetails({
 export default function TicketOffers({ event }: { event: EventItem }) {
   const { plans, addApplication } = useEventPlans();
   const plan = plans.find((item) => item.eventId === event.id);
+  const ended = event.date < todayJst();
   const offers = ticketOffersOf(event)
     .filter((offer) => !["support", "refund"].includes(offer.urlKind))
     .sort((left, right) => {
@@ -206,7 +210,7 @@ export default function TicketOffers({ event }: { event: EventItem }) {
       </h2>
 
       {primary ? (
-        <div className="mt-3"><OfferDetails offer={primary} applications={plan?.applications ?? []} createApplication={(status) => createForOffer(primary, status)} /></div>
+        <div className="mt-3"><OfferDetails ended={ended} offer={primary} applications={plan?.applications ?? []} createApplication={(status) => createForOffer(primary, status)} /></div>
       ) : (
         <p className="mt-3 rounded-xl bg-zinc-50 p-3 text-xs text-zinc-500 dark:bg-zinc-800/50 dark:text-zinc-400">
           尚无可确认的官方购票渠道；不会把普通来源页当成购票入口。
@@ -217,7 +221,7 @@ export default function TicketOffers({ event }: { event: EventItem }) {
           <summary className="cursor-pointer list-none rounded-xl border border-zinc-200 px-3 py-2 text-xs font-bold text-zinc-600 hover:border-violet-300 dark:border-zinc-700 dark:text-zinc-300">
             其他 {others.length} 个官方渠道
           </summary>
-          <div className="mt-2 space-y-2">{others.map((offer) => <OfferDetails key={offer.id} offer={offer} applications={plan?.applications ?? []} createApplication={(status) => createForOffer(offer, status)} />)}</div>
+          <div className="mt-2 space-y-2">{others.map((offer) => <OfferDetails key={offer.id} ended={ended} offer={offer} applications={plan?.applications ?? []} createApplication={(status) => createForOffer(offer, status)} />)}</div>
         </details>
       )}
       <p className="mt-3 flex items-start gap-1.5 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">

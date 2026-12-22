@@ -82,10 +82,22 @@ try {
   }
 
   // 数据刚更新时没有天然过旧的演出，因此把浏览器时钟拨到核验 40 天之后来验证提示。
+  // 已结束的演出不会再更新，不提示过旧；所以提示要用那时仍未开演的场次来验证。
+  const laterTime = new Date(Date.now() + 40 * 86_400_000);
+  const laterDate = laterTime.toISOString().slice(0, 10);
+  const withOffers = events.filter((event) => (event.ticketOffers ?? []).some((offer) => !["support", "refund"].includes(offer.urlKind)));
+  const upcomingLater = withOffers.find((event) => event.date > laterDate);
+  const endedLater = withOffers.find((event) => event.date < laterDate);
+  assert.ok(upcomingLater, "没有 40 天后仍未开演且带票务渠道的演出，无法验证过旧提示");
   const later = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
-  await later.clock.setFixedTime(new Date(Date.now() + 40 * 86_400_000));
-  await later.goto(`${baseUrl}/events/${offerEvent.id}`, { waitUntil: "domcontentloaded" });
+  await later.clock.setFixedTime(laterTime);
+  await later.goto(`${baseUrl}/events/${upcomingLater.id}`, { waitUntil: "domcontentloaded" });
   await later.getByText("信息可能过旧", { exact: true }).first().waitFor({ state: "visible" });
+  if (endedLater) {
+    await later.goto(`${baseUrl}/events/${endedLater.id}`, { waitUntil: "domcontentloaded" });
+    await later.getByText(/^上次核验：/u).first().waitFor({ state: "visible" });
+    assert.equal(await later.getByText(/信息可能过旧/u).count(), 0, "已结束的演出不应提示过旧");
+  }
   await later.close();
 
   if (channelSoldOutEvent) {

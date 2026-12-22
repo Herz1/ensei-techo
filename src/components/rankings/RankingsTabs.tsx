@@ -100,7 +100,7 @@ export default function RankingsTabs({ events, artists, venues }: { events: Even
                     <p className="truncate font-semibold group-hover:text-brand-strong dark:group-hover:text-violet-300">
                       {a.nameJa}
                       <span className="ml-2 text-xs font-normal text-zinc-400">
-                        {a.nameZh !== a.nameJa ? a.nameZh : a.romaji}
+                        {[a.nameZh, a.romaji].find((name) => name && name !== a.nameJa)}
                       </span>
                     </p>
                     <p className="mt-0.5 flex gap-1">

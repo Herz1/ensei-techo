@@ -6,8 +6,9 @@
 
 ## 主要功能
 
-- 首页展示今日、本周及即将开票的演出
-- 按日期、地区、都道府县、类型、状态和价格筛选演出
+- 首页按日期列出即将开演的公演，有计划时优先显示截止与待办
+- 公演列表按日期分组，可切换月历和地图；按日期、地区、都道府县、类型和状态筛选
+- 已结束的公演归档保留，从艺人页、场馆页和自己的记录仍可打开
 - 支持中文、日文、罗马字和假名的模糊搜索
 - 查看演出日程、票价、售票阶段、场馆交通及关联演出
 - 日本地图展示都道府县热度和场馆位置
@@ -64,7 +65,8 @@ npm run discover:artists # 从候选中生成待审核艺人
 npm run publish:artists # 发布已批准艺人
 npm run review:prepare # 生成字段级审核批次和批次哈希
 npm run review:apply -- --batch <hash> --reviewer <name> # 显式批准审核批次
-npm run publish:events # 将已批准候选发布到正式演出库
+npm run publish:events # 将已批准候选发布到正式演出库，并归档已过期的演出
+npm run prepare:client-data # 重新生成浏览器用的演出摘要
 npm run report:data   # 生成 JSON/Markdown 完整度与异常队列报告
 ```
 
@@ -84,7 +86,8 @@ npm run report:data   # 生成 JSON/Markdown 完整度与异常队列报告
 
 - `candidates.json`：全部候选及来源证据、内容哈希和待处理问题。
 - `report.json`：各来源成功/失败、候选数量及问题统计。
-- `approved.json`：仅包含人工批准的候选。
+- `approved.json`：仅包含已通过字段审核的候选；审核者（人或智能体）如实记在 `reviews.json` 的 `reviewer`。
+- `artist-name-review.json`：逐个核对过的出演者名。来源页面解析出的新名字只有列在这里才会进入艺人库。
 - `reviews.json`：字段级审核记录，每个字段保存独立 `approvalHash`、审核时间
   和审核者。字段内容变化时只有对应字段退回 `changed`，不会静默沿用旧结论。
 - `field-review-batch.json`：可批准字段、阻断字段及不可篡改的批次哈希。
@@ -94,7 +97,10 @@ npm run report:data   # 生成 JSON/Markdown 完整度与异常队列报告
 执行 `review:prepare` 并核对批次内容，再通过 `review:apply` 显式批准。审核完成后
 再次执行 `npm run ingest:events` 生成 `approved.json`，再执行
 `npm run publish:events`。发布脚本会拒绝空审核库、未核验记录、缺少官方来源或缺少
-开演时间的记录。原随机 Demo 生成器已经移除，正式演出库不能从随机数据回填。
+开演时间的记录。开场时间可以缺：官方页确实没有写时，页面显示「未公布」，不补推测值。
+
+每次发布会把已过期的演出移到 `src/data/events-archive.json`，旧链接和个人记录不会失效；
+如果有未到期的演出从正式库消失，发布脚本会列出来供核对。原随机 Demo 生成器已经移除，正式演出库不能从随机数据回填。
 
 审核格式示例：
 
