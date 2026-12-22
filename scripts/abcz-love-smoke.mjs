@@ -4,33 +4,41 @@ import { parseAbczLove } from "./parsers/abcz-love.mjs";
 const sourceUrl = "https://starto.jp/s/p/live/10565";
 const html = `
 <html><body>
-  <h1>A.B.C-Z Concert Tour 2026 The Way of L.O.V-E</h1>
-  <section id="schedule">
-    <h2>SCHEDULE</h2>
-    <h3>[大阪府] オリックス劇場</h3>
-    <div>2026.10.14（水） 18:00</div>
-    <div>2026.10.15（木） 13:00 18:00</div>
-
-    <h3>[愛知県] 刈谷市総合文化センター 大ホール</h3>
-    <div>2026.10.19（月） 18:00</div>
-    <div>2026.10.20（火） 13:00 18:00</div>
-
-    <h3>[東京都] 東京ガーデンシアター</h3>
-    <div>2026.10.31（土） 18:00</div>
-    <div>2026.11.01（日） 17:00</div>
-
-    <h3>[福岡県] 福岡サンパレス</h3>
-    <div>2026.11.24（火） 18:00</div>
-  </section>
-  <section id="ticket">
-    <h2>TICKET</h2>
-    ファミリークラブ会員チケット 9,800円（税込）
-  </section>
-  <section id="goods">
-    オンラインストア販売スケジュール
-    9/14(月)12:00～9/20(日)23:00
-    11/24(火)19:00～11/30(月)23:00
-  </section>
+  <h1 class="p-cs_detail__ttl"><span class="c-subhead-1">A.B.C-Z Concert Tour 2026 The Way of L.O.V-E</span></h1>
+  <ul class="p-cs_detail__tab">
+    <li data-tab-target="schedule"><span class="p-cs_detail__tab-txt">SCHEDULE</span></li>
+    <li data-tab-target="ticket"><span class="p-cs_detail__tab-txt">TICKET</span></li>
+  </ul>
+  <div class="p-cs_cont js-tab-cont" id="schedule">
+    <h2 class="p-cs_cont__ttl"><span class="c-subhead-1">SCHEDULE</span></h2>
+    <div class="p-cs_cont__article">
+<script>
+const live_info_item = [
+  {"str_itemDate":"2026-10-14", "str_itemPlacePref":"大阪府", "str_itemPlace":"オリックス劇場", "str_itemTime":\`18:00\`, "str_itemPrice":\`\`},
+  {"str_itemDate":"2026-10-15", "str_itemPlacePref":"大阪府", "str_itemPlace":"オリックス劇場", "str_itemTime":\`13:00\`, "str_itemPrice":\`\`},
+  {"str_itemDate":"2026-10-15", "str_itemPlacePref":"大阪府", "str_itemPlace":"オリックス劇場", "str_itemTime":\`18:00\`, "str_itemPrice":\`\`},
+  {"str_itemDate":"2026-10-19", "str_itemPlacePref":"愛知県", "str_itemPlace":"刈谷市総合文化センター 大ホール", "str_itemTime":\`18:00\`, "str_itemPrice":\`\`},
+  {"str_itemDate":"2026-10-20", "str_itemPlacePref":"愛知県", "str_itemPlace":"刈谷市総合文化センター 大ホール", "str_itemTime":\`13:00\`, "str_itemPrice":\`\`},
+  {"str_itemDate":"2026-10-20", "str_itemPlacePref":"愛知県", "str_itemPlace":"刈谷市総合文化センター 大ホール", "str_itemTime":\`18:00\`, "str_itemPrice":\`\`},
+  {"str_itemDate":"2026-10-31", "str_itemPlacePref":"東京都", "str_itemPlace":"東京ガーデンシアター", "str_itemTime":\`18:00\`, "str_itemPrice":\`\`},
+  {"str_itemDate":"2026-11-01", "str_itemPlacePref":"東京都", "str_itemPlace":"東京ガーデンシアター", "str_itemTime":\`17:00\`, "str_itemPrice":\`\`},
+  {"str_itemDate":"2026-11-24", "str_itemPlacePref":"福岡県", "str_itemPlace":"福岡サンパレス", "str_itemTime":\`18:00\`, "str_itemPrice":\`\`},
+];
+</script>
+      <div class="article" id="live_info_item_html"></div>
+    </div>
+  </div>
+  <div class="p-cs_cont js-tab-cont" id="ticket">
+    <h2 class="p-cs_cont__ttl"><span class="c-subhead-1">TICKET</span></h2>
+    <div class="p-cs_ticket__block --">
+      <p><strong>ファミリークラブ会員チケット</strong><br />
+        9,800円(税込)</p>
+    </div>
+  </div>
+  <div class="p-cs_cont js-tab-cont" id="goods">
+    <h2>GOODS</h2>
+    <p>パンフレット 2,500円(税込)<br/>2026.09.19(土) 10:00-18:00</p>
+  </div>
 </body></html>`;
 
 const all = parseAbczLove(html, sourceUrl, {
@@ -84,12 +92,8 @@ assert.equal(outside.ok, true);
 assert.deepEqual(outside.records, []);
 assert.equal(outside.allRecordCount, 9);
 
-const malformed = parseAbczLove(
-  `<html><body><h1>A.B.C-Z Concert Tour 2026</h1><div>broken</div></body></html>`,
-  sourceUrl,
-  { months: [{ year: 2026, month: 10 }] },
-);
-assert.equal(malformed.ok, false);
-assert.deepEqual(malformed.records, []);
+const missingTitle = parseAbczLove(html.replace(/<h1.*?<\/h1>/u, ""), sourceUrl);
+assert.equal(missingTitle.ok, false);
+assert.deepEqual(missingTitle.records, []);
 
 console.log("A.B.C-Z The Way of L.O.V-E source smoke: ok");

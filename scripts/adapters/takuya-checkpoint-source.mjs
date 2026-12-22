@@ -25,7 +25,7 @@ export function createTakuyaCheckpointSourceAdapter(context) {
     type: "artist_official",
     role: "artist_official",
     parserIds: ["takuya-checkpoint-html"],
-    parserVersion: "1",
+    parserVersion: "2",
     url: "https://starto.jp/s/p/live/10520",
     fetchedAt: context.generatedAt,
   };

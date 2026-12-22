@@ -25,7 +25,7 @@ export function createSixTonesMileSourceAdapter(context) {
     type: "artist_official",
     role: "artist_official",
     parserIds: ["sixtones-mile-stadium-html"],
-    parserVersion: "1",
+    parserVersion: "2",
     url: "https://starto.jp/s/p/live/10499",
     fetchedAt: context.generatedAt,
   };

@@ -31,7 +31,7 @@ export function createNaniwaNd5SourceAdapter(context) {
     type: "artist_official",
     role: "artist_official",
     parserIds: ["naniwa-nd5-html"],
-    parserVersion: "1",
+    parserVersion: "2",
     url: "https://starto.jp/s/p/live/10489",
     fetchedAt: context.generatedAt,
   };

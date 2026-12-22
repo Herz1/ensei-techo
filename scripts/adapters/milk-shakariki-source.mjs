@@ -26,7 +26,7 @@ export function createMilkShakarikiSourceAdapter(context) {
     type: "artist_official",
     role: "artist_official",
     parserIds: ["milk-shakariki-html"],
-    parserVersion: "1",
+    parserVersion: "2",
     url: "https://sd-milk.com/pages/shakarikirevolution",
     fetchedAt: context.generatedAt,
   };

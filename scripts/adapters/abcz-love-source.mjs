@@ -26,7 +26,7 @@ export function createAbczLoveSourceAdapter(context) {
     type: "artist_official",
     role: "artist_official",
     parserIds: ["abcz-way-of-love-html"],
-    parserVersion: "1",
+    parserVersion: "2",
     url: "https://starto.jp/s/p/live/10565",
     fetchedAt: context.generatedAt,
   };

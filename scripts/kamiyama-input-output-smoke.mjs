@@ -4,33 +4,45 @@ import { parseKamiyamaInputOutput } from "./parsers/kamiyama-input-output.mjs";
 const sourceUrl = "https://starto.jp/s/p/live/10551";
 const html = `
 <html><body>
-  <h1>Tomohiro Kamiyama 1st LIVE TOUR 2026 INPUT⇄OUTPUT</h1>
-  <section id="schedule">
-    <h2>SCHEDULE</h2>
-    <h3>[東京都] Zepp Haneda（TOKYO）</h3>
-    <div>2026.09.18（金） 18:00</div>
-    <div>2026.09.19（土） 13:00 18:00</div>
-
-    <h3>[愛知県] Zepp Nagoya</h3>
-    <div>2026.09.30（水） 19:00</div>
-    <div>2026.10.01（木） 13:00 18:00</div>
-
-    <h3>[大阪府] Zepp Namba（OSAKA）</h3>
-    <div>2026.10.14（水） 19:00</div>
-    <div>2026.10.15（木） 13:00 18:00</div>
-  </section>
-  <section id="ticket">
-    <h2>TICKET</h2>
-    ファミリークラブ会員チケット 9,200円（税込） ※別途ドリンク代600円
-    一般チケット(プレイガイド) 9,700円（税込）※別途ドリンク代600円
-  </section>
-  <section id="goods">
+  <h1 class="p-cs_detail__ttl"><span class="c-subhead-1">Tomohiro Kamiyama 1st LIVE TOUR 2026 INPUT⇄OUTPUT</span></h1>
+  <ul class="p-cs_detail__tab">
+    <li data-tab-target="schedule"><span class="p-cs_detail__tab-txt">SCHEDULE</span></li>
+    <li data-tab-target="ticket"><span class="p-cs_detail__tab-txt">TICKET</span></li>
+  </ul>
+  <div class="p-cs_cont js-tab-cont" id="schedule">
+    <h2 class="p-cs_cont__ttl"><span class="c-subhead-1">SCHEDULE</span></h2>
+    <div class="p-cs_cont__article">
+<script>
+const live_info_item = [
+  {"str_itemDate":"2026-09-18", "str_itemPlacePref":"東京都", "str_itemPlace":"Zepp Haneda（TOKYO）", "str_itemTime":\`18:00\`, "str_itemPrice":\`\`},
+  {"str_itemDate":"2026-09-19", "str_itemPlacePref":"東京都", "str_itemPlace":"Zepp Haneda（TOKYO）", "str_itemTime":\`13:00\`, "str_itemPrice":\`\`},
+  {"str_itemDate":"2026-09-19", "str_itemPlacePref":"東京都", "str_itemPlace":"Zepp Haneda（TOKYO）", "str_itemTime":\`18:00\`, "str_itemPrice":\`\`},
+  {"str_itemDate":"2026-09-30", "str_itemPlacePref":"愛知県", "str_itemPlace":"Zepp Nagoya", "str_itemTime":\`19:00\`, "str_itemPrice":\`\`},
+  {"str_itemDate":"2026-10-01", "str_itemPlacePref":"愛知県", "str_itemPlace":"Zepp Nagoya", "str_itemTime":\`13:00\`, "str_itemPrice":\`\`},
+  {"str_itemDate":"2026-10-01", "str_itemPlacePref":"愛知県", "str_itemPlace":"Zepp Nagoya", "str_itemTime":\`18:00\`, "str_itemPrice":\`\`},
+  {"str_itemDate":"2026-10-14", "str_itemPlacePref":"大阪府", "str_itemPlace":"Zepp Namba（OSAKA）", "str_itemTime":\`19:00\`, "str_itemPrice":\`\`},
+  {"str_itemDate":"2026-10-15", "str_itemPlacePref":"大阪府", "str_itemPlace":"Zepp Namba（OSAKA）", "str_itemTime":\`13:00\`, "str_itemPrice":\`\`},
+  {"str_itemDate":"2026-10-15", "str_itemPlacePref":"大阪府", "str_itemPlace":"Zepp Namba（OSAKA）", "str_itemTime":\`18:00\`, "str_itemPrice":\`\`},
+];
+</script>
+      <div class="article" id="live_info_item_html"></div>
+    </div>
+  </div>
+  <div class="p-cs_cont js-tab-cont" id="ticket">
+    <h2 class="p-cs_cont__ttl"><span class="c-subhead-1">TICKET</span></h2>
+    <div class="p-cs_ticket__block --">
+      <p><strong>ファミリークラブ会員チケット</strong><br />
+        9,200円(税込)<font size="2">※別途ドリンク代600円</font></p>
+    </div>
+    <div class="p-cs_ticket__block --">
+      <p><strong>一般チケット(プレイガイド)</strong><br />
+        9,700円(税込)<font size="2">※別途ドリンク代600円</font></p>
+    </div>
+  </div>
+  <div class="p-cs_cont js-tab-cont" id="goods">
     <h2>GOODS</h2>
-    各公演の開場時間は開演時間の1時間前を予定しています。
-    東京公演 2026.09.18(金) 14:00-18:30
-    東京公演 2026.09.19(土) 10:30-18:30
-    オンライン注文 10/15(木)19:00～10/21(水)23:00
-  </section>
+    <p>パンフレット 2,500円(税込)<br/>2026.09.19(土) 10:00-18:00</p>
+  </div>
 </body></html>`;
 
 const all = parseKamiyamaInputOutput(html, sourceUrl, {
@@ -90,12 +102,8 @@ assert.deepEqual(outside.records, []);
 assert.equal(outside.allRecordCount, 9);
 assert.deepEqual(outside.tourMonths, ["2026-09", "2026-10"]);
 
-const malformed = parseKamiyamaInputOutput(
-  `<html><body><h1>Tomohiro Kamiyama 1st LIVE TOUR 2026</h1><div>broken</div></body></html>`,
-  sourceUrl,
-  { months: [{ year: 2026, month: 9 }] },
-);
-assert.equal(malformed.ok, false);
-assert.deepEqual(malformed.records, []);
+const missingTitle = parseKamiyamaInputOutput(html.replace(/<h1.*?<\/h1>/u, ""), sourceUrl);
+assert.equal(missingTitle.ok, false);
+assert.deepEqual(missingTitle.records, []);
 
 console.log("Tomohiro Kamiyama INPUT⇄OUTPUT source smoke: ok");

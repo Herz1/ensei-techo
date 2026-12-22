@@ -3,8 +3,7 @@ import { cleanText, normalizeTime, toIsoDate } from "../event-ingest-lib.mjs";
 
 const TITLE = "M!LK ARENA TOUR 2026-2027「シャカリキレボリューション」";
 const TITLE_RE = /M!LK\s+ARENA\s+TOUR\s+2026-2027\s*[「"]?シャカリキレボリューション[」"]?/iu;
-const DATE_RE = /(20\d{2})(?:年|\s+|[.\/])?(\d{1,2})(?:月|[.\/])(\d{1,2})(?:日)?[（(][^）)]*[）)]/gu;
-const OPEN_START_RE = /OPEN\s*(\d{1,2}:\d{2})\s*(?:\/|／)?\s*START\s*(\d{1,2}:\d{2})/giu;
+const OPEN_START_RE = /OPEN\s*(\d{1,2}:\d{2})\s*(?:\/|／)?\s*START\s*(\d{1,2}:\d{2})(?![\d:])/giu;
 
 const VENUES = [
   ["マリンメッセ福岡B館", "マリンメッセ福岡B館"],
@@ -29,66 +28,27 @@ function compact(value) {
   return value.normalize("NFKC").replace(/\s+/gu, "");
 }
 
-function section(text, startPattern, endPattern) {
-  const start = text.search(startPattern);
-  if (start < 0) return "";
-  const tail = text.slice(start);
-  const relativeEnd = tail.search(endPattern);
-  return relativeEnd > 0 ? tail.slice(0, relativeEnd) : tail;
-}
+function parseSchedule($) {
+  const records = new Map();
+  for (const item of $("#schedule .schedule-item")) {
+    const place = cleanText($(item).find(".schedule-venue-name").text());
+    if (!place) continue;
+    const venueName = VENUES.find(([marker]) => compact(marker) === compact(place))?.[1] ?? place;
 
-function scheduleText(bodyText) {
-  return section(bodyText, /\bSCHEDULE\b/iu, /\bTICKET\b/iu);
-}
-
-function ticketText(bodyText) {
-  return section(bodyText, /\bTICKET\b/iu, /(?:\bGOODS\b|\bMAP\b|\bFANCLUB\b)/iu);
-}
-
-function venueMarkers(schedule) {
-  const text = compact(schedule);
-  const markers = [];
-  for (const [marker, venueName] of VENUES) {
-    const compactMarker = compact(marker);
-    const index = text.indexOf(compactMarker);
-    if (index >= 0) markers.push({ index, length: compactMarker.length, venueName });
-  }
-  return {
-    text,
-    markers: markers.sort((a, b) => a.index - b.index),
-  };
-}
-
-function parseSchedule(bodyText) {
-  const { text, markers } = venueMarkers(scheduleText(bodyText));
-  const records = [];
-
-  for (let markerIndex = 0; markerIndex < markers.length; markerIndex += 1) {
-    const marker = markers[markerIndex];
-    const previous = markerIndex > 0 ? markers[markerIndex - 1] : null;
-    const segmentStart = previous ? previous.index + previous.length : 0;
-    const segment = text.slice(segmentStart, marker.index);
-    const dateMatches = [...segment.matchAll(DATE_RE)];
-
-    for (let dateIndex = 0; dateIndex < dateMatches.length; dateIndex += 1) {
-      const dateMatch = dateMatches[dateIndex];
-      const date = toIsoDate(dateMatch[1], dateMatch[2], dateMatch[3]);
+    for (const day of $(item).find(".schedule-date")) {
+      const parts = cleanText($(day).text()).normalize("NFKC")
+        .match(/^(20\d{2})\s*(\d{1,2})\.(\d{1,2})(?:\s*\([^)]*\))?$/u);
+      const date = parts && toIsoDate(parts[1], parts[2], parts[3]);
       if (!date) continue;
-      const timeStart = (dateMatch.index ?? 0) + dateMatch[0].length;
-      const timeEnd = dateIndex + 1 < dateMatches.length
-        ? dateMatches[dateIndex + 1].index
-        : segment.length;
-      const timeSegment = segment.slice(timeStart, timeEnd);
-      const pairs = [...timeSegment.matchAll(OPEN_START_RE)];
-
-      for (const pair of pairs) {
-        const openTime = normalizeTime(pair[1]);
-        const startTime = normalizeTime(pair[2]);
+      const times = cleanText($(day).next(".schedule-time").text()).normalize("NFKC");
+      for (const [, open, start] of times.matchAll(OPEN_START_RE)) {
+        const openTime = normalizeTime(open);
+        const startTime = normalizeTime(start);
         if (!openTime || !startTime) continue;
-        records.push({
+        records.set([date, venueName, startTime].join("|"), {
           title: TITLE,
           artistNames: ["M!LK"],
-          venueName: marker.venueName,
+          venueName,
           date,
           openTime,
           startTime,
@@ -96,42 +56,20 @@ function parseSchedule(bodyText) {
       }
     }
   }
-
-  return records.filter(
-    (record, index, all) =>
-      all.findIndex((candidate) =>
-        candidate.date === record.date &&
-        candidate.venueName === record.venueName &&
-        candidate.startTime === record.startTime,
-      ) === index,
-  );
+  return [...records.values()];
 }
 
-function parsePrice(text, seatName) {
-  const escaped = seatName.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
-  const match = text.match(new RegExp(`${escaped}\\s*[|｜]?\\s*([0-9][0-9,]*)\\s*円`, "iu"));
-  if (!match) return undefined;
-  const value = Number(match[1].replaceAll(",", ""));
-  return Number.isInteger(value) && value > 0 ? value : undefined;
-}
-
-function ticketTypesFrom(bodyText) {
-  const tickets = ticketText(bodyText);
-  const names = ["指定席", "ファミリー席", "着席指定席"];
-  return names.flatMap((name) => {
-    const priceJpy = parsePrice(tickets, name);
-    return priceJpy
-      ? [{ name, priceJpy, taxIncluded: true, notes: [] }]
-      : [];
-  });
-}
-
-function pageLooksCorrect(bodyText) {
-  if (TITLE_RE.test(bodyText)) return true;
-  const schedule = scheduleText(bodyText);
-  return /マリンメッセ福岡B館/u.test(schedule) &&
-    /横浜アリーナ/u.test(schedule) &&
-    /\bTICKET\b/iu.test(bodyText);
+function ticketTypesFrom($) {
+  const types = [];
+  for (const row of $("#ticket .price-table tr")) {
+    const name = cleanText($(row).find("th").text());
+    const text = cleanText($(row).find("td").text()).normalize("NFKC");
+    const priceJpy = Number(text.match(/^([\d,]+)\s*円/u)?.[1].replaceAll(",", ""));
+    if (name && Number.isSafeInteger(priceJpy) && priceJpy > 0) {
+      types.push({ name, priceJpy, taxIncluded: true, notes: [] });
+    }
+  }
+  return types;
 }
 
 export function parseMilkShakariki(
@@ -140,18 +78,18 @@ export function parseMilkShakariki(
   { months = [] } = {},
 ) {
   const $ = cheerio.load(html);
-  const bodyText = cleanText($("body").text()).normalize("NFKC");
-  if (!pageLooksCorrect(bodyText)) {
+  const headings = cleanText($("h1, h2, h3").text()).normalize("NFKC");
+  if (!TITLE_RE.test(headings)) {
     return {
       ok: false,
-      reason: "M!LK official page 缺少 Shakariki tour 标识或关键 schedule markers",
+      reason: "M!LK official page 缺少 Shakariki tour 标识",
       records: [],
       tourMonths: [],
       allRecordCount: 0,
     };
   }
 
-  const allRecords = parseSchedule(bodyText);
+  const allRecords = parseSchedule($);
   if (!allRecords.length) {
     return {
       ok: false,
@@ -162,7 +100,7 @@ export function parseMilkShakariki(
     };
   }
 
-  const ticketTypes = ticketTypesFrom(bodyText);
+  const ticketTypes = ticketTypesFrom($);
   const pricesJpy = [...new Set(ticketTypes.map((item) => item.priceJpy))].sort((a, b) => a - b);
   const allowed = allowedMonthKeys(months);
   const tourMonths = [...new Set(allRecords.map((record) => monthKey(record.date)))].sort();

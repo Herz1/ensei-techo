@@ -23,7 +23,7 @@ export function createKismyft2FanisSeptemberSourceAdapter(context) {
     type: "artist_official",
     role: "artist_official",
     parserIds: ["kismyft2-fanis-september-html"],
-    parserVersion: "1",
+    parserVersion: "2",
     url: "https://starto.jp/s/p/live/10460",
     fetchedAt: context.generatedAt,
   };

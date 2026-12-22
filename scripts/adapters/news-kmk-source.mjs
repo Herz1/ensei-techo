@@ -30,7 +30,7 @@ export function createNewsKmkSourceAdapter(context) {
     type: "artist_official",
     role: "artist_official",
     parserIds: ["news-kmk-html"],
-    parserVersion: "1",
+    parserVersion: "2",
     url: "https://starto.jp/s/p/live/10507",
     fetchedAt: context.generatedAt,
   };

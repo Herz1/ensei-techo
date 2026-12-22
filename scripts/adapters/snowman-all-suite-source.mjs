@@ -27,7 +27,7 @@ export function createSnowManAllSuiteSourceAdapter(context) {
     type: "artist_official",
     role: "artist_official",
     parserIds: ["snowman-all-suite-html"],
-    parserVersion: "1",
+    parserVersion: "2",
     url: "https://starto.jp/s/p/live/10578",
     fetchedAt: context.generatedAt,
   };

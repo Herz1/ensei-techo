@@ -4,51 +4,55 @@ import { parseNewsKmk } from "./parsers/news-kmk.mjs";
 const sourceUrl = "https://starto.jp/s/p/live/10507";
 const html = `
 <html><body>
-  <h1>NEWS LIVE TOUR 2026 /// KMK</h1>
-  <section id="schedule">
-    <h3>[北海道] 北海道立総合体育センター（北海きたえーる）</h3>
-    <div>2026.08.01（土） 17:00</div>
-    <div>2026.08.02（日） 16:00</div>
-
-    <h3>[福岡県] マリンメッセ福岡A館</h3>
-    <div>2026.08.11（火・祝） 17:00</div>
-    <div>2026.08.12（水） 17:00</div>
-
-    <h3>[静岡県] エコパアリーナ</h3>
-    <div>2026.08.28（金） 18:00</div>
-    <div>2026.08.29（土） 17:00</div>
-    <div>2026.08.30（日） 17:00</div>
-
-    <h3>[宮城県] セキスイハイムスーパーアリーナ</h3>
-    <div>2026.09.05（土） 17:00</div>
-    <div>2026.09.06（日） 16:00</div>
-
-    <h3>[東京都] 有明アリーナ</h3>
-    <div>2026.09.11（金） 18:00</div>
-    <div>2026.09.12（土） 17:00</div>
-    <div>2026.09.13（日） 17:00</div>
-
-    <h3>[神奈川県] 横浜アリーナ</h3>
-    <div>2026.10.06（火） 18:00</div>
-    <div>2026.10.07（水） 18:00</div>
-    <div>2026.10.08（木） 18:00</div>
-
-    <h3>[広島県] 広島グリーンアリーナ</h3>
-    <div>2026.10.17（土） 17:00</div>
-    <div>2026.10.18（日） 16:00</div>
-
-    <h3>[兵庫県] GLION ARENA KOBE</h3>
-    <div>2026.10.27（火） 17:00</div>
-    <div>2026.10.28（水） 17:00</div>
-  </section>
-  <section id="ticket">
-    ファミリークラブ会員チケット 10,300円（税込）
-    一般チケット（プレイガイド） 10,800円（税込）
-  </section>
-  <section id="goods">
-    <div>2026.10.28（水） 10:00-18:00</div>
-    各公演の開場時間は開演時間の1時間前を予定しています。
-  </section>
+  <h1 class="p-cs_detail__ttl"><span class="c-subhead-1">NEWS LIVE TOUR 2026 /// KMK</span></h1>
+  <ul class="p-cs_detail__tab">
+    <li data-tab-target="schedule"><span class="p-cs_detail__tab-txt">SCHEDULE</span></li>
+    <li data-tab-target="ticket"><span class="p-cs_detail__tab-txt">TICKET</span></li>
+  </ul>
+  <div class="p-cs_cont js-tab-cont" id="schedule">
+    <h2 class="p-cs_cont__ttl"><span class="c-subhead-1">SCHEDULE</span></h2>
+    <div class="p-cs_cont__article">
+<script>
+const live_info_item = [
+  {"str_itemDate":"2026-08-01", "str_itemPlacePref":"北海道", "str_itemPlace":"北海道立総合体育センター（北海きたえーる）", "str_itemTime":\`17:00\`, "str_itemPrice":\`\`},
+  {"str_itemDate":"2026-08-02", "str_itemPlacePref":"北海道", "str_itemPlace":"北海道立総合体育センター（北海きたえーる）", "str_itemTime":\`16:00\`, "str_itemPrice":\`\`},
+  {"str_itemDate":"2026-08-11", "str_itemPlacePref":"福岡県", "str_itemPlace":"マリンメッセ福岡A館", "str_itemTime":\`17:00\`, "str_itemPrice":\`\`},
+  {"str_itemDate":"2026-08-12", "str_itemPlacePref":"福岡県", "str_itemPlace":"マリンメッセ福岡A館", "str_itemTime":\`17:00\`, "str_itemPrice":\`\`},
+  {"str_itemDate":"2026-08-28", "str_itemPlacePref":"静岡県", "str_itemPlace":"エコパアリーナ", "str_itemTime":\`18:00\`, "str_itemPrice":\`\`},
+  {"str_itemDate":"2026-08-29", "str_itemPlacePref":"静岡県", "str_itemPlace":"エコパアリーナ", "str_itemTime":\`17:00\`, "str_itemPrice":\`\`},
+  {"str_itemDate":"2026-08-30", "str_itemPlacePref":"静岡県", "str_itemPlace":"エコパアリーナ", "str_itemTime":\`17:00\`, "str_itemPrice":\`\`},
+  {"str_itemDate":"2026-09-05", "str_itemPlacePref":"宮城県", "str_itemPlace":"セキスイハイムスーパーアリーナ", "str_itemTime":\`17:00\`, "str_itemPrice":\`\`},
+  {"str_itemDate":"2026-09-06", "str_itemPlacePref":"宮城県", "str_itemPlace":"セキスイハイムスーパーアリーナ", "str_itemTime":\`16:00\`, "str_itemPrice":\`\`},
+  {"str_itemDate":"2026-09-11", "str_itemPlacePref":"東京都", "str_itemPlace":"有明アリーナ", "str_itemTime":\`18:00\`, "str_itemPrice":\`\`},
+  {"str_itemDate":"2026-09-12", "str_itemPlacePref":"東京都", "str_itemPlace":"有明アリーナ", "str_itemTime":\`17:00\`, "str_itemPrice":\`\`},
+  {"str_itemDate":"2026-09-13", "str_itemPlacePref":"東京都", "str_itemPlace":"有明アリーナ", "str_itemTime":\`17:00\`, "str_itemPrice":\`\`},
+  {"str_itemDate":"2026-10-06", "str_itemPlacePref":"神奈川県", "str_itemPlace":"横浜アリーナ", "str_itemTime":\`18:00\`, "str_itemPrice":\`\`},
+  {"str_itemDate":"2026-10-07", "str_itemPlacePref":"神奈川県", "str_itemPlace":"横浜アリーナ", "str_itemTime":\`18:00\`, "str_itemPrice":\`\`},
+  {"str_itemDate":"2026-10-08", "str_itemPlacePref":"神奈川県", "str_itemPlace":"横浜アリーナ", "str_itemTime":\`18:00\`, "str_itemPrice":\`\`},
+  {"str_itemDate":"2026-10-17", "str_itemPlacePref":"広島県", "str_itemPlace":"広島グリーンアリーナ", "str_itemTime":\`17:00\`, "str_itemPrice":\`\`},
+  {"str_itemDate":"2026-10-18", "str_itemPlacePref":"広島県", "str_itemPlace":"広島グリーンアリーナ", "str_itemTime":\`16:00\`, "str_itemPrice":\`\`},
+  {"str_itemDate":"2026-10-27", "str_itemPlacePref":"兵庫県", "str_itemPlace":"GLION ARENA KOBE", "str_itemTime":\`17:00\`, "str_itemPrice":\`\`},
+  {"str_itemDate":"2026-10-28", "str_itemPlacePref":"兵庫県", "str_itemPlace":"GLION ARENA KOBE", "str_itemTime":\`17:00\`, "str_itemPrice":\`\`},
+];
+</script>
+      <div class="article" id="live_info_item_html"></div>
+    </div>
+  </div>
+  <div class="p-cs_cont js-tab-cont" id="ticket">
+    <h2 class="p-cs_cont__ttl"><span class="c-subhead-1">TICKET</span></h2>
+    <div class="p-cs_ticket__block --">
+      <p><strong>ファミリークラブ会員チケット</strong><br />
+        10,300円(税込)</p>
+    </div>
+    <div class="p-cs_ticket__block --">
+      <p><strong>一般チケット(プレイガイド)</strong><br />
+        10,800円(税込)</p>
+    </div>
+  </div>
+  <div class="p-cs_cont js-tab-cont" id="goods">
+    <h2>GOODS</h2>
+    <p>パンフレット 2,500円(税込)<br/>2026.09.19(土) 10:00-18:00</p>
+  </div>
 </body></html>`;
 
 const all = parseNewsKmk(html, sourceUrl, {
@@ -97,12 +101,8 @@ assert.equal(outside.ok, true);
 assert.deepEqual(outside.records, []);
 assert.equal(outside.allRecordCount, 19);
 
-const malformed = parseNewsKmk(
-  `<html><body><h1>NEWS LIVE TOUR 2026</h1><div>broken</div></body></html>`,
-  sourceUrl,
-  { months: [{ year: 2026, month: 10 }] },
-);
-assert.equal(malformed.ok, false);
-assert.deepEqual(malformed.records, []);
+const missingTitle = parseNewsKmk(html.replace(/<h1.*?<\/h1>/u, ""), sourceUrl);
+assert.equal(missingTitle.ok, false);
+assert.deepEqual(missingTitle.records, []);
 
 console.log("NEWS KMK source smoke: ok");
