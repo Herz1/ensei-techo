@@ -196,7 +196,7 @@ export default async function EventDetailPage({
             <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-1 text-sm">
               <span className="flex items-center gap-1.5">
                 <Clock size={14} className="text-zinc-400" />
-                開場 <b>{event.openTime}</b> / 開演 <b>{event.startTime}</b>
+                開場 {event.openTime ? <b>{event.openTime}</b> : <span className="text-zinc-400">官方未写明</span>} / 開演 <b>{event.startTime}</b>
                 <span className="text-xs text-zinc-400">JST</span>
               </span>
               <LocalTime date={event.date} time={event.startTime} label="开演·你的时区" />

@@ -184,13 +184,20 @@ function artistRejectionReason(candidate) {
 }
 
 async function main() {
-  const [artistCandidates, eventCandidates] = await Promise.all([
+  const [artistCandidates, eventCandidates, nameReview] = await Promise.all([
     readJson(path.join(ingestDir, "artist-candidates.json")),
     readJson(path.join(ingestDir, "candidates.json")),
+    readJson(path.join(ingestDir, "artist-name-review.json")),
   ]);
+  const reviewedNames = new Set(nameReview.approve.map(normalizeName));
 
   const artists = artistCandidates.map((candidate) => {
-    const rejectionReason = artistRejectionReason(candidate);
+    // 出演者栏常混入活动名、职务、电话号码等文字，正则无法可靠识别，
+    // 因此只批准逐个核对过的名字，其余留待下次审核。
+    const rejectionReason = artistRejectionReason(candidate) ??
+      ([candidate.nameJa, ...candidate.aliases].some((name) => reviewedNames.has(normalizeName(name)))
+        ? null
+        : "name_not_individually_reviewed");
     return {
       id: candidate.id,
       nameJa: candidate.nameJa,

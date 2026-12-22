@@ -118,7 +118,7 @@ export default function TourCompare({
               <div className="flex items-start justify-between gap-2">
                 <div>
                   <p className="font-bold tabular-nums">{formatJaDate(event.date)}</p>
-                  <p className="mt-0.5 text-xs text-zinc-400">{event.openTime} 开场 · {event.startTime} 开演 JST</p>
+                  <p className="mt-0.5 text-xs text-zinc-400">{event.openTime ? `${event.openTime} 开场` : "开场未公布"} · {event.startTime} 开演 JST</p>
                 </div>
                 {plan && <span className="rounded-full bg-violet-50 px-2 py-1 text-xs font-bold text-violet-700 dark:bg-violet-500/15 dark:text-violet-300">{planStatusLabel(plan)}</span>}
               </div>

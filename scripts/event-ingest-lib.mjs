@@ -3,6 +3,7 @@ import {
   applyFieldApprovals,
   createFieldEvidence,
   EVENT_FIELD_NAMES,
+  isPublishableGap,
   mergeFieldEvidence,
 } from "./event-field-model.mjs";
 import { buildLegacyTicketOffers } from "./ticket-offer-lib.mjs";
@@ -227,6 +228,30 @@ function buildArtistIndex(artists) {
       ...(artist.aliases ?? []),
     ].map(normalizeJapaneseMatch).filter(Boolean))],
   }));
+}
+
+/**
+ * 部分场馆日程只有标题、没有出演者字段。仅当标题以库内艺人名开头，且名字后面
+ * 紧跟明确分隔（空白、括号、引号或「の」）时，才把它当作官方写明的出演者。
+ * 「A × B」「A & B」「A presents …」可能是合演或主办，不推断。
+ */
+export function titleLeadArtistName(title, artists) {
+  const text = cleanText(title)
+    .normalize("NFKC")
+    .replace(/^(?:【[^】]*】|\[[^\]]*\]|\d{1,2}\/\d{1,2}(?:\([^)]*\))?|[「『\s])+/u, "")
+    .toLocaleLowerCase("ja");
+  let best;
+  for (const artist of artists) {
+    for (const rawName of [artist.nameJa, artist.romaji, ...(artist.aliases ?? [])]) {
+      const name = cleanText(rawName).normalize("NFKC").toLocaleLowerCase("ja");
+      if (normalizeName(name).length < 3 || !text.startsWith(name)) continue;
+      const rest = text.slice(name.length);
+      if (!/^(?:$|[\s「『"“【(＜<]|の)/u.test(rest)) continue;
+      if (/^\s*(?:presents?\b|[×x&+＆/、,・]|feat|with\b|vs\b|tribute|トリビュート)/u.test(rest)) continue;
+      if (!best || name.length > best.length) best = { length: name.length, name: artist.nameJa };
+    }
+  }
+  return best?.name;
 }
 
 function resolveArtistIds(record, artistIndex) {
@@ -536,7 +561,13 @@ export function normalizeAndMerge(records, artists, venues, reviews = {}) {
   const venueIds = new Set(venues.map((venue) => venue.id));
   const groups = new Map();
 
-  for (const record of records) {
+  for (const sourceRecord of records) {
+    const titleArtist = sourceRecord.artistNames.length
+      ? undefined
+      : titleLeadArtistName(sourceRecord.title, artists);
+    const record = titleArtist
+      ? { ...sourceRecord, artistNames: [titleArtist] }
+      : sourceRecord;
     const artistIds = resolveArtistIds(record, artistIndex);
     const unresolvedNames = unresolvedArtistNames(record, artistIndex);
     const entityMatchReview = artistMatchReview(record, artistIndex);
@@ -726,7 +757,8 @@ export function normalizeAndMerge(records, artists, venues, reviews = {}) {
             "openTime",
             "startTime",
           ].includes(name) &&
-          field.approvalState !== "approved",
+          field.approvalState !== "approved" &&
+          !isPublishableGap(name, field),
       )
       .map(
         ([name, field]) =>
@@ -857,9 +889,13 @@ export function buildPublishedEvents(approvedCandidates, generatedAt, today) {
     const artistIds = approvedField(candidate, "artist", candidate.artistIds);
     const venueId = approvedField(candidate, "venue", candidate.venueId);
     const date = approvedField(candidate, "eventDate", candidate.date);
-    const openTime = approvedField(candidate, "openTime", candidate.openTime);
+    const openTime = approvedField(candidate, "openTime", candidate.openTime) ?? null;
     const startTime = approvedField(candidate, "startTime", candidate.startTime);
-    if (!title || !artistIds?.length || !venueId || !date || !openTime || !startTime) {
+    const openTimeUndisclosed = isPublishableGap("openTime", candidate.fields?.openTime);
+    if (
+      !title || !artistIds?.length || !venueId || !date || !startTime ||
+      (!openTime && !openTimeUndisclosed)
+    ) {
       throw new Error(`候选 ${candidate.id} 的必填字段未逐项批准`);
     }
 

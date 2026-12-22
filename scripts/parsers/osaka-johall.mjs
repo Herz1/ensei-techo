@@ -82,6 +82,8 @@ function eventTitle($, element, text, dayMatch) {
   const linkTitle = $(element).find("a[href]").toArray()
     .map((anchor) => cleanText($(anchor).text()))
     .find((value) => value && !/^(?:Image|画像|チケットはこちら)$/u.test(value));
+  // 未公布标题的场次只有「問い合わせ」电话链接，电话号码不是演出名。
+  if (linkTitle && /^[\d\s()+-]{8,}$/u.test(linkTitle)) return "";
   if (linkTitle) return linkTitle;
   const afterDay = text.slice((dayMatch.index ?? 0) + dayMatch[0].length);
   return cleanText(afterDay.split(/\s+開場|\s+開演/u)[0]);

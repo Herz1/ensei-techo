@@ -37,6 +37,17 @@ export const REQUIRED_PUBLISH_FIELDS = [
   "startTime",
 ];
 
+/**
+ * 官方页面只写开演、不写开场是常见情况。确认页面没有写明时可以发布，页面显示
+ * 「未公布」；解析失败、未检查、来源冲突等不确定状态仍然拦下。
+ */
+export function isPublishableGap(name, field) {
+  return name === "openTime" &&
+    ["not_found_on_page", "not_announced", "source_does_not_disclose"].includes(
+      field?.availabilityStatus,
+    );
+}
+
 const STATUS_PRIORITY = {
   conflicting_sources: 10,
   blocked: 9,
@@ -260,7 +271,9 @@ export function applyFieldApprovals(candidate, reviews, verifiedAt) {
     (field) => field.approvalState === "approved",
   ).length;
   candidate.requiredFieldsApproved = REQUIRED_PUBLISH_FIELDS.every(
-    (field) => candidate.fields[field]?.approvalState === "approved",
+    (field) =>
+      candidate.fields[field]?.approvalState === "approved" ||
+      isPublishableGap(field, candidate.fields[field]),
   );
   candidate.reviewState = candidate.requiredFieldsApproved
     ? "approved"

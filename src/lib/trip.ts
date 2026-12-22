@@ -31,6 +31,11 @@ export interface TripTimelineItem {
   status?: "estimated" | "confirmed";
 }
 
+/** 入场时刻；官方未写开场时间时以开演代替，只用于排序和间隔判断。 */
+export function entryTime(event: Pick<EventSummary, "openTime" | "startTime">): string {
+  return event.openTime ?? event.startTime;
+}
+
 function minutesOf(time: string): number {
   const [hour, minute] = time.split(":").map(Number);
   return hour * 60 + minute;
@@ -80,7 +85,7 @@ export function detectTripConflicts(trip: TripPlan, catalog: TripCatalog): TripC
       const originalRight = tripEvents[rightIndex];
       if (originalLeft.date !== originalRight.date) continue;
       const [left, right] = [originalLeft, originalRight].sort((a, b) =>
-        a.openTime.localeCompare(b.openTime),
+        entryTime(a).localeCompare(entryTime(b)),
       );
       const pairKey = [left.id, right.id].sort().join("-");
       const leftVenue = venueById.get(left.venueId);
@@ -102,14 +107,14 @@ export function detectTripConflicts(trip: TripPlan, catalog: TripCatalog): TripC
       }
 
       const leftEnd = estimatedEnd(left, trip).timestamp;
-      const rightOpen = jstDate(right.date, right.openTime).getTime();
+      const rightOpen = jstDate(right.date, entryTime(right)).getTime();
       if (rightOpen < leftEnd) {
         conflicts.push({
           key: `overlap-${pairKey}`,
           type: "overlap",
           eventIds: [left.id, right.id],
           title: "公演时间重叠",
-          detail: `后一场开场早于前一场${estimatedEnd(left, trip).estimated ? "估算" : "手动"}结束时间。`,
+          detail: `后一场${right.openTime ? "开场" : "开演"}早于前一场${estimatedEnd(left, trip).estimated ? "估算" : "手动"}结束时间。`,
         });
       } else {
         const gapMinutes = Math.floor((rightOpen - leftEnd) / 60_000);
@@ -181,8 +186,8 @@ export function buildTripTimeline(trip: TripPlan, catalog: TripCatalog): TripTim
     if (!event) continue;
     const venue = venueById.get(event.venueId);
     const end = estimatedEnd(event, trip);
-    items.push(
-      {
+    if (event.openTime) {
+      items.push({
         id: `${event.id}-open`,
         date: event.date,
         time: event.openTime,
@@ -190,7 +195,9 @@ export function buildTripTimeline(trip: TripPlan, catalog: TripCatalog): TripTim
         eventId: event.id,
         title: `开场 · ${event.titleJa}`,
         detail: venue?.nameJa,
-      },
+      });
+    }
+    items.push(
       {
         id: `${event.id}-start`,
         date: event.date,
@@ -198,7 +205,9 @@ export function buildTripTimeline(trip: TripPlan, catalog: TripCatalog): TripTim
         kind: "event",
         eventId: event.id,
         title: `开演 · ${event.titleJa}`,
-        detail: "官方开演时间（JST）",
+        detail: event.openTime
+          ? "官方开演时间（JST）"
+          : ["官方开演时间（JST）", "开场时间官方未写明", venue?.nameJa].filter(Boolean).join(" · "),
       },
       {
         id: `${event.id}-end`,

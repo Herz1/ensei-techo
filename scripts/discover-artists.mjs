@@ -18,8 +18,12 @@ async function readJson(file, fallback) {
 }
 
 function simpleOfficialName(value) {
-  const name = String(value ?? "").replace(/\s+/g, " ").trim();
-  if (!name || name.length > 40) return undefined;
+  // 官方页面偶尔混用康熙部首字形（⾼、⾥），只还原这类字符，不动其他全角符号。
+  const name = String(value ?? "")
+    .replace(/[\u2e80-\u2fdf]/gu, (character) => character.normalize("NFKC"))
+    .replace(/\s+/g, " ")
+    .trim();
+  if (!name || name.length > 40 || /^[\d\s+()-]+$/u.test(name) && name.length > 5) return undefined;
   if (
     /coming\s*soon|not\s*found|more(?:\.{3}|…)|公演中止|出演キャンセル|漫才選集|出演者|演奏[:：]|オープニングアクト|opening\s*act|live\s*act|dancer|costume|provider|guitar|vocal|bass|drums|keyboards|キーボード|ギター|ドラム|ベース|詳細|公式サイト|twin\s+live|^MC\s|\bMC[:：]|SD\.LEAGUE\s+\d|(?:HALL|LOFT|HEIST|MARZ|MARBLE|SAMURAI|SCIENCE)$/iu.test(
       name,
@@ -42,7 +46,7 @@ function colorFromId(id) {
 }
 
 async function main() {
-  const [baseArtists, ingestedArtists, candidates, reviews] =
+  const [baseArtists, ingestedArtists, candidates, reviews, nameReview] =
     await Promise.all([
       readJson(path.join(dataDir, "artists.json"), []),
       readJson(path.join(dataDir, "artists-ingested.json"), []),
@@ -52,6 +56,7 @@ async function main() {
         approved: [],
         rejected: [],
       }),
+      readJson(path.join(ingestDir, "artist-name-review.json"), { displayNames: {} }),
     ]);
   const existing = new Set(
     [...baseArtists, ...ingestedArtists]
@@ -100,7 +105,9 @@ async function main() {
   const approved = new Map(
     (reviews.approved ?? []).map((item) => [item.id, item.evidenceHash]),
   );
-  const rejected = new Set(reviews.rejected ?? []);
+  const rejected = new Set(
+    (reviews.rejected ?? []).map((item) => typeof item === "string" ? item : item.id),
+  );
   const artistCandidates = [...groups.values()]
     .map((group) => {
       const sources = [...group.sources.values()];
@@ -120,11 +127,11 @@ async function main() {
             : "pending_review";
       return {
         id,
-        nameJa: group.name,
+        nameJa: nameReview.displayNames?.[group.name] ?? group.name,
         nameZh: null,
         romaji: null,
         kana: null,
-        aliases: [],
+        aliases: nameReview.displayNames?.[group.name] ? [group.name] : [],
         genres: [],
         color: colorFromId(id),
         profileStatus: "minimal",
